@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Скачать — Зацепер ОЖД v5.1</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(ellipse at top,#1a3a6a 0%,#0a1520 60%,#000 100%);
+ font-family:'Segoe UI',Arial,sans-serif;color:#fff;display:flex;align-items:center;justify-content:center;
+ padding:20px;overflow-x:hidden}
+.starfield{position:fixed;inset:0;pointer-events:none;background-image:
+  radial-gradient(2px 2px at 20% 30%,#fff,transparent),
+  radial-gradient(1px 1px at 60% 70%,#fff,transparent),
+  radial-gradient(1px 1px at 80% 20%,#fff,transparent),
+  radial-gradient(2px 2px at 40% 80%,#fff,transparent),
+  radial-gradient(1px 1px at 90% 50%,#fff,transparent),
+  radial-gradient(1px 1px at 15% 60%,#fff,transparent),
+  radial-gradient(2px 2px at 70% 40%,#fff,transparent);
+ animation:twinkle 4s infinite alternate}
+@keyframes twinkle{from{opacity:0.3}to{opacity:1}}
+.card{position:relative;background:rgba(5,12,28,.92);border:2px solid #4ac;border-radius:20px;
+ padding:50px 60px;max-width:700px;width:100%;text-align:center;
+ box-shadow:0 0 80px rgba(74,138,255,.4);backdrop-filter:blur(10px);z-index:1}
+.card::before{content:'';position:absolute;inset:-2px;border-radius:20px;
+ background:linear-gradient(135deg,#4ac,#86c,#ff4a8a);z-index:-1;opacity:.3;filter:blur(20px)}
+h1{font-size:52px;letter-spacing:4px;color:#4ac;text-shadow:0 0 30px #4ac,0 0 60px #4ac;
+ margin-bottom:6px;font-weight:900}
+.sub{font-size:18px;color:#ff4a8a;letter-spacing:5px;margin-bottom:8px;text-transform:uppercase;
+ font-weight:700;text-shadow:0 0 14px rgba(255,74,138,.7)}
+.v{font-size:13px;color:#789;margin-bottom:30px;letter-spacing:1px}
+.dl-btn{display:inline-flex;align-items:center;gap:12px;padding:22px 48px;font-size:22px;
+ font-weight:700;color:#fff;text-decoration:none;border-radius:14px;
+ background:linear-gradient(135deg,#1e6a3a,#0f4028);border:2px solid #4c8;
+ cursor:pointer;transition:.25s;letter-spacing:1px;
+ box-shadow:0 6px 24px rgba(76,200,136,.35)}
+.dl-btn:hover{transform:translateY(-3px) scale(1.03);background:linear-gradient(135deg,#2a8a4a,#1a5a3a);
+ box-shadow:0 10px 40px rgba(76,200,136,.6)}
+.dl-btn:active{transform:translateY(0)}
+.dl-btn .icon{font-size:28px}
+.file-name{margin-top:20px;font-size:15px;color:#8cf;font-family:'Consolas',monospace;
+ background:rgba(0,0,0,.5);padding:10px 18px;border-radius:8px;display:inline-block;
+ border:1px solid #234}
+.hint{margin-top:24px;font-size:14px;color:#aac;line-height:1.7}
+.hint b{color:#4ac}
+.warning{margin-top:28px;padding:16px;background:rgba(255,0,0,.1);border:1px solid rgba(255,60,60,.4);
+ border-radius:10px;font-size:12px;color:#f84;line-height:1.6;text-align:left}
+.warning b{color:#f44}
+.features{margin-top:26px;padding-top:20px;border-top:1px solid #234;
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;font-size:12px;color:#9ab;text-align:left}
+.features div{padding:8px 12px;background:rgba(0,0,0,.35);border-radius:6px;border:1px solid #123}
+</style>
+</head>
+<body>
+<div class="starfield"></div>
+<div class="card">
+  <h1>ЗАЦЕПЕР</h1>
+  <div class="sub">i'm vensus</div>
+  <div class="v">v5.1 · Сапсан + DLC «Московское Кольцо»</div>
+  <a id="dl" class="dl-btn" download="i'm vensus.html">
+    <span class="icon">📥</span>Скачать игру
+  </a>
+  <div class="file-name">i'm vensus.html</div>
+  <p class="hint">Нажми на кнопку — файл <b>i'm vensus.html</b> скачается.<br>
+  Открой его в браузере (Chrome, Edge, Firefox) и играй.</p>
+  <div class="features">
+    <div>🚄 Сапсан Москва — СПб (650 км)</div>
+    <div>🚄 DLC МЦК · Ласточка (31 станция)</div>
+    <div>📱 Телефон: расписание, карта, музыка</div>
+    <div>🍔 Голод / жажда / зарядка</div>
+    <div>🛒 Магазин + промокоды</div>
+    <div>📖 Пролог для каждого маршрута</div>
+    <div>🚨 Экран предупреждения (ст. 267.1)</div>
+    <div>🚄 Встречные поезда</div>
+  </div>
+  <div class="warning">
+    <b>ВНИМАНИЕ!</b> Игра сделана для развлечения. Автор не привлекает никого к данному типу хобби!
+    За зацепинг грозит статья 267.1 УК РФ.
+  </div>
+</div>
+
+<textarea id="gameSource" style="display:none">
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Зацепер ОЖД v5.1 — Сапсан + МЦК DLC</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow:hidden;font-family:'Segoe UI',Arial,sans-serif;background:#000;color:#fff;user-select:none}
+#cv{position:fixed;inset:0;display:block}
+.screen{position:fixed;inset:0;pointer-events:none}
+.screen>*{pointer-events:auto}
+.hidden{display:none!important}
+
+#warningScreen{position:fixed;inset:0;background:#000;z-index:9000;display:flex;align-items:center;justify-content:center;padding:30px}
+#warningBox{max-width:760px;width:100%;background:rgba(15,5,8,.95);border:3px solid #f44;border-radius:18px;
+ padding:44px 40px;text-align:center;box-shadow:0 0 100px rgba(255,40,40,.5);animation:warnPulse 2.5s infinite}
+@keyframes warnPulse{0%,100%{box-shadow:0 0 100px rgba(255,40,40,.5)}50%{box-shadow:0 0 140px rgba(255,40,40,.85)}}
+#warningBox .warn-title{color:#f44;font-size:42px;font-weight:900;letter-spacing:6px;margin-bottom:26px;
+ text-shadow:0 0 20px #f44,0 0 40px #f44;animation:blink 1.2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.65}}
+#warningBox .warn-line{color:#f44;font-size:18px;font-weight:bold;line-height:1.8;margin-bottom:16px;letter-spacing:1px}
+#warningBox .warn-line.big{font-size:22px;margin-bottom:22px}
+#warningBox .warn-article{color:#ffa;font-size:15px;margin-top:22px;line-height:1.6;
+ background:rgba(255,0,0,.1);padding:14px;border-radius:8px;border:1px solid rgba(255,60,60,.4)}
+#warningBox .warn-btn{margin-top:30px;padding:18px 46px;background:linear-gradient(135deg,#8a1420,#4a0a10);
+ border:2px solid #f44;color:#fff;border-radius:10px;cursor:pointer;font-family:inherit;
+ font-size:20px;font-weight:bold;letter-spacing:2px;transition:.2s}
+#warningBox .warn-btn:hover{background:linear-gradient(135deg,#c81e2e,#7a1420);
+ box-shadow:0 0 40px rgba(255,60,60,.7);transform:scale(1.05)}
+
+#prologueScreen{position:fixed;inset:0;background:#000;z-index:8500;display:flex;align-items:center;justify-content:center;padding:30px}
+#prologueBox{max-width:720px;width:100%;background:linear-gradient(135deg,rgba(15,10,25,.98),rgba(5,5,15,.98));
+ border:2px solid #4ac;border-radius:18px;padding:44px 44px;box-shadow:0 0 80px rgba(74,138,255,.4);position:relative;overflow:hidden}
+#prologueBox::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;
+ background:linear-gradient(90deg,transparent,#4ac,transparent)}
+#prologueBox h2{color:#4ac;font-size:26px;letter-spacing:3px;margin-bottom:6px;text-align:center;text-transform:uppercase}
+#prologueBox .route-name{color:#ff4a8a;font-size:14px;letter-spacing:2px;margin-bottom:30px;text-align:center;
+ text-transform:uppercase;font-weight:bold}
+#prologueBox .story{color:#dde;font-size:17px;line-height:1.85;margin-bottom:26px;font-style:italic}
+#prologueBox .story b{color:#4ac;font-style:normal;font-weight:bold}
+#prologueBox .story .hero{color:#fff;font-weight:bold;font-style:normal;border-bottom:2px solid #4ac;padding:0 4px}
+#prologueBox .prologue-hint{color:#789;font-size:13px;margin-bottom:26px;padding:12px;
+ background:rgba(74,138,255,.08);border-left:3px solid #4ac;border-radius:4px;line-height:1.6}
+#prologueBox .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+#prologueBox .btns button{padding:14px 32px;background:linear-gradient(135deg,#14294a,#0a1a30);
+ border:2px solid #4ac;color:#fff;border-radius:10px;cursor:pointer;font-family:inherit;
+ font-size:16px;font-weight:bold;letter-spacing:1px;transition:.2s;min-width:180px}
+#prologueBox .btns button:hover{background:linear-gradient(135deg,#1e4272,#0f2848);transform:translateY(-2px);
+ box-shadow:0 0 30px rgba(74,138,255,.6)}
+#prologueBox .btns button.go{border-color:#4c8;background:linear-gradient(135deg,#14503a,#0a3020)}
+#prologueBox .btns button.go:hover{background:linear-gradient(135deg,#1e7048,#0f4028);box-shadow:0 0 30px rgba(76,200,136,.6)}
+
+#menuPanel{position:absolute;right:0;top:0;width:420px;height:100vh;
+ background:linear-gradient(180deg,rgba(5,10,25,.92),rgba(10,20,40,.96));
+ padding:40px;display:flex;flex-direction:column;gap:14px;border-left:2px solid #4ac;backdrop-filter:blur(8px)}
+#menuPanel h1{color:#4ac;font-size:34px;letter-spacing:2px;text-shadow:0 0 20px #4ac}
+#menuPanel .sub{color:#789;margin-bottom:24px;font-size:14px;letter-spacing:1px}
+.menu-btn{background:linear-gradient(135deg,#14294a,#0a1a30);color:#fff;border:1px solid #4a8;
+ padding:16px 20px;font-size:17px;cursor:pointer;border-radius:8px;text-align:left;
+ transition:.2s;font-family:inherit}
+.menu-btn:hover{background:linear-gradient(135deg,#1e4272,#0f2848);transform:translateX(-6px);
+ box-shadow:0 0 20px rgba(74,138,255,.4)}
+.menu-btn.dlc{border-color:#e63946;background:linear-gradient(135deg,#4a1420,#2a0a10)}
+.menu-btn.dlc:hover{background:linear-gradient(135deg,#7a1e2a,#4a1020);box-shadow:0 0 20px #e63946}
+.player-info{margin-top:auto;display:flex;gap:14px;align-items:center;background:rgba(0,0,0,.4);
+ padding:14px;border-radius:8px;border:1px solid #234}
+.player-info img{width:56px;height:56px;border-radius:50%;border:2px solid #4ac;object-fit:cover;background:#234}
+#nickDisplay{font-size:17px;font-weight:bold}
+#moneyDisplay{color:#4ac;font-size:14px;margin-top:2px}
+
+.panel{position:absolute;right:40px;top:40px;width:520px;max-height:calc(100vh - 80px);
+ background:rgba(5,12,28,.95);padding:30px;border-radius:14px;border:1px solid #4a8;
+ overflow-y:auto;backdrop-filter:blur(10px)}
+.panel h2{color:#4ac;margin-bottom:20px;letter-spacing:1px}
+.panel label{display:block;margin:12px 0;font-size:14px;color:#9ab}
+.panel input[type=text],.panel input[type=file]{width:100%;padding:11px;margin-top:6px;background:#0a1a30;
+ border:1px solid #4a8;color:#fff;border-radius:6px;font-size:14px;font-family:inherit}
+.panel button{padding:10px 22px;background:#14294a;color:#fff;border:1px solid #4a8;
+ border-radius:6px;cursor:pointer;margin:6px 6px 6px 0;font-family:inherit;font-size:14px}
+.panel button:hover{background:#1e4272}
+.section{margin:22px 0;padding-top:12px;border-top:1px solid #234}
+.section h3{color:#4ac;font-size:15px;margin-bottom:12px;letter-spacing:1px;text-transform:uppercase}
+.shop-item{display:flex;justify-content:space-between;align-items:center;padding:14px;
+ margin:8px 0;background:rgba(0,0,0,.4);border-radius:8px;border:1px solid #123;gap:12px}
+.shop-item .info{flex:1}
+.shop-item .name{font-weight:bold;font-size:15px}
+.shop-item .desc{color:#789;font-size:12px;margin-top:3px}
+.shop-item .price{color:#4ac;font-weight:bold;min-width:90px;text-align:right}
+.shop-item button{padding:8px 14px;margin:0;font-size:13px}
+.shop-item button.owned{background:#264;border-color:#4a4;cursor:default}
+.promo{display:flex;gap:8px;margin:15px 0}
+.promo input{flex:1;padding:11px;background:#0a1a30;border:1px solid #4a8;color:#fff;border-radius:6px}
+.promo button{margin:0}
+
+#lineMap{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:78%;max-width:1000px;
+ height:78px;background:rgba(0,0,0,.55);border-radius:10px;border:1px solid #234}
+#lineMapSvg{width:100%;height:100%}
+#hudStats{position:absolute;top:100px;right:20px;background:rgba(0,0,0,.55);padding:12px 18px;
+ border-radius:8px;border:1px solid #234;font-size:13px;text-align:right;line-height:1.7}
+#hudStats .money{color:#4ac;font-weight:bold;font-size:16px}
+#hudStats .speed{color:#4af;font-weight:bold;font-size:20px}
+#hudStats .risk{color:#f84}
+#hudStats .needs{color:#8cf;font-size:12px;margin-top:6px;border-top:1px solid #234;padding-top:6px}
+#exitGame{position:absolute;top:20px;left:20px;padding:10px 20px;background:rgba(90,20,20,.8);
+ border:1px solid #f44;color:#fff;border-radius:6px;cursor:pointer;font-family:inherit;font-size:13px;z-index:50}
+
+#platformUI{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+ display:flex;gap:14px;z-index:40;flex-wrap:wrap;justify-content:center}
+.platform-btn{padding:14px 22px;background:rgba(10,30,60,.9);border:2px solid #4a8;color:#fff;
+ border-radius:10px;cursor:pointer;font-family:inherit;font-size:14px;transition:.2s;
+ display:flex;flex-direction:column;align-items:center;gap:5px;min-width:170px}
+.platform-btn:hover{background:rgba(30,66,114,.95);box-shadow:0 0 20px #4a8;transform:translateY(-3px)}
+.platform-btn .big{font-size:22px}
+.platform-btn.jump{border-color:#4c8;background:rgba(20,60,40,.9)}
+.platform-btn.city{border-color:#c8a;background:rgba(80,40,60,.9)}
+
+#phoneBtn{position:absolute;top:100px;left:20px;padding:12px 16px;background:rgba(40,20,60,.9);
+ border:2px solid #86c;color:#fff;border-radius:10px;cursor:pointer;font-family:inherit;font-size:14px;z-index:40}
+
+#phoneOverlay{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;
+ justify-content:center;z-index:200;backdrop-filter:blur(4px)}
+#phoneScreen{width:390px;height:740px;max-height:96vh;background:#111;border-radius:32px;
+ border:3px solid #333;padding:14px;display:flex;flex-direction:column}
+#phoneNotch{width:80px;height:18px;background:#000;border-radius:0 0 12px 12px;margin:0 auto}
+#phoneHeader{display:flex;justify-content:space-between;padding:8px 14px 4px;font-size:12px;color:#888}
+#phoneContent{flex:1;background:#1a1a20;border-radius:16px;padding:14px;overflow-y:auto;margin-top:6px}
+#phoneTabs{display:flex;gap:5px;margin-top:10px}
+.phone-tab{flex:1;padding:8px 2px;background:#222;color:#888;border:none;border-radius:8px;
+ cursor:pointer;font-family:inherit;font-size:10px;line-height:1.4}
+.phone-tab.active{background:#4ac;color:#fff}
+.phone-tab:hover{background:#333;color:#fff}
+
+.sched-row{display:flex;justify-content:space-between;padding:8px 4px;border-bottom:1px solid #2a2a30;font-size:12px}
+.sched-row.passed{color:#555}
+.sched-row.current{color:#4ac;font-weight:bold;background:rgba(74,138,255,.1);padding-left:8px;border-radius:4px}
+.sched-row .st-name{flex:1}
+.sched-row .st-time{color:#789;font-size:11px}
+.speedo{display:flex;flex-direction:column;align-items:center;padding:20px 0}
+.speedo .big-speed{font-size:64px;font-weight:bold;color:#4af;text-shadow:0 0 20px #4af}
+.speedo .unit{font-size:16px;color:#789;margin-top:-10px}
+.speedo .bar{width:100%;height:14px;background:#222;border-radius:7px;margin-top:20px;overflow:hidden}
+.speedo .bar-fill{height:100%;background:linear-gradient(90deg,#4a8,#4af,#f4a)}
+.speedo .info{color:#888;font-size:12px;margin-top:12px;text-align:center;line-height:1.6}
+.friend{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #2a2a30}
+.friend-avatar{width:40px;height:40px;border-radius:50%;background:#234;border:2px solid #4ac;
+ display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:bold}
+.friend-info{flex:1}
+.friend-name{font-size:13px;font-weight:bold}
+.friend-status{font-size:11px;color:#789;margin-top:2px}
+.friend-status.online{color:#4c8}
+.friend-status.riding{color:#fa4}
+
+.m-header{text-align:center;margin-bottom:12px}
+.m-logo{font-size:24px;font-weight:900;letter-spacing:2px;color:#ff4a8a;text-shadow:0 0 14px rgba(255,74,138,.7);font-style:italic}
+.m-sub{font-size:11px;color:#789;letter-spacing:1px}
+.m-now{display:flex;align-items:center;gap:12px;background:rgba(255,74,138,.08);
+ border:1px solid rgba(255,74,138,.3);border-radius:10px;padding:12px;margin-bottom:12px}
+.m-cover{width:54px;height:54px;border-radius:10px;background:linear-gradient(135deg,#ff4a8a,#7a2a8a);
+ display:flex;align-items:center;justify-content:center;font-size:26px}
+.m-now-name{font-size:15px;font-weight:bold}
+.m-now-artist{font-size:11px;color:#789}
+.m-progress{height:6px;background:#222;border-radius:3px;overflow:hidden;margin-bottom:12px}
+.m-progress-fill{height:100%;background:linear-gradient(90deg,#ff4a8a,#ffa04a)}
+.m-controls{display:flex;justify-content:center;align-items:center;gap:18px;margin-bottom:12px}
+.m-controls button{width:46px;height:46px;border-radius:50%;background:#222;border:1px solid #444;
+ color:#fff;font-size:18px;cursor:pointer;font-family:inherit}
+.m-controls .m-play{width:58px;height:58px;font-size:24px;background:linear-gradient(135deg,#ff4a8a,#b02a6a);border-color:#ff4a8a}
+.m-volume{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:14px}
+.m-volume input{flex:1;accent-color:#ff4a8a}
+.m-list{display:flex;flex-direction:column;gap:4px}
+.m-track{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer}
+.m-track:hover{background:#252530}
+.m-track.active{background:rgba(255,74,138,.15);border:1px solid rgba(255,74,138,.35)}
+.m-icon{width:28px;text-align:center;font-size:15px}
+.m-name{font-size:13px;font-weight:bold}
+.m-artist{font-size:10px;color:#789}
+.m-dur{font-size:10px;color:#678}
+.m-info{flex:1}
+.m-upload{margin-top:10px;padding:10px;background:#222;border:1px dashed #555;border-radius:8px;
+ text-align:center;font-size:11px;color:#aaa;cursor:pointer}
+
+.map-container{width:100%;height:100%;background:#0a1520;border-radius:12px;position:relative;overflow:hidden}
+#routeMapCanvas{width:100%;height:100%;display:block}
+
+#changelogModal,#cityModal,#choiceDialog,#fragmentModal{position:fixed;inset:0;
+ background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;z-index:300;backdrop-filter:blur(6px)}
+#changelogBox,#cityBox,#choiceBox,#fragmentBox{background:linear-gradient(135deg,rgba(10,25,45,.98),rgba(5,15,30,.98));
+ padding:30px 36px;border-radius:16px;border:2px solid #4ac;max-height:88vh;overflow-y:auto;
+ box-shadow:0 0 80px rgba(74,138,255,.4);color:#dde}
+#changelogBox{max-width:640px}
+#cityBox{max-width:700px;width:90%}
+#choiceBox{max-width:520px;text-align:center}
+#fragmentBox{max-width:560px}
+#changelogBox h2,#cityBox h2{color:#4ac;margin-bottom:14px}
+#changelogBox .ver{color:#ff4a8a;font-weight:bold;font-size:18px;margin-bottom:12px}
+#changelogBox p{color:#cdd;line-height:1.8;font-size:14px;margin-bottom:14px}
+#changelogBox .warn{color:#f84;font-weight:bold}
+#changelogBox button,#cityBox .back-btn,#choiceBox button,#fragmentBox button{
+ margin-top:20px;padding:12px 26px;background:#14294a;color:#fff;border:1px solid #4ac;
+ border-radius:8px;cursor:pointer;font-family:inherit;font-size:15px}
+#cityBox .sub{color:#789;font-size:13px;margin-bottom:20px}
+.city-loc{display:flex;align-items:center;gap:16px;padding:16px;margin:10px 0;
+ background:rgba(0,0,0,.4);border-radius:12px;border:1px solid #234;cursor:pointer;transition:.2s}
+.city-loc:hover{background:rgba(30,66,114,.5);border-color:#4a8;transform:translateX(6px)}
+.city-loc .icon{font-size:36px}
+.city-loc .name{font-size:18px;font-weight:bold}
+.city-loc .desc{font-size:12px;color:#789;margin-top:3px}
+.city-loc .price{color:#4ac;font-weight:bold;margin-left:auto;font-size:15px}
+#choiceBox h3{color:#4ac;margin-bottom:10px;font-size:22px}
+#choiceBox p{color:#aac;margin-bottom:22px;line-height:1.5;font-size:14px}
+#choiceBox .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+#choiceBox button.yes{border-color:#4c8;background:linear-gradient(135deg,#14503a,#0a3020)}
+#fragmentBox h3{color:#86c;margin-bottom:8px;font-size:18px}
+#fragmentBox .stn{color:#4ac;font-size:14px;margin-bottom:18px;letter-spacing:1px}
+#fragmentBox .text{color:#dde;font-size:16px;line-height:1.7;font-style:italic;margin-bottom:22px}
+
+.achievement{position:fixed;top:100px;right:20px;background:linear-gradient(135deg,rgba(20,60,35,.95),rgba(10,40,20,.95));
+ padding:18px 22px;border-radius:10px;border:2px solid #4ac;max-width:360px;
+ animation:slideIn .35s;z-index:1000}
+@keyframes slideIn{from{transform:translateX(420px);opacity:0}to{transform:translateX(0);opacity:1}}
+.achievement .t{color:#4ac;font-weight:bold;margin-bottom:5px;font-size:15px}
+.achievement .d{color:#ccc;font-size:13px;line-height:1.4}
+.toast{position:fixed;bottom:40px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.85);
+ padding:12px 24px;border-radius:8px;border:1px solid #4ac;font-size:14px;z-index:1000;animation:fadeUp .3s}
+@keyframes fadeUp{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translate(-50%,0)}}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<div id="warningScreen">
+  <div id="warningBox">
+    <div class="warn-title">ВНИМАНИЕ!</div>
+    <div class="warn-line big">ИГРА СДЕЛАНА ДЛЯ РАЗВЛЕЧЕНИЯ.</div>
+    <div class="warn-line">АВТОР НЕ ПРИВЛЕКАЕТ НИКОГО К ДАННОМУ ТИПУ ХОББИ!</div>
+    <div class="warn-line">ЗА ЗАЦЕПИНГ ГРОЗИТ СТАТЬЯ 267.1 УК РФ.</div>
+    <div class="warn-article">
+      Статья 267.1 УК РФ — «Действия, угрожающие безопасной эксплуатации транспортных средств».
+      Зацепинг — это смертельно опасное увлечение. Реальные люди гибнут каждый год.
+      Если ты думаешь, что это «просто игра» — подумай ещё раз. В жизни нет кнопки «перезапуск».
+    </div>
+    <button class="warn-btn" id="warningAccept">Я ПОНЯЛ(А), ПРОДОЛЖИТЬ →</button>
+  </div>
+</div>
+
+<div id="prologueScreen" class="hidden">
+  <div id="prologueBox">
+    <h2>Пролог</h2>
+    <div class="route-name" id="prologueRouteName">—</div>
+    <div class="story" id="prologueStory"></div>
+    <div class="prologue-hint" id="prologueHint"></div>
+    <div class="btns">
+      <button onclick="closePrologue()">← Назад</button>
+      <button class="go" onclick="confirmPrologue()">🚄 Начать путь →</button>
+    </div>
+  </div>
+</div>
+
+<div id="menuScreen" class="screen hidden">
+  <div id="menuPanel">
+    <h1>ЗАЦЕПЕР</h1>
+    <div class="sub">ОКТЯБРЬСКАЯ Ж/Д · МЦК</div>
+    <button class="menu-btn" data-action="play-sapsan">▶ Сапсан: Москва — СПб</button>
+    <button class="menu-btn dlc" data-action="play-mcc">🚄 МЦК: Ласточка (DLC)</button>
+    <button class="menu-btn" data-action="shop">🛒 Магазин</button>
+    <button class="menu-btn" data-action="settings">⚙ Настройки</button>
+    <button class="menu-btn" data-action="changelog">📜 Таблица изменений</button>
+    <div class="player-info">
+      <img id="avatarPreview" alt="ava">
+      <div>
+        <div id="nickDisplay">Зацепер</div>
+        <div id="moneyDisplay">0 ₽</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="settingsScreen" class="screen hidden">
+  <div class="panel">
+    <h2>⚙ Настройки</h2>
+    <label>Ник<input type="text" id="nickInput" placeholder="Зацепер"></label>
+    <label><input type="checkbox" id="chatInput" checked> Чат и голос персонажа</label>
+    <label>Аватарка с компьютера<input type="file" id="avatarInput" accept="image/*"></label>
+    <div style="margin-top:20px"><button data-action="back">← Назад</button></div>
+  </div>
+</div>
+
+<div id="shopScreen" class="screen hidden">
+  <div class="panel">
+    <h2>🛒 Магазин</h2>
+    <div class="section"><h3>Снаряжение</h3><div id="shopItems"></div></div>
+    <div class="section"><h3>Скины Сапсана</h3><div id="shopSkins"></div></div>
+    <div class="section"><h3>Промокод</h3>
+      <div class="promo"><input type="text" id="promoInput" placeholder="Введите промокод...">
+      <button id="promoApply">Применить</button></div>
+    </div>
+    <div><button data-action="back">← Назад</button></div>
+  </div>
+</div>
+
+<div id="gameScreen" class="screen hidden">
+  <div id="lineMap"><svg id="lineMapSvg" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <div id="hudStats">
+    <div class="speed" id="hudSpeed">0 км/ч</div>
+    <div class="money" id="hudMoney">0 ₽</div>
+    <div id="hudKm">0 км</div>
+    <div class="risk" id="hudRisk">Риск: 0%</div>
+    <div id="hudStation">Москва-Ленинградская</div>
+    <div class="needs" id="hudNeeds">🍔 100% · 💧 100% · 🔋 100%</div>
+  </div>
+  <button id="exitGame">← В меню</button>
+  <button id="phoneBtn">📱 Телефон</button>
+  <div id="platformUI"></div>
+</div>
+
+<div id="phoneOverlay" class="hidden">
+  <div id="phoneScreen">
+    <div id="phoneNotch"></div>
+    <div id="phoneHeader"><span id="phoneTime">14:00</span><span>📶 100% 🔋</span></div>
+    <div id="phoneContent"></div>
+    <div id="phoneTabs">
+      <button class="phone-tab active" data-tab="schedule">📅<br>Расписание</button>
+      <button class="phone-tab" data-tab="speed">🚄<br>Спидометр</button>
+      <button class="phone-tab" data-tab="friends">👥<br>Друзья</button>
+      <button class="phone-tab" data-tab="music">🎵<br>Музыка</button>
+      <button class="phone-tab" data-tab="map">🗺️<br>Карта</button>
+    </div>
+  </div>
+</div>
+
+<div id="choiceDialog" class="hidden"></div>
+<div id="fragmentModal" class="hidden"></div>
+<div id="changelogModal" class="hidden"></div>
+<div id="cityModal" class="hidden"></div>
+
+<script>
+'use strict';
+
+function hash(n){const x=Math.sin(n*12.9898)*43758.5453;return x-Math.floor(x);}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function lerp(a,b,t){return a+(b-a)*t;}
+function rr(x,y,w,h,r){r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+
+const Audio2={ctx:null,wind:null,lastClack:0,
+ init(){if(this.ctx)return;try{this.ctx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}},
+ resume(){if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume();},
+ startAmbient(){if(!this.ctx||this.wind)return;const bs=this.ctx.sampleRate*2;const buf=this.ctx.createBuffer(1,bs,this.ctx.sampleRate);const d=buf.getChannelData(0);for(let i=0;i<bs;i++)d[i]=Math.random()*2-1;const src=this.ctx.createBufferSource();src.buffer=buf;src.loop=true;const flt=this.ctx.createBiquadFilter();flt.type='lowpass';flt.frequency.value=200;const g=this.ctx.createGain();g.gain.value=0;src.connect(flt);flt.connect(g);g.connect(this.ctx.destination);src.start();this.wind={src,filter:flt,gain:g};},
+ stopAmbient(){if(this.wind){try{this.wind.src.stop();}catch(e){}this.wind=null;}},
+ updateAmbient(speed,riding){if(!this.ctx||!this.wind)return;const t=this.ctx.currentTime;const windVol=riding?Math.min(0.28,speed*speed*0.000005):0;this.wind.gain.gain.linearRampToValueAtTime(windVol,t+0.1);this.wind.filter.frequency.linearRampToValueAtTime(150+speed*3,t+0.1);if(riding&&speed>40){const now=performance.now();const interval=Math.max(70,1400-speed*3.5);if(now-this.lastClack>interval){this.lastClack=now;this.playClack(speed);}}},
+ playClack(speed){if(!this.ctx)return;const t=this.ctx.currentTime;const vol=Math.min(0.35,0.06+speed*0.0012);for(let i=0;i<2;i++){const o=this.ctx.createOscillator();const g=this.ctx.createGain();o.type='sine';o.frequency.setValueAtTime(45+Math.random()*30,t+i*0.055);o.frequency.exponentialRampToValueAtTime(28,t+i*0.055+0.09);g.gain.setValueAtTime(0,t+i*0.055);g.gain.linearRampToValueAtTime(vol,t+i*0.055+0.006);g.gain.exponentialRampToValueAtTime(0.001,t+i*0.055+0.12);o.connect(g);g.connect(this.ctx.destination);o.start(t+i*0.055);o.stop(t+i*0.055+0.14);}},
+ horn(dur){if(!this.ctx)return;dur=dur||1.0;const t=this.ctx.currentTime;[311,415,370].forEach(f=>{const o=this.ctx.createOscillator();const g=this.ctx.createGain();o.type='sawtooth';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.10,t+0.08);g.gain.setValueAtTime(0.10,t+dur-0.25);g.gain.linearRampToValueAtTime(0,t+dur);o.connect(g);g.connect(this.ctx.destination);o.start(t);o.stop(t+dur);});},
+ chime(){if(!this.ctx)return;const t=this.ctx.currentTime;[660,880,1320].forEach((f,i)=>{const o=this.ctx.createOscillator();const g=this.ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*0.15);g.gain.linearRampToValueAtTime(0.14,t+i*0.15+0.02);g.gain.exponentialRampToValueAtTime(0.001,t+i*0.15+0.4);o.connect(g);g.connect(this.ctx.destination);o.start(t+i*0.15);o.stop(t+i*0.15+0.5);});},
+ beep(f,d,type,vol){if(!this.ctx)return;const t=this.ctx.currentTime;const o=this.ctx.createOscillator();const g=this.ctx.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(vol||0.1,t);g.gain.exponentialRampToValueAtTime(0.001,t+d);o.connect(g);g.connect(this.ctx.destination);o.start(t);o.stop(t+d);},
+};
+function ensureAudio(){if(!Audio2.ctx)Audio2.init();if(Audio2.ctx&&Audio2.ctx.state==='suspended')Audio2.resume();}
+let lastSpeak=0;
+function speak(text){if(!game.chatEnabled)return;if(!('speechSynthesis'in window))return;const now=Date.now();if(now-lastSpeak<2800)return;lastSpeak=now;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ru-RU';u.rate=0.95;u.pitch=1.0;u.volume=0.9;speechSynthesis.speak(u);}catch(e){}}
+
+const SAPSAN_STATIONS=[
+  {n:'Москва-Ленинградская',k:0,t:0,d:'Октябрьский вокзал — начало легендарного маршрута.',stop:true},
+  {n:'Химки',k:18,t:5,d:'Городской округ Химки, Московская область.',stop:true},
+  {n:'Сходня',k:27,t:8,d:'Микрорайон Химок, станция Октябрьской ЖД.',stop:false},
+  {n:'Крюково',k:37,t:11,d:'Станция Зеленограда — спутника Москвы.',stop:true},
+  {n:'Поварово',k:47,t:14,d:'Посёлок в Солнечногорском районе.',stop:false},
+  {n:'Подсолнечная',k:65,t:20,d:'Станция города Солнечногорск.',stop:true},
+  {n:'Клин',k:89,t:28,d:'Древний город Клин — родина Чайковского.',stop:true},
+  {n:'Решетниково',k:105,t:33,d:'Посёлок в Клинском районе.',stop:false},
+  {n:'Завидово',k:128,t:41,d:'Известный курорт и заповедник.',stop:false},
+  {n:'Редкино',k:145,t:47,d:'Посёлок городского типа в Тверской области.',stop:false},
+  {n:'Тверь',k:167,t:54,d:'Областной центр, столица Верхневолжья.',stop:true},
+  {n:'Бологое',k:301,t:112,d:'Крупный ЖД-узел ровно на полпути.',stop:true},
+  {n:'Окуловка',k:375,t:140,d:'Город в Новгородской области.',stop:true},
+  {n:'Венсуская',k:380,t:142,d:'Заброшенная платформа. Говорят, тут бывал сам Венсус.',stop:true,special:'vensus'},
+  {n:'Малая Вишера',k:419,t:158,d:'Город в Новгородской области.',stop:false},
+  {n:'Чудово',k:459,t:176,d:'Узел, где сходятся две железные дороги.',stop:true},
+  {n:'Тосно',k:512,t:198,d:'Город в Ленинградской области.',stop:false},
+  {n:'Колпино',k:578,t:225,d:'Город-спутник Санкт-Петербурга.',stop:true},
+  {n:'Санкт-Петербург-Главный',k:650,t:260,d:'Московский вокзал — конечная остановка.',stop:true},
+];
+const SAPSAN_FRAGMENTS=[
+  'Начало. Гул вокзала, объявления, запах креозота и кофе.',
+  'Утро. Платформа в тумане. Сапсан уже близко.',
+  'Река под мостом. В окнах электрички мелькают лица.',
+  'Зеленоград. Город, который построили на пустом месте.',
+  'Сосны. Тишина. Поезд не останавливается — только свистит.',
+  'Солнечногорск. Озеро Сенеж где-то рядом.',
+  'Город Чайковского. Только стук колёс. Тук-тук, тук-тук.',
+  'Леса. Бесконечные леса. Здесь легко забыть про города.',
+  'Заповедник. Тут видят лосей. А я вижу только рельсы.',
+  'Тверская область. Полпути. Ветер становится сильнее.',
+  'Волга. Широкая, спокойная. Я отпускаю мысли.',
+  'Город между двух столиц. Ровно 300 км от Москвы.',
+  'Новгородчина. Красота суровая, как характер машиниста.',
+  'Маленький город с большим именем. Осталось немного.',
+  'Узел, где сходятся дороги. А мой путь один.',
+  'Ленобласть. Воздух другой — влажный, северный.',
+  'Пригород. Почти приехали. Я уже вижу шпиль Адмиралтейства.',
+  'Московский вокзал. Конец пути. Или начало нового?',
+];
+
+const MCC_STATIONS=[
+  {n:'Окружная',k:0,t:0,d:'Начало кольца. Отсюда можно попасть в любую точку.',stop:true},
+  {n:'Владыкино',k:1.4,t:1,d:'Тихий район на севере Москвы.',stop:true},
+  {n:'Ботанический сад',k:4.3,t:3,d:'Зелёный оазис среди бетона.',stop:true},
+  {n:'Ростокино',k:6.1,t:4,d:'Здесь пахнет заводами и историей.',stop:true},
+  {n:'Белокаменная',k:8.7,t:6,d:'Белый камень, белая мечта.',stop:true},
+  {n:'Бульвар Рокоссовского',k:11.3,t:8,d:'Память о маршале.',stop:true},
+  {n:'Локомотив',k:12.9,t:9,d:'Стадион и футбольные кричалки.',stop:true},
+  {n:'Измайлово',k:14.5,t:10,d:'Лес, пруды и тишина.',stop:true},
+  {n:'Соколиная Гора',k:16.6,t:12,d:'Высоко, просторно.',stop:true},
+  {n:'Шоссе Энтузиастов',k:18.0,t:13,d:'Дорога к мечте.',stop:true},
+  {n:'Андроновка',k:19.5,t:14,d:'Здесь сходятся пути.',stop:true},
+  {n:'Нижегородская',k:21.3,t:15,d:'Большая, светлая, современная.',stop:true},
+  {n:'Новохохловская',k:22.4,t:16,d:'Маленькая, уютная.',stop:true},
+  {n:'Угрешская',k:23.8,t:17,d:'Старая Москва.',stop:true},
+  {n:'Дубровка',k:25.2,t:18,d:'Где-то рядом — парк.',stop:true},
+  {n:'Автозаводская',k:26.4,t:19,d:'Заводы, заводы...',stop:true},
+  {n:'ЗИЛ',k:27.8,t:20,d:'Завод имени Лихачёва, вечная память.',stop:true},
+  {n:'Верхние Котлы',k:29.9,t:22,d:'Высоко и красиво.',stop:true},
+  {n:'Крымская',k:30.7,t:23,d:'Крымский мост где-то рядом.',stop:true},
+  {n:'Площадь Гагарина',k:32.2,t:24,d:'Космос, космос.',stop:true},
+  {n:'Лужники',k:34.5,t:26,d:'Большой стадион и большие победы.',stop:true},
+  {n:'Кутузовская',k:37.2,t:28,d:'Память о генерале.',stop:true},
+  {n:'Деловой центр',k:38.1,t:29,d:'Стекло и амбиции.',stop:true},
+  {n:'Шелепиха',k:39.2,t:30,d:'Новая точка на карте.',stop:true},
+  {n:'Хорошёво',k:41.8,t:32,d:'Хорошо здесь.',stop:true},
+  {n:'Зорге',k:43.0,t:33,d:'Рихард Зорге, разведчик.',stop:true},
+  {n:'Панфиловская',k:44.3,t:34,d:'28 героев.',stop:true},
+  {n:'Стрешнево',k:46.1,t:35,d:'Тихий, зелёный район.',stop:true},
+  {n:'Балтийская',k:47.7,t:36,d:'Ветер с Балтики.',stop:true},
+  {n:'Коптево',k:49.8,t:38,d:'Здесь тихо, по-домашнему.',stop:true},
+  {n:'Лихоборы',k:51.9,t:40,d:'Конец кольца. Или начало нового?',stop:true},
+];
+const MCC_FRAGMENTS=[
+  'Окружная. Начало кольца. Отсюда можно попасть в любую точку.',
+  'Владыкино. Тихий район на севере Москвы.',
+  'Ботанический сад. Зелёный оазис среди бетона.',
+  'Ростокино. Здесь пахнет заводами и историей.',
+  'Белокаменная. Белый камень, белая мечта.',
+  'Бульвар Рокоссовского. Память о маршале.',
+  'Локомотив. Стадион и футбольные кричалки.',
+  'Измайлово. Лес, пруды и тишина.',
+  'Соколиная Гора. Высоко, просторно.',
+  'Шоссе Энтузиастов. Дорога к мечте.',
+  'Андроновка. Здесь сходятся пути.',
+  'Нижегородская. Большая, светлая, современная.',
+  'Новохохловская. Маленькая, уютная.',
+  'Угрешская. Старая Москва.',
+  'Дубровка. Где-то рядом — парк.',
+  'Автозаводская. Заводы, заводы...',
+  'ЗИЛ. Завод имени Лихачёва, вечная память.',
+  'Верхние Котлы. Высоко и красиво.',
+  'Крымская. Крымский мост где-то рядом.',
+  'Площадь Гагарина. Космос, космос.',
+  'Лужники. Большой стадион и большие победы.',
+  'Кутузовская. Память о генерале.',
+  'Деловой центр. Стекло и амбиции.',
+  'Шелепиха. Новая точка на карте.',
+  'Хорошёво. Хорошо здесь.',
+  'Зорге. Рихард Зорге, разведчик.',
+  'Панфиловская. 28 героев.',
+  'Стрешнево. Тихий, зелёный район.',
+  'Балтийская. Ветер с Балтики.',
+  'Коптево. Здесь тихо, по-домашнему.',
+  'Лихоборы. Конец кольца. Или начало нового?',
+];
+
+const SPEED_LIMITS_SAP=[{from:0,to:45,max:200},{from:150,to:180,max:220},{from:290,to:310,max:220},{from:450,to:470,max:200},{from:600,to:650,max:180}];
+const PANTO_POSITIONS=[0.15,0.4,0.65,0.9];
+
+const ROUTES={
+  sapsan:{
+    id:'sapsan', name:'Москва — Санкт-Петербург',
+    trainName:'ЭВС2', maxSpeed:250, totalKm:650,
+    stations:SAPSAN_STATIONS, fragments:SAPSAN_FRAGMENTS,
+    speedLimits:SPEED_LIMITS_SAP, pantoPositions:PANTO_POSITIONS,
+    timeScale:20, dwell:20, trainNum:['ЭВС2-01','ЭВС2-05','ЭВС2-12','ЭВС1-08','ЭВС2-24'],
+    trainType:'sapsan',
+    prologue:{
+      title:'Сапсан · Москва — Санкт-Петербург',
+      story:(name)=>`Вы — <span class="hero">${name}</span>. Вы хотите доехать до Питера к друзьям — <b>бесплатно</b>. Но в вас просыпается адреналин, и вы решаете проехать на <b>крыше Сапсана</b>!<br><br>Но у вас нет денег — только <b>телефон</b>, и то ненадолго...<br><br>Ну, посмотрим, что будет дальше...`,
+      hint:'💡 Совет: следи за зарядом телефона и запасами еды. На крыше Сапсана опасно — держись крепче.'
+    }
+  },
+  mcc:{
+    id:'mcc', name:'Московское Центральное Кольцо',
+    trainName:'ЭС2Г', maxSpeed:110, totalKm:51.9,
+    stations:MCC_STATIONS, fragments:MCC_FRAGMENTS,
+    speedLimits:[], pantoPositions:[],
+    timeScale:8, dwell:15, trainNum:['ЭС2Г-012','ЭС2Г-045','ЭС2Г-078','ЭС2Г-103','ЭС2Г-056'],
+    trainType:'lastochka',
+    prologue:{
+      title:'МЦК · Московское Центральное Кольцо',
+      story:(name)=>`Вы — <span class="hero">${name}</span>, житель Москвы. Вы решили проехать <b>знаменитое кольцо всего города</b>!<br><br>У вас есть только <b>телефон</b>, да и то ненадолго...<br><br>Ну, посмотрим, что судьба покажет.`,
+      hint:'💡 Совет: 31 станция, 52 километра, 5 вагонов «Ласточки». Всё как в жизни — только на крыше.'
+    }
+  }
+};
+
+const FRIENDS=[
+  {n:'Кирилл_СПб',s:'В пути на Сапсане',st:'riding',a:'К'},
+  {n:'Маша_Клин',s:'Онлайн',st:'online',a:'М'},
+  {n:'Ден4ик',s:'Ждёт поезд на Твери',st:'online',a:'Д'},
+  {n:'Зацепер228',s:'На крыше вагона №7',st:'riding',a:'З'},
+  {n:'Ванёк_ОЖД',s:'Спит в электричке',st:'online',a:'В'},
+  {n:'SapsanFan',s:'Смотрит расписание',st:'online',a:'S'},
+];
+
+const SKINS={
+  normal:{name:'Обычный Сапсан',price:0,body:'#e6e8ee',stripe:'#d3222a',skirt:'#1e4fa0',nose:'#d3222a',roof:'#3b3f46'},
+  silver:{name:'Серебряный',price:100,body:'#f4f5fa',stripe:'#8a9099',skirt:'#6a7078',nose:'#9aa0aa',roof:'#5a5f66'},
+  gold:{name:'Золотой',price:1000,body:'#d4af37',stripe:'#8b6914',skirt:'#6e5210',nose:'#b8901c',roof:'#4a3a10'},
+  ice:{name:'ICE',price:10000,body:'#f2f2f2',stripe:'#c00000',skirt:'#8a8a8a',nose:'#c00000',roof:'#4a4a4a'},
+  newyear:{name:'Новогодний',price:-1,body:'#e6e8ee',stripe:'#d3222a',skirt:'#1e4fa0',nose:'#d3222a',roof:'#3b3f46',garland:true},
+};
+
+const Music={ctx:null,master:null,playing:false,trackIndex:0,step:0,nextNoteTime:0,timer:null,volume:0.55,hatBuf:null,customAudio:null,customName:'',
+ tracks:[
+  {name:'Сапсан 250',artist:'Хер Музыка',bpm:150,root:57,dur:'0:24',drums:true,lead:[0,null,7,12,null,7,12,15,0,null,7,12,14,12,7,5],bass:[0,null,0,null,0,null,7,null,0,null,0,null,5,null,7,null]},
+  {name:'Октябрьская линия',artist:'Хер Музыка',bpm:112,root:55,dur:'0:32',drums:true,lead:[12,null,10,7,5,null,7,10,12,null,15,12,10,7,5,null],bass:[0,null,0,null,5,null,5,null,7,null,7,null,3,null,3,null]},
+  {name:'Ночь на крыше',artist:'Хер Музыка',bpm:82,root:52,dur:'0:40',drums:false,lead:[0,null,null,7,null,null,12,null,0,null,null,7,null,10,null,null],bass:[0,null,null,null,0,null,null,null,5,null,null,null,5,null,null,null]},
+  {name:'Зацеп',artist:'Хер Музыка',bpm:166,root:60,dur:'0:20',drums:true,lead:[0,12,7,12,0,12,7,14,0,12,7,12,5,12,7,5],bass:[0,0,0,0,0,0,0,0,5,5,5,5,7,7,7,7]},
+  {name:'Я твой цветочек (HARDTEKK)',artist:'ВЕНСУС / dj plague',bpm:132,root:60,dur:'2:34',drums:true,lead:[0,12,7,12,0,12,7,14,0,12,7,12,5,12,7,5],bass:[0,null,0,null,0,null,7,null,0,null,0,null,5,null,7,null]},
+ ],
+ init(){if(!this.ctx){ensureAudio();this.ctx=Audio2.ctx;if(!this.ctx)return false;this.master=this.ctx.createGain();this.master.gain.value=this.volume*0.35;this.master.connect(this.ctx.destination);}return true;},
+ play(){if(!this.init())return;this.ctx.resume();if(this.customAudio){this.customAudio.play();this.playing=true;return;}if(this.playing)return;this.playing=true;this.nextNoteTime=this.ctx.currentTime+0.06;this.timer=setInterval(()=>this.scheduler(),25);},
+ pause(){this.playing=false;if(this.customAudio){this.customAudio.pause();}if(this.timer){clearInterval(this.timer);this.timer=null;}},
+ toggle(){this.playing?this.pause():this.play();},
+ next(){this.pause();this.trackIndex=(this.trackIndex+1)%this.tracks.length;this.step=0;this.customAudio=null;if(this.ctx)this.nextNoteTime=this.ctx.currentTime+0.06;},
+ prev(){this.pause();this.trackIndex=(this.trackIndex-1+this.tracks.length)%this.tracks.length;this.step=0;this.customAudio=null;if(this.ctx)this.nextNoteTime=this.ctx.currentTime+0.06;},
+ setVolume(v){this.volume=clamp(v,0,1);if(this.master)this.master.gain.value=this.volume*0.35;if(this.customAudio)this.customAudio.volume=this.volume;},
+ loadCustomFile(file){const url=URL.createObjectURL(file);if(this.customAudio){this.customAudio.pause();}this.customAudio=new Audio(url);this.customAudio.volume=this.volume;this.customName=file.name.replace(/\.[^.]+$/,'');this.playing=true;this.customAudio.play();},
+ scheduler(){if(!this.playing||!this.ctx||this.customAudio)return;const tr=this.tracks[this.trackIndex];const stepDur=60/tr.bpm/4;let guard=0;while(this.nextNoteTime<this.ctx.currentTime+0.15&&guard++<40){this.playStep(tr,this.step,this.nextNoteTime,stepDur);this.nextNoteTime+=stepDur;this.step=(this.step+1)%tr.lead.length;}},
+ playStep(tr,step,time,stepDur){const lead=tr.lead[step];if(lead!==null&&lead!==undefined){this.note(this.freq(tr.root+lead),time,stepDur*1.6,'triangle',0.14);}const bass=tr.bass[step%tr.bass.length];if(bass!==null&&bass!==undefined){this.note(this.freq(tr.root-24+bass),time,stepDur*2.4,'sine',0.20);}if(tr.drums){if(step%4===0)this.kick(time);if(step%2===0)this.hat(time);}},
+ note(freq,time,dur,wave,vol){const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type=wave;o.frequency.value=freq;g.gain.setValueAtTime(0.0001,time);g.gain.linearRampToValueAtTime(vol,time+0.012);g.gain.exponentialRampToValueAtTime(0.0001,time+dur);o.connect(g);g.connect(this.master);o.start(time);o.stop(time+dur+0.05);},
+ kick(time){const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type='sine';o.frequency.setValueAtTime(150,time);o.frequency.exponentialRampToValueAtTime(45,time+0.12);g.gain.setValueAtTime(0.30,time);g.gain.exponentialRampToValueAtTime(0.001,time+0.18);o.connect(g);g.connect(this.master);o.start(time);o.stop(time+0.2);},
+ hat(time){if(!this.hatBuf){const bs=Math.floor(this.ctx.sampleRate*0.06);const buf=this.ctx.createBuffer(1,bs,this.ctx.sampleRate);const d=buf.getChannelData(0);for(let i=0;i<bs;i++)d[i]=(Math.random()*2-1)*(1-i/bs);this.hatBuf=buf;}const src=this.ctx.createBufferSource();src.buffer=this.hatBuf;const flt=this.ctx.createBiquadFilter();flt.type='highpass';flt.frequency.value=7000;const g=this.ctx.createGain();g.gain.value=0.10;src.connect(flt);flt.connect(g);g.connect(this.master);src.start(time);},
+ freq(m){return 440*Math.pow(2,(m-69)/12);},
+};
+
+const game={
+ state:'menu', route:'sapsan', money:0, nickname:'Зацепер', avatar:null, chatEnabled:true,
+ inventory:{rope:false,gloves:false,mask:false},
+ skins:{normal:true,silver:false,gold:false,ice:false,newyear:false},
+ selectedSkin:'normal', achievements:[], foundFragments:{}, promoUsed:{},
+ currentStation:0, scrollPos:0, risk:0, grip:true, ropeMode:false, waving:false,
+ playerLocation:'platform', playerPos:0.5,
+ station:{playerX:260, walking:false},
+ train:{speed:0, progress:0, state:'stopped', dwellTimer:20, number:'ЭВС2-01', hasPlayer:false, emptyOffset:0},
+ nextTrainTimer:0, hunger:100, thirst:100, battery:100,
+};
+
+function R(){ return ROUTES[game.route]; }
+function stations(){ return R().stations; }
+function totalKm(){ return R().totalKm; }
+
+const canvas=document.getElementById('cv');
+const ctx=canvas.getContext('2d');
+function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+window.addEventListener('resize',resize);resize();
+
+function drawPantograph(px,roofY,s){s=s||1;ctx.strokeStyle='#23262c';ctx.lineWidth=Math.max(1.5,3*s);ctx.beginPath();ctx.moveTo(px-10*s,roofY);ctx.lineTo(px-2*s,roofY-22*s);ctx.lineTo(px+9*s,roofY-46*s);ctx.moveTo(px+10*s,roofY);ctx.lineTo(px+2*s,roofY-20*s);ctx.lineTo(px-8*s,roofY-44*s);ctx.moveTo(px-16*s,roofY-48*s);ctx.lineTo(px+12*s,roofY-46*s);ctx.stroke();ctx.fillStyle='#23262c';ctx.fillRect(px-14*s,roofY-4*s,28*s,4*s);}
+
+function drawConsist(x,y,totalW,h,skin){
+ const carCount=10;const noseLen=h*1.5;const bodyW=totalW-noseLen;const carW=bodyW/carCount;
+ const roofH=h*0.12;const top=y;const bottom=y+h;
+ const bodyPath=()=>{ctx.beginPath();ctx.moveTo(x+h*0.05,top+h*0.10);ctx.quadraticCurveTo(x,top,x+h*0.28,top);ctx.lineTo(x+bodyW,top);ctx.bezierCurveTo(x+bodyW+noseLen*0.45,top,x+totalW-noseLen*0.12,top+h*0.22,x+totalW,top+h*0.50);ctx.quadraticCurveTo(x+totalW+h*0.10,top+h*0.72,x+totalW-h*0.5,bottom);ctx.lineTo(x+h*0.25,bottom);ctx.quadraticCurveTo(x,bottom,x+h*0.02,bottom-h*0.10);ctx.closePath();};
+ ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(x+30,bottom,totalW-60,h*0.08);
+ ctx.fillStyle='#1c1f26';ctx.fillRect(x+h*0.08,bottom-2,bodyW-h*0.08,h*0.09);
+ for(let i=0;i<carCount;i++){const cx=x+(i+0.5)*carW;const wy=bottom+h*0.05;ctx.fillStyle='#15171c';ctx.beginPath();ctx.arc(cx-carW*0.24,wy,h*0.055,0,Math.PI*2);ctx.arc(cx+carW*0.24,wy,h*0.055,0,Math.PI*2);ctx.fill();ctx.fillStyle='#3a3d44';ctx.beginPath();ctx.arc(cx-carW*0.24,wy,h*0.022,0,Math.PI*2);ctx.arc(cx+carW*0.24,wy,h*0.022,0,Math.PI*2);ctx.fill();}
+ ctx.fillStyle=skin.roof;ctx.beginPath();ctx.moveTo(x+h*0.12,top+2);ctx.lineTo(x+h*0.12,top-roofH);ctx.lineTo(x+bodyW,top-roofH);ctx.lineTo(x+bodyW,top+2);ctx.closePath();ctx.fill();
+ bodyPath();ctx.fillStyle=skin.body;ctx.fill();
+ ctx.save();bodyPath();ctx.clip();
+ ctx.fillStyle=skin.skirt;ctx.fillRect(x-30,bottom-h*0.20,totalW+80,h*0.25);
+ ctx.fillStyle=skin.stripe;ctx.fillRect(x-30,top+h*0.50,bodyW+noseLen*0.30+30,h*0.055);
+ ctx.fillStyle=skin.nose;ctx.beginPath();ctx.moveTo(x+bodyW+noseLen*0.26,top+h*0.26);ctx.quadraticCurveTo(x+bodyW+noseLen*0.72,top+h*0.36,x+totalW-noseLen*0.05,top+h*0.48);ctx.lineTo(x+totalW+h*0.25,top+h*0.48);ctx.lineTo(x+totalW+h*0.25,bottom+40);ctx.lineTo(x+bodyW-h*0.25,bottom+40);ctx.closePath();ctx.fill();
+ for(let i=0;i<carCount;i++){const cx=x+i*carW;if(i>0){ctx.fillStyle='rgba(0,0,0,0.45)';ctx.fillRect(cx-1.5,top,3,h);}const dw=Math.min(carW*0.14,h*0.30);const dx=cx+carW*0.09;ctx.fillStyle='rgba(0,0,0,0.06)';ctx.fillRect(dx,top+h*0.12,dw,h*0.74);ctx.strokeStyle='rgba(0,0,0,0.28)';ctx.lineWidth=Math.max(1,h*0.012);ctx.strokeRect(dx,top+h*0.12,dw,h*0.74);ctx.fillStyle='#17252f';ctx.fillRect(dx+dw*0.18,top+h*0.20,dw*0.64,h*0.24);const nWin=4;const winStart=cx+carW*0.30;const winArea=carW*0.62;const ww=winArea/nWin*0.70;for(let k=0;k<nWin;k++){const wx=winStart+k*(winArea/nWin);ctx.fillStyle='#16232e';rr(wx,top+h*0.19,ww,h*0.28,h*0.035);ctx.fill();ctx.fillStyle='rgba(150,190,220,0.18)';rr(wx+ww*0.12,top+h*0.21,ww*0.5,h*0.05,h*0.02);ctx.fill();}}
+ const g=ctx.createLinearGradient(0,top,0,bottom);g.addColorStop(0,'rgba(255,255,255,0.22)');g.addColorStop(0.5,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,0,0.16)');ctx.fillStyle=g;ctx.fillRect(x-40,top,totalW+100,h);
+ ctx.fillStyle=skin.nose;ctx.font=`italic bold ${Math.round(h*0.16)}px Arial`;ctx.textAlign='right';ctx.fillText('САПСАН',x+bodyW-h*0.15,top+h*0.82);ctx.textAlign='left';
+ ctx.restore();
+ ctx.fillStyle='#0d1a24';ctx.beginPath();ctx.moveTo(x+bodyW+noseLen*0.22,top+h*0.14);ctx.quadraticCurveTo(x+bodyW+noseLen*0.5,top+h*0.13,x+bodyW+noseLen*0.64,top+h*0.18);ctx.lineTo(x+totalW-noseLen*0.10,top+h*0.44);ctx.lineTo(x+bodyW+noseLen*0.40,top+h*0.36);ctx.closePath();ctx.fill();
+ const hlX=x+totalW-h*0.42;ctx.fillStyle='rgba(255,250,200,0.95)';ctx.beginPath();ctx.ellipse(hlX,top+h*0.60,h*0.07,h*0.045,-0.4,0,Math.PI*2);ctx.fill();
+ const pScale=h/120;[1,4,7].forEach(i=>drawPantograph(x+(i+0.5)*carW,top-roofH,pScale));
+ if(skin.garland){const cols=['#ff0000','#00ff00','#0088ff','#ffff00'];const n=Math.floor(bodyW/40);for(let i=0;i<n;i++){const gx=x+h*0.2+i*((bodyW-h*0.2)/n);ctx.fillStyle=cols[i%cols.length];ctx.beginPath();ctx.arc(gx,top+h*0.04,h*0.035,0,Math.PI*2);ctx.fill();}}
+}
+
+function drawLastochka(x,y,totalW,h){
+ const carCount=5;const noseLen=h*1.2;const bodyW=totalW-noseLen;const carW=bodyW/carCount;const roofH=h*0.10;
+ const top=y, bottom=y+h;
+ ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(x+30,bottom,totalW-60,h*0.07);
+ ctx.fillStyle='#1c1f26';ctx.fillRect(x+h*0.08,bottom-2,bodyW-h*0.08,h*0.09);
+ for(let i=0;i<carCount;i++){const cx=x+(i+0.5)*carW, wy=bottom+h*0.05;ctx.fillStyle='#15171c';ctx.beginPath();ctx.arc(cx-carW*0.24,wy,h*0.055,0,Math.PI*2);ctx.arc(cx+carW*0.24,wy,h*0.055,0,Math.PI*2);ctx.fill();ctx.fillStyle='#3a3d44';ctx.beginPath();ctx.arc(cx-carW*0.24,wy,h*0.022,0,Math.PI*2);ctx.arc(cx+carW*0.24,wy,h*0.022,0,Math.PI*2);ctx.fill();}
+ ctx.fillStyle='#8a8f98';ctx.beginPath();ctx.moveTo(x+h*0.12,top+2);ctx.lineTo(x+h*0.12,top-roofH);ctx.lineTo(x+bodyW,top-roofH);ctx.lineTo(x+bodyW,top+2);ctx.closePath();ctx.fill();
+ const bodyPath=()=>{ctx.beginPath();ctx.moveTo(x+h*0.05,top+h*0.10);ctx.quadraticCurveTo(x,top,x+h*0.28,top);ctx.lineTo(x+bodyW,top);ctx.bezierCurveTo(x+bodyW+noseLen*0.45,top,x+totalW-noseLen*0.12,top+h*0.22,x+totalW,top+h*0.50);ctx.quadraticCurveTo(x+totalW+h*0.10,top+h*0.72,x+totalW-h*0.5,bottom);ctx.lineTo(x+h*0.25,bottom);ctx.quadraticCurveTo(x,bottom,x+h*0.02,bottom-h*0.10);ctx.closePath();};
+ bodyPath();ctx.fillStyle='#f0f2f5';ctx.fill();
+ ctx.save();bodyPath();ctx.clip();
+ ctx.fillStyle='#e63946';ctx.fillRect(x-30,top+h*0.50,bodyW+noseLen*0.30+30,h*0.06);
+ ctx.fillStyle='#e63946';ctx.beginPath();ctx.moveTo(x+bodyW+noseLen*0.26,top+h*0.26);ctx.quadraticCurveTo(x+bodyW+noseLen*0.72,top+h*0.36,x+totalW-noseLen*0.05,top+h*0.48);ctx.lineTo(x+totalW+h*0.25,top+h*0.48);ctx.lineTo(x+totalW+h*0.25,bottom+40);ctx.lineTo(x+bodyW-h*0.25,bottom+40);ctx.closePath();ctx.fill();
+ for(let i=0;i<carCount;i++){const cx=x+i*carW;if(i>0){ctx.fillStyle='rgba(0,0,0,0.45)';ctx.fillRect(cx-1.5,top,3,h);}const dw=Math.min(carW*0.14,h*0.30);const dx=cx+carW*0.09;ctx.fillStyle='rgba(0,0,0,0.06)';ctx.fillRect(dx,top+h*0.12,dw,h*0.74);ctx.strokeStyle='rgba(0,0,0,0.28)';ctx.lineWidth=Math.max(1,h*0.012);ctx.strokeRect(dx,top+h*0.12,dw,h*0.74);ctx.fillStyle='#17252f';ctx.fillRect(dx+dw*0.18,top+h*0.20,dw*0.64,h*0.24);const nWin=4;const winStart=cx+carW*0.30;const winArea=carW*0.62;const ww=winArea/nWin*0.70;for(let k=0;k<nWin;k++){const wx=winStart+k*(winArea/nWin);ctx.fillStyle='#16232e';rr(wx,top+h*0.19,ww,h*0.28,h*0.035);ctx.fill();ctx.fillStyle='rgba(150,190,220,0.18)';rr(wx+ww*0.12,top+h*0.21,ww*0.5,h*0.05,h*0.02);ctx.fill();}}
+ const g=ctx.createLinearGradient(0,top,0,bottom);g.addColorStop(0,'rgba(255,255,255,0.22)');g.addColorStop(0.5,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,0,0.16)');ctx.fillStyle=g;ctx.fillRect(x-40,top,totalW+100,h);
+ ctx.fillStyle='#e63946';ctx.font=`italic bold ${Math.round(h*0.14)}px Arial`;ctx.textAlign='right';ctx.fillText('Ласточка',x+bodyW-h*0.15,top+h*0.82);ctx.textAlign='left';
+ ctx.restore();
+ ctx.fillStyle='#0d1a24';ctx.beginPath();ctx.moveTo(x+bodyW+noseLen*0.22,top+h*0.14);ctx.quadraticCurveTo(x+bodyW+noseLen*0.5,top+h*0.13,x+bodyW+noseLen*0.64,top+h*0.18);ctx.lineTo(x+totalW-noseLen*0.10,top+h*0.44);ctx.lineTo(x+bodyW+noseLen*0.40,top+h*0.36);ctx.closePath();ctx.fill();
+ ctx.fillStyle='rgba(150,200,240,0.25)';ctx.beginPath();ctx.moveTo(x+bodyW+noseLen*0.35,top+h*0.16);ctx.lineTo(x+bodyW+noseLen*0.6,top+h*0.16);ctx.lineTo(x+totalW-noseLen*0.16,top+h*0.38);ctx.closePath();ctx.fill();
+ const hlX=x+totalW-h*0.42;ctx.fillStyle='rgba(255,250,200,0.95)';ctx.beginPath();ctx.ellipse(hlX,top+h*0.60,h*0.07,h*0.045,-0.4,0,Math.PI*2);ctx.fill();
+ const px=x+carW*1.5, py=top-roofH;drawPantograph(px,py,h/100);
+}
+
+function drawTrain(x,y,totalW,h,skin){if(game.route==='mcc')drawLastochka(x,y,totalW,h);else drawConsist(x,y,totalW,h,skin);}
+
+function drawPlayerStanding(x,y,scale){ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.fillStyle='#1a1a22';ctx.fillRect(-8,-38,7,38);ctx.fillRect(1,-38,7,38);ctx.fillStyle='#000';ctx.fillRect(-10,-2,11,4);ctx.fillRect(-1,-2,11,4);ctx.fillStyle='#c8202a';ctx.fillRect(-11,-72,22,34);ctx.fillStyle='#222';ctx.fillRect(-11,-40,22,4);ctx.fillStyle='#c8202a';ctx.fillRect(-16,-70,6,26);ctx.fillRect(10,-70,6,26);ctx.fillStyle='#f0c090';ctx.beginPath();ctx.arc(0,-85,13,0,Math.PI*2);ctx.fill();ctx.fillStyle='#1a1a22';ctx.beginPath();ctx.arc(0,-90,13,Math.PI,0);ctx.fill();ctx.fillStyle='#111';ctx.beginPath();ctx.arc(-4,-87,1.8,0,Math.PI*2);ctx.arc(4,-87,1.8,0,Math.PI*2);ctx.fill();ctx.restore();}
+function drawPlayerLying(x,y,scale,wave){ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.fillStyle='#1a1a22';ctx.fillRect(-40,-6,36,7);ctx.fillRect(-40,-14,36,7);ctx.fillStyle='#000';ctx.fillRect(-48,-6,10,7);ctx.fillRect(-48,-14,10,7);ctx.fillStyle='#c8202a';ctx.fillRect(-20,-18,32,14);ctx.fillStyle='#222';ctx.fillRect(2,-18,4,14);ctx.fillStyle='#c8202a';if(wave){ctx.save();ctx.translate(10,-20);ctx.rotate(-0.4+Math.sin(Date.now()*0.01)*0.3);ctx.fillRect(0,-10,7,20);ctx.restore();}else{ctx.fillRect(8,-18,7,16);}ctx.fillStyle='#f0c090';ctx.beginPath();ctx.arc(22,-11,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#1a1a22';ctx.beginPath();ctx.arc(22,-13,12,0,Math.PI);ctx.fill();ctx.fillStyle='#111';ctx.beginPath();ctx.arc(20,-13,1.6,0,Math.PI*2);ctx.arc(25,-13,1.6,0,Math.PI*2);ctx.fill();ctx.restore();}
+
+function getDensity(km){const tk=totalKm();let d=0;d=Math.max(d,1-km/45);d=Math.max(d,1-(tk-km)/45);if(game.route==='sapsan'){d=Math.max(d,0.6*(1-Math.abs(km-89)/18));d=Math.max(d,0.7*(1-Math.abs(km-167)/20));d=Math.max(d,0.5*(1-Math.abs(km-301)/25));d=Math.max(d,0.7*(1-Math.abs(km-578)/22));}else{d=Math.max(d,0.55);d=Math.max(d,0.8*(1-Math.abs(km-27)/5));}return clamp(d,0,1);}
+
+let menuScroll=0;
+function drawMenuScene(dt){
+ menuScroll+=dt*80;const W=canvas.width,H=canvas.height;
+ const sky=ctx.createLinearGradient(0,0,0,H*0.75);sky.addColorStop(0,'#0a1830');sky.addColorStop(0.5,'#1a3050');sky.addColorStop(1,'#3a4a6a');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ const sunG=ctx.createRadialGradient(W*0.2,H*0.25,0,W*0.2,H*0.25,200);sunG.addColorStop(0,'rgba(255,220,150,.6)');sunG.addColorStop(1,'rgba(255,220,150,0)');ctx.fillStyle=sunG;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#0a1a30';ctx.beginPath();ctx.moveTo(0,H*0.7);for(let x=0;x<=W;x+=30){const n=Math.sin((x+menuScroll*0.2)*0.008)*40;ctx.lineTo(x,H*0.65+n);}ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#0a1520';ctx.fillRect(0,H*0.88,W,H);ctx.strokeStyle='#445';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,H*0.9);ctx.lineTo(W,H*0.9);ctx.stroke();ctx.strokeStyle='#334';ctx.lineWidth=3;
+ for(let x=-(menuScroll%250);x<W;x+=250){ctx.beginPath();ctx.moveTo(x,H*0.88);ctx.lineTo(x,H*0.5);ctx.stroke();}
+ const trainH=Math.min(150,H*0.16);const trainW=trainH*13.5;const headX=Math.min(W-460,W*0.66);const x=headX-trainW;const y=H*0.9-trainH*1.07;
+ if(game.route==='mcc')drawLastochka(x,y,trainW,trainH);else drawConsist(x,y,trainW,trainH,SKINS[game.selectedSkin]);
+}
+
+function drawGame(dt){const W=canvas.width,H=canvas.height;if(game.playerLocation==='platform')drawStationScene(dt,W,H);else drawRoofScene(dt,W,H);
+ const vg=ctx.createRadialGradient(W/2,H/2,H*0.4,W/2,H/2,H*0.95);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.5)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);
+ if(game.playerLocation==='roof'&&game.risk>0.5){ctx.fillStyle=`rgba(255,50,50,${(game.risk-0.5)*0.6})`;ctx.fillRect(0,0,W,H);}
+ if(game.playerLocation==='platform')drawStationStatus(W,H);}
+
+function drawRoofScene(dt,W,H){
+ const density=getDensity(game.train.progress);const speedFactor=clamp(game.train.speed/R().maxSpeed,0,1);game.scrollPos+=1600*speedFactor*dt;
+ const sky=ctx.createLinearGradient(0,0,0,H*0.8);sky.addColorStop(0,'#2a4a70');sky.addColorStop(1,'#5a7a9a');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H*0.8);
+ ctx.fillStyle='#2a4a2a';ctx.fillRect(0,H*0.78,W,H*0.22);
+ const slotW=70;const baseY=H*0.8;const startSlot=Math.floor(game.scrollPos/slotW)-1;const endSlot=startSlot+Math.ceil(W/slotW)+2;
+ for(let i=startSlot;i<endSlot;i++){const seed=hash(i*7.3);if(seed>density*0.9)continue;const x=i*slotW-game.scrollPos;const bSeed=hash(i*13.7);const bw=slotW*(0.6+bSeed*0.35);const bh=40+bSeed*140*(0.5+density);ctx.fillStyle=`hsl(${200+bSeed*40},20%,${25+bSeed*15}%)`;ctx.fillRect(x,baseY-bh,bw,bh);ctx.fillStyle='#3a4a5a';for(let wy=baseY-bh+8;wy<baseY-8;wy+=14)for(let wx=x+4;wx<x+bw-6;wx+=10)if(hash(i*97+wy+wx)>0.4)ctx.fillRect(wx,wy,6,8);}
+ const poleSpacing=180;const startP=Math.floor(game.scrollPos/poleSpacing)-1;const endP=startP+Math.ceil(W/poleSpacing)+2;
+ for(let i=startP;i<endP;i++){const x=i*poleSpacing-game.scrollPos;ctx.strokeStyle='#444';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x,baseY);ctx.lineTo(x,baseY-90);ctx.moveTo(x-25,baseY-80);ctx.lineTo(x+25,baseY-80);ctx.stroke();}
+ const spacing=2500;const startS=Math.floor(game.scrollPos/spacing)-1;const endS=startS+Math.ceil(W/spacing)+2;
+ for(let i=startS;i<endS;i++){if(hash(i*17.3)<0.55)continue;const x=i*spacing-game.scrollPos+W*0.7;const tH=Math.max(70,Math.min(130,H*0.15));const tW=tH*13.5;ctx.save();ctx.translate(x,H*0.85-tH*1.1);ctx.scale(-1,1);drawTrain(0,0,tW,tH,SKINS[game.selectedSkin]);ctx.restore();}
+ const railY=H*0.85;ctx.fillStyle='#1a1a1a';ctx.fillRect(0,railY,W,H-railY);ctx.strokeStyle='#555';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,railY);ctx.lineTo(W,railY);ctx.stroke();
+ const trainH=Math.max(90,Math.min(170,H*0.17));const trainW=trainH*(game.route==='mcc'?13:13.5);const headX=W*0.76;const trainX=headX-trainW;const bodyBottom=railY-trainH*0.07;const trainY=bodyBottom-trainH;const roofH=trainH*0.12;
+ drawTrain(trainX,trainY,trainW,trainH,SKINS[game.selectedSkin]);
+ const px=W*0.24+game.playerPos*W*0.34;
+ if(game.route==='sapsan'){const dangerZone=PANTO_POSITIONS.some(p=>Math.abs(game.playerPos-p)<0.05);if(dangerZone&&game.playerLocation==='roof'){ctx.fillStyle='rgba(255,200,0,0.15)';ctx.fillRect(px-50,trainY-roofH-20,100,40);}}
+ if(game.grip){drawPlayerLying(px,trainY-roofH+2,0.95,game.waving);}else{drawPlayerStanding(px,trainY-roofH,0.8);}
+}
+
+function drawStationScene(dt,W,H){
+ const st=game.station;const floorY=H*0.78;const camX=st.playerX-W*0.45;
+ const sky=ctx.createLinearGradient(0,0,0,H*0.8);sky.addColorStop(0,'#1a3350');sky.addColorStop(0.5,'#2a4a70');sky.addColorStop(1,'#4a6a8a');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ const bw=320,bh=250;const bx=-150-camX;const by=floorY-bh;ctx.fillStyle='#6a6a7c';ctx.fillRect(bx,by,bw,bh);ctx.fillStyle='#3a3a4a';ctx.fillRect(bx-14,by-20,bw+28,22);ctx.fillStyle='#9ab8d8';
+ for(let i=0;i<4;i++){ctx.fillRect(bx+40+i*66,by+70,44,60);ctx.fillRect(bx+40+i*66,by+160,44,60);}
+ const cur=stations()[game.currentStation];const stName=cur?cur.n:'';ctx.fillStyle='#143a6a';ctx.fillRect(bx-10,by-78,bw+20,52);ctx.fillStyle='#fff';ctx.font='bold 18px Arial';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(stName,bx+bw/2,by-52);ctx.textBaseline='alphabetic';ctx.textAlign='left';
+ if(game.train.state!=='away'){const trainH=Math.max(80,Math.min(150,H*0.15));const trainW=trainH*(game.route==='mcc'?13:13.5);const noseX=700+game.train.emptyOffset;const tx=(noseX-trainW)-camX;const ty=(floorY+10)-trainH;if(tx<W+300&&tx+trainW>-300)drawTrain(tx,ty,trainW,trainH,SKINS[game.selectedSkin]);}
+ ctx.fillStyle='#4a4a54';ctx.fillRect(0,floorY,W,H-floorY);ctx.fillStyle='#e8c400';ctx.fillRect(0,floorY+5,W,5);ctx.fillStyle='#26262e';ctx.fillRect(0,floorY,W,4);
+ if(cur&&cur.special==='vensus'){const gx=W*0.45+180;ctx.fillStyle='#3a3a3a';ctx.fillRect(gx,floorY-40,60,40);ctx.fillStyle='#555';ctx.fillRect(gx+10,floorY-55,40,20);ctx.fillStyle='#aaa';ctx.font='bold 10px Arial';ctx.textAlign='center';ctx.fillText('R.I.P',gx+30,floorY-42);ctx.textAlign='left';}
+ const bob=st.walking?Math.abs(Math.sin(Date.now()*0.012))*3:0;drawPlayerStanding(W*0.45,floorY-bob,0.85);
+}
+
+function drawStationStatus(W,H){let text='',col='#4ac';
+ if(game.train.state==='stopped'&&game.nextTrainTimer<=0){text=`🚄 ${game.train.number} · до отправления ${Math.max(0,Math.ceil(game.train.dwellTimer))}с`;}
+ else if(game.train.state==='departing_empty'||game.train.state==='away'||game.nextTrainTimer>0){const rem=Math.max(0,Math.ceil(game.nextTrainTimer));text=`⏳ Следующий поезд через ${Math.floor(rem/60)}:${String(rem%60).padStart(2,'0')}`;col='#fa4';}
+ if(!text)return;ctx.font='bold 16px Arial';ctx.textAlign='center';ctx.textBaseline='middle';const w=ctx.measureText(text).width+40;ctx.fillStyle='rgba(0,0,0,.65)';rr(W/2-w/2,112,w,36,10);ctx.fill();ctx.fillStyle=col;ctx.fillText(text,W/2,130);ctx.textBaseline='alphabetic';ctx.textAlign='left';}
+
+const lineSvg=document.getElementById('lineMapSvg');
+function drawLineMap(){const w=lineSvg.clientWidth||800;const h=lineSvg.clientHeight||70;lineSvg.setAttribute('viewBox',`0 0 ${w} ${h}`);let html='';const lineY=h*0.45;const startX=30,endX=w-30;const span=endX-startX;const sts=stations(),tk=totalKm();html+=`<line x1="${startX}" y1="${lineY}" x2="${endX}" y2="${lineY}" stroke="#2a4a6a" stroke-width="3"/>`;const px=startX+(game.train.progress/tk)*span;html+=`<line x1="${startX}" y1="${lineY}" x2="${px}" y2="${lineY}" stroke="#4ac" stroke-width="3"/>`;
+ sts.forEach((st,i)=>{const x=startX+(st.k/tk)*span;const passed=i<game.currentStation;const circleR=game.route==='mcc'?3.5:4.5;html+=`<circle cx="${x}" cy="${lineY}" r="${passed?circleR:circleR-1}" fill="${passed?'#4ac':(st.stop?'#1a2a3a':'#2a2a2a')}" stroke="${st.stop?'#4a8':'#555'}" stroke-width="1.5" ${!st.stop?'stroke-dasharray="2,2"':''}/>`;const showLabel=(game.route==='mcc')?(i%5===0||passed):(i===0||i===sts.length-1||i%3===0||passed);if(showLabel){const label=st.n.length>(game.route==='mcc'?10:14)?st.n.split('-')[0]:st.n;html+=`<text x="${x}" y="${lineY+20}" text-anchor="middle" fill="${passed?'#4ac':'#789'}" font-size="${game.route==='mcc'?8:10}" font-family="Arial">${label}</text>`;}});
+ html+=`<polygon points="${px},${lineY-14} ${px-7},${lineY-4} ${px+7},${lineY-4}" fill="#ff4444"/>`;lineSvg.innerHTML=html;}
+
+function showAchievement(st){const el=document.createElement('div');el.className='achievement';el.innerHTML=`<div class="t">🏆 Станция пройдена</div><div class="t" style="color:#fff;font-size:17px">${st.n}</div><div class="d">${st.d}</div>`;document.body.appendChild(el);Audio2.beep(880,0.15,'sine',0.15);setTimeout(()=>Audio2.beep(1320,0.2,'sine',0.15),100);setTimeout(()=>{el.style.transition='opacity .5s';el.style.opacity='0';},3500);setTimeout(()=>{el.remove();},4100);}
+function showToast(msg){const el=document.createElement('div');el.className='toast';el.textContent=msg;document.body.appendChild(el);setTimeout(()=>{el.style.transition='opacity .5s';el.style.opacity='0';},2200);setTimeout(()=>{el.remove();},2800);}
+
+function spawnNewTrain(){const nums=R().trainNum;const t=game.train;t.number=nums[Math.floor(Math.random()*nums.length)];t.speed=0;t.state='stopped';t.dwellTimer=22;t.hasPlayer=false;t.emptyOffset=0;Audio2.horn(1.1);setTimeout(()=>Audio2.chime(),350);speak('Поезд прибыл на станцию');}
+
+function updateTrain(dt){
+ const tr=game.train;const route=R();const waitReal=60;
+ if(game.nextTrainTimer>0){game.nextTrainTimer-=dt;if(game.nextTrainTimer<=0){game.nextTrainTimer=0;spawnNewTrain();updatePlatformUI();showToast('🚄 Поезд прибыл!');}return;}
+ if(tr.state==='away')return;
+ if(tr.state==='stopped'){tr.dwellTimer-=dt;if(tr.dwellTimer<=0){const hasNext=!!stations()[game.currentStation+1];if(!hasNext){tr.dwellTimer=1e9;return;}if(game.playerLocation==='platform'){tr.state='departing_empty';tr.speed=25;tr.emptyOffset=0;game.nextTrainTimer=waitReal;Audio2.horn(0.9);speak('Поезд уходит. Следующий будет через 20 минут');updatePlatformUI();}else{tr.state='departing';Audio2.horn(0.8);speak('Отправляемся!');}}return;}
+ if(tr.state==='departing_empty'){tr.speed=Math.min(180,tr.speed+55*dt);tr.emptyOffset+=tr.speed*dt*2.6;if(tr.emptyOffset>2400){tr.state='away';tr.speed=0;}return;}
+ const next=stations()[game.currentStation+1];if(!next)return;
+ let maxSpeed=route.maxSpeed;for(const lim of route.speedLimits){if(tr.progress>=lim.from&&tr.progress<=lim.to)maxSpeed=Math.min(maxSpeed,lim.max);}
+ if(tr.state==='departing'){tr.speed=Math.min(maxSpeed,tr.speed+60*dt);if(tr.speed>=maxSpeed)tr.state='cruising';}else if(tr.state==='cruising'){tr.speed=maxSpeed;}else if(tr.state==='arriving'){const dist=next.k-tr.progress;const target=clamp(dist*30,0,maxSpeed);if(tr.speed<target)tr.speed=Math.min(target,tr.speed+60*dt);else tr.speed=Math.max(target,tr.speed-70*dt);}
+ const distToNext=next.k-tr.progress;if(tr.state!=='arriving'&&distToNext<Math.max(0.5,tr.speed*0.035))tr.state='arriving';
+ const kmPerSec=(tr.speed/3600)*route.timeScale;tr.progress=Math.min(next.k,tr.progress+kmPerSec*dt);
+ if(tr.state==='arriving'&&tr.progress>=next.k-0.05&&tr.speed<2){tr.progress=next.k;tr.speed=0;tr.state='stopped';tr.dwellTimer=7;onArrival(next,game.currentStation+1);}
+}
+
+function onArrival(st,idx){
+ game.currentStation=idx;
+ if(st.stop&&!game.achievements.includes(st.n)){game.achievements.push(st.n);showAchievement(st);Audio2.chime();setTimeout(()=>speak('Станция '+st.n),600);}
+ if(!st.stop){showToast(`🚄 Проезжаем ${st.n} (без остановки)`);}
+ const isFinal=idx===stations().length-1;
+ if(game.playerLocation==='roof'){if(isFinal){setTimeout(()=>{showToast('🏁 Вы доехали!');speak('Поздравляю!');},1000);setTimeout(showExitChoice,1800);}else{setTimeout(showExitChoice,700);}}
+ updatePlatformUI();
+}
+
+function showExitChoice(){if(game.playerLocation!=='roof')return;if(game.train.state!=='stopped')return;const st=stations()[game.currentStation];if(!st)return;if(!st.stop){closeChoice();return;}showChoice('🚉 Станция '+st.n,'Слезть на станции и исследовать её? Или остаться на крыше?',[{text:'🚶 Слезть',cls:'yes',onClick:()=>exitToPlatform()},{text:'🚄 Остаться на крыше',onClick:()=>closeChoice()}]);}
+function exitToPlatform(){closeChoice();if(game.playerLocation!=='roof')return;if(game.train.state!=='stopped'){showToast('Поезд уже отправился');return;}game.playerLocation='platform';game.train.hasPlayer=false;game.risk=0;game.station.playerX=260;game.station.walking=false;Audio2.beep(660,0.15,'sine',0.1);speak('Слезаю');if(game.currentStation<stations().length-1)game.train.dwellTimer=Math.min(game.train.dwellTimer,6);updatePlatformUI();}
+
+let lastPlatformSig='';
+function updatePlatformUI(){
+ const ui=document.getElementById('platformUI');
+ if(game.state!=='game'||game.playerLocation!=='platform'){if(ui.innerHTML!=='')ui.innerHTML='';lastPlatformSig='';return;}
+ const sig=`${game.train.state}|${game.nextTrainTimer>0?1:0}|${game.foundFragments[game.currentStation]?1:0}|${game.train.number}`;
+ if(sig===lastPlatformSig)return;lastPlatformSig=sig;
+ let html='';
+ if(game.train.state==='stopped'&&game.nextTrainTimer<=0){html+=`<button class="platform-btn jump" onclick="boardRoof()"><span class="big">🚄</span><div>Залезть на крышу</div><div style="font-size:11px;color:#9cb">${game.train.number}</div></button>`;html+=`<button class="platform-btn" onclick="skipTrain()"><span class="big">⏳</span><div>Ждать следующий</div><div style="font-size:11px;color:#789">20 мин</div></button>`;}else{html+=`<button class="platform-btn city" onclick="openCity()"><span class="big">🏙️</span><div>Выйти в город</div><div style="font-size:11px;color:#c9a">пока ждём поезд</div></button>`;}
+ if(!game.foundFragments[game.currentStation]){const st=stations()[game.currentStation];const label=st&&st.special==='vensus'?'Найти могилку':'Искать фрагмент';html+=`<button class="platform-btn" onclick="searchFragment()"><span class="big">🔍</span><div>${label}</div></button>`;}else{html+=`<div class="platform-btn" style="opacity:.5;cursor:default"><span class="big">✓</span><div>Фрагмент найден</div></div>`;}
+ ui.innerHTML=html;
+}
+
+function boardRoof(){ensureAudio();if(game.playerLocation!=='platform')return;if(game.train.state!=='stopped'||game.nextTrainTimer>0)return;game.playerLocation='roof';game.train.hasPlayer=true;game.grip=true;game.playerPos=0.5;game.risk=0.15;game.train.dwellTimer=Math.min(game.train.dwellTimer,2);Audio2.beep(440,0.15,'sine',0.15);setTimeout(()=>Audio2.beep(660,0.2,'sine',0.15),150);speak('Залезаю на крышу! Держись!');updatePlatformUI();}
+function skipTrain(){ensureAudio();if(game.playerLocation!=='platform')return;if(game.train.state!=='stopped'||game.nextTrainTimer>0)return;Audio2.beep(330,0.3,'sine',0.1);game.train.state='departing_empty';game.train.speed=25;game.train.emptyOffset=0;game.nextTrainTimer=60;game.train.hasPlayer=false;speak('Жду следующий поезд');updatePlatformUI();}
+function searchFragment(){ensureAudio();if(game.playerLocation!=='platform')return;const idx=game.currentStation;if(game.foundFragments[idx])return;game.foundFragments[idx]=true;const st=stations()[idx];Audio2.beep(660,0.1,'sine',0.15);setTimeout(()=>Audio2.beep(990,0.2,'sine',0.15),100);if(st.special==='vensus')showVensusGrave();else showFragment(st,R().fragments[idx]);updatePlatformUI();}
+
+function showVensusGrave(){const modal=document.getElementById('fragmentModal');modal.innerHTML=`<div id="fragmentBox"><h3>🪦 Могилка под платформой</h3><div class="stn">Станция Венсуская</div><div class="text">«Тут был Венсус. R.I.P.»</div><button onclick="document.getElementById('fragmentModal').classList.add('hidden')">Закрыть</button></div>`;modal.classList.remove('hidden');speak('Тут был Венсус. R I P.');}
+function showFragment(st,text){const modal=document.getElementById('fragmentModal');modal.innerHTML=`<div id="fragmentBox"><h3>📜 Фрагмент путешествия</h3><div class="stn">${st.n}</div><div class="text">«${text}»</div><button onclick="document.getElementById('fragmentModal').classList.add('hidden')">Закрыть</button></div>`;modal.classList.remove('hidden');speak('Фрагмент найден');}
+
+function openCity(){ensureAudio();const modal=document.getElementById('cityModal');modal.innerHTML=`<div id="cityBox"><h2>🏙️ Город</h2><div class="sub">Пока ждём поезд, можно купить необходимое.</div>
+   <div class="city-loc" onclick="buyShawarma()"><div class="icon">🌯</div><div class="info"><div class="name">Шаурмечная</div><div class="desc">Восстанавливает голод</div></div><div class="price">150 ₽</div></div>
+   <div class="city-loc" onclick="buyCharger()"><div class="icon">🔌</div><div class="info"><div class="name">Магазин зарядок</div><div class="desc">Восстанавливает заряд</div></div><div class="price">200 ₽</div></div>
+   <div class="city-loc" onclick="buyWater()"><div class="icon">💧</div><div class="info"><div class="name">Ларёк с водой</div><div class="desc">Восстанавливает жажду</div></div><div class="price">50 ₽</div></div>
+   <button class="back-btn" onclick="document.getElementById('cityModal').classList.add('hidden')">← Вернуться</button></div>`;modal.classList.remove('hidden');}
+function buyShawarma(){if(game.money<150){showToast('Недостаточно денег!');return;}game.money-=150;game.hunger=100;Audio2.beep(660,0.15,'sine',0.15);showToast('🌯 Шаурма съедена!');updatePlatformUI();}
+function buyCharger(){if(game.money<200){showToast('Недостаточно денег!');return;}game.money-=200;game.battery=100;Audio2.beep(660,0.15,'sine',0.15);showToast('🔌 Телефон заряжен!');updatePlatformUI();}
+function buyWater(){if(game.money<50){showToast('Недостаточно денег!');return;}game.money-=50;game.thirst=100;Audio2.beep(660,0.15,'sine',0.15);showToast('💧 Вода выпита!');updatePlatformUI();}
+window.openCity=openCity;window.buyShawarma=buyShawarma;window.buyCharger=buyCharger;window.buyWater=buyWater;
+
+const keys={};
+document.addEventListener('keydown',e=>{keys[e.key]=true;if(e.key===' '&&game.state==='game'&&game.playerLocation==='roof')e.preventDefault();});
+document.addEventListener('keyup',e=>{keys[e.key]=false;});
+
+function updateNeeds(dt){game.hunger=Math.max(0,game.hunger-dt*0.8);game.thirst=Math.max(0,game.thirst-dt*1.0);game.battery=Math.max(0,game.battery-dt*0.5);if(game.hunger<=0||game.thirst<=0)game.risk=Math.min(1,game.risk+dt*0.1);}
+
+function updateRoof(dt){
+ if(game.train.state!=='stopped'&&!document.getElementById('choiceDialog').classList.contains('hidden'))closeChoice();
+ updateTrain(dt);
+ const moveSpeed=0.5;if(keys.ArrowLeft||keys.a||keys.A)game.playerPos=clamp(game.playerPos-moveSpeed*dt,0,1);if(keys.ArrowRight||keys.d||keys.D)game.playerPos=clamp(game.playerPos+moveSpeed*dt,0,1);
+ if(game.route==='sapsan'){const inDanger=PANTO_POSITIONS.some(p=>Math.abs(game.playerPos-p)<0.04);if(inDanger&&!game.grip){game.risk=Math.min(1,game.risk+dt*0.8);if(game.risk>0.8)showToast('⚡ Ток! Не касайся токоприёмника!');}}
+ const gripActive=keys.Space||keys[' ']||game.grip;if(gripActive)game.risk=Math.max(0,game.risk-dt*(game.inventory.gloves?0.2:0.1));else game.risk=Math.min(1,game.risk+dt*(game.inventory.gloves?0.04:0.1));
+ if(game.risk>=1&&Math.random()<dt*0.3){fallOff();return;}
+ let maxAllowed=R().maxSpeed;for(const lim of R().speedLimits){if(game.train.progress>=lim.from&&game.train.progress<=lim.to)maxAllowed=Math.min(maxAllowed,lim.max);}
+ if(game.train.speed>maxAllowed+10)game.risk=Math.min(1,game.risk+dt*0.15);
+ const kmPerSec=(game.train.speed/3600)*R().timeScale;game.money+=kmPerSec*dt;
+ if(game.train.speed>150&&Math.random()<dt*0.1){const phrases=['Давай, гони!','Ветер в лицо — это кайф!','Ох, как быстро!','Держусь!','Вот это скорость!'];speak(phrases[Math.floor(Math.random()*phrases.length)]);}
+}
+
+function fallOff(){const prev=Math.max(0,game.currentStation);game.playerLocation='platform';game.train.hasPlayer=false;game.risk=0;game.train.progress=stations()[prev].k;game.train.speed=0;game.train.state='stopped';game.train.dwellTimer=15;game.nextTrainTimer=0;game.train.emptyOffset=0;game.currentStation=prev;game.station.playerX=260;game.station.walking=false;speak('А-а-а!');Audio2.beep(150,0.6,'sawtooth',0.3);showToast('Ты сорвался! Возврат: '+stations()[prev].n);updatePlatformUI();}
+
+function updatePlatform(dt){updateTrain(dt);const st=game.station;let dx=0;if(keys.ArrowLeft||keys.a||keys.A)dx-=1;if(keys.ArrowRight||keys.d||keys.D)dx+=1;st.walking=dx!==0;if(dx!==0)st.playerX=clamp(st.playerX+dx*260*dt,-1400,2100);game.risk=0;updatePlatformUI();}
+
+function updateGame(dt){
+ updateNeeds(dt);
+ if(game.playerLocation==='platform')updatePlatform(dt);else updateRoof(dt);
+ document.getElementById('hudSpeed').textContent=Math.round(game.train.speed)+' км/ч';
+ document.getElementById('hudMoney').textContent=Math.floor(game.money).toLocaleString('ru-RU')+' ₽';
+ document.getElementById('hudKm').textContent=Math.floor(game.train.progress)+' / '+Math.round(totalKm())+' км';
+ document.getElementById('hudRisk').textContent='Риск: '+Math.floor(game.risk*100)+'%';
+ document.getElementById('hudRisk').style.color=game.risk>0.7?'#f44':game.risk>0.4?'#fa4':'#4ac';
+ const curSt=stations()[game.currentStation];document.getElementById('hudStation').textContent=curSt?curSt.n:'';
+ document.getElementById('hudNeeds').textContent=`🍔 ${Math.floor(game.hunger)}% · 💧 ${Math.floor(game.thirst)}% · 🔋 ${Math.floor(game.battery)}%`;
+ drawLineMap();Audio2.updateAmbient(game.train.speed,game.playerLocation==='roof'&&game.train.hasPlayer);
+}
+
+let lastT=0;
+function loop(t){const dt=Math.min(0.05,(t-lastT)/1000);lastT=t;if(game.state==='game'){updateGame(dt);drawGame(dt);}else drawMenuScene(dt);requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+
+const screens={menu:document.getElementById('menuScreen'),settings:document.getElementById('settingsScreen'),shop:document.getElementById('shopScreen'),game:document.getElementById('gameScreen')};
+function showScreen(name){Object.keys(screens).forEach(k=>screens[k].classList.toggle('hidden',k!==name));}
+
+document.getElementById('warningAccept').addEventListener('click',()=>{document.getElementById('warningScreen').classList.add('hidden');document.getElementById('menuScreen').classList.remove('hidden');ensureAudio();Audio2.beep(880,0.15,'sine',0.15);});
+
+let pendingRoute=null;
+function showPrologue(routeId){pendingRoute=routeId;const r=ROUTES[routeId];document.getElementById('prologueRouteName').textContent=r.prologue.title;document.getElementById('prologueStory').innerHTML=r.prologue.story(escapeHtml(game.nickname));document.getElementById('prologueHint').textContent=r.prologue.hint;document.getElementById('prologueScreen').classList.remove('hidden');document.getElementById('menuScreen').classList.add('hidden');ensureAudio();Audio2.beep(660,0.15,'sine',0.1);}
+function closePrologue(){document.getElementById('prologueScreen').classList.add('hidden');document.getElementById('menuScreen').classList.remove('hidden');pendingRoute=null;}
+function confirmPrologue(){document.getElementById('prologueScreen').classList.add('hidden');if(pendingRoute){const r=pendingRoute;pendingRoute=null;startGame(r);}}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+
+document.querySelectorAll('[data-action]').forEach(btn=>{btn.addEventListener('click',()=>{ensureAudio();const a=btn.dataset.action;if(a==='play-sapsan')showPrologue('sapsan');else if(a==='play-mcc')showPrologue('mcc');else if(a==='shop'){renderShop();showScreen('shop');}else if(a==='settings'){document.getElementById('nickInput').value=game.nickname;document.getElementById('chatInput').checked=game.chatEnabled;showScreen('settings');}else if(a==='changelog'){document.getElementById('changelogModal').innerHTML=`<div id="changelogBox"><h2>📜 Таблица изменений</h2><div class="ver">V.1.2.0 — Пролог + Предупреждение</div><p>Добавлен экран предупреждения при запуске и сюжетный пролог для каждого маршрута.</p><div class="ver">V.1.1.0 — DLC «Московское Кольцо»!</div><p>Добавлено дополнение «Московское Кольцо» — поезд ЭС2Г «Ласточка» по всем 31 станции МЦК.</p><div class="ver">V.1.0.0 — РЕЛИЗ ИГРЫ!</div><p>Игра находится в приватном доступе и пока что всё сыро. Были добавлены скины на Сапсаны и доп. вещи для игрока. Сетевая игра будет в следующих версиях. В скором времени мы добавим 1 DLS "По Финской земле".</p><p class="warn">⚠ За распространение игры без спроса будет наказываться!!!</p><button onclick="document.getElementById('changelogModal').classList.add('hidden')">Закрыть</button></div>`;document.getElementById('changelogModal').classList.remove('hidden');}else if(a==='back'){showScreen('menu');updateMenuInfo();}});});
+document.getElementById('changelogModal').addEventListener('click',e=>{if(e.target.id==='changelogModal')e.target.classList.add('hidden');});
+document.getElementById('cityModal').addEventListener('click',e=>{if(e.target.id==='cityModal')e.target.classList.add('hidden');});
+document.getElementById('fragmentModal').addEventListener('click',e=>{if(e.target.id==='fragmentModal')e.target.classList.add('hidden');});
+
+function updateMenuInfo(){document.getElementById('nickDisplay').textContent=game.nickname;document.getElementById('moneyDisplay').textContent=Math.floor(game.money).toLocaleString('ru-RU')+' ₽';const av=document.getElementById('avatarPreview');if(game.avatar)av.src=game.avatar;else av.src='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><rect fill="%23234" width="60" height="60"/><circle cx="30" cy="24" r="10" fill="%234ac"/><path d="M15 50 Q30 35 45 50" fill="%234ac"/></svg>';}
+
+document.getElementById('nickInput').addEventListener('input',e=>{game.nickname=e.target.value||'Зацепер';try{localStorage.setItem('nick',game.nickname);}catch(err){}});
+document.getElementById('chatInput').addEventListener('change',e=>{game.chatEnabled=e.target.checked;});
+document.getElementById('avatarInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{game.avatar=ev.target.result;showToast('Аватарка установлена!');};r.readAsDataURL(f);});
+
+const ITEMS=[{id:'rope',name:'Верёвка для токоприёмника',desc:'Позволяет шатать токоприёмник',price:500},{id:'gloves',name:'Перчатки зацепера',desc:'Снижают риск падения',price:1200},{id:'mask',name:'Маска скрытности',desc:'Скрытность',price:2500}];
+const SKIN_LIST=[{id:'normal',name:'Обычный Сапсан',desc:'Классический окрас ЭВС2',price:0},{id:'silver',name:'Серебряный Сапсан',desc:'Особый цвет',price:100},{id:'gold',name:'Золотой Сапсан',desc:'Для королей',price:1000},{id:'ice',name:'ICE',desc:'Как в Германии',price:10000}];
+
+function renderShop(){const itemsEl=document.getElementById('shopItems');const skinsEl=document.getElementById('shopSkins');itemsEl.innerHTML=ITEMS.map(it=>{const owned=game.inventory[it.id];return `<div class="shop-item"><div class="info"><div class="name">${it.name}</div><div class="desc">${it.desc}</div></div><div class="price">${owned?'Куплено':it.price+' ₽'}</div><button class="${owned?'owned':''}" data-item="${it.id}" ${owned?'disabled':''}>${owned?'✓ Есть':'Купить'}</button></div>`;}).join('');skinsEl.innerHTML=SKIN_LIST.map(sk=>{const owned=game.skins[sk.id];const selected=game.selectedSkin===sk.id;return `<div class="shop-item"><div class="info"><div class="name">${sk.name}</div><div class="desc">${sk.desc}</div></div><div class="price">${sk.price===0?'Бесплатно':sk.price+' ₽'}</div><button class="${owned?'owned':''}" data-skin="${sk.id}">${owned?(selected?'✓ Выбран':'Выбрать'):'Купить'}</button></div>`;}).join('');itemsEl.querySelectorAll('button[data-item]').forEach(b=>{b.onclick=()=>{const it=ITEMS.find(x=>x.id===b.dataset.item);if(game.money<it.price){showToast('Недостаточно денег!');return;}game.money-=it.price;game.inventory[it.id]=true;Audio2.beep(880,0.15);showToast('Куплено: '+it.name);renderShop();updateMenuInfo();};});skinsEl.querySelectorAll('button[data-skin]').forEach(b=>{b.onclick=()=>{const sk=SKIN_LIST.find(x=>x.id===b.dataset.skin);if(game.skins[sk.id]){game.selectedSkin=sk.id;Audio2.beep(660,0.1);renderShop();}else{if(game.money<sk.price){showToast('Недостаточно денег!');return;}game.money-=sk.price;game.skins[sk.id]=true;game.selectedSkin=sk.id;Audio2.beep(880,0.15);showToast('Куплено: '+sk.name);renderShop();updateMenuInfo();}};});}
+
+document.getElementById('promoApply').onclick=()=>{const code=document.getElementById('promoInput').value.trim().toUpperCase();if(!code)return;if(game.promoUsed[code]){showToast('Промокод уже использован');return;}if(code==='VNOVIYGOD'){game.promoUsed[code]=true;game.money+=10000000;game.skins.newyear=true;game.selectedSkin='newyear';showToast('🎄 Новогодний Сапсан + 10 000 000 ₽!');speak('С Новым годом!');renderShop();updateMenuInfo();}else if(code==='ZARECHENSK'){game.promoUsed[code]=true;game.skins.gold=true;game.selectedSkin='gold';showToast('✨ Золотой скин открыт!');renderShop();updateMenuInfo();}else showToast('Неизвестный промокод');document.getElementById('promoInput').value='';};
+
+function startGame(routeId){
+ game.route=routeId||'sapsan';const route=ROUTES[game.route];
+ game.currentStation=0;game.train={speed:0,progress:0,state:'stopped',dwellTimer:20,number:route.trainNum[0],hasPlayer:false,emptyOffset:0};
+ game.nextTrainTimer=0;game.scrollPos=0;game.risk=0;game.achievements=[];game.foundFragments={};
+ game.playerLocation='platform';game.playerPos=0.5;game.grip=true;game.station={playerX:260,walking:false};
+ game.hunger=100;game.thirst=100;game.battery=100;game.state='game';
+ showScreen('game');ensureAudio();Audio2.startAmbient();drawLineMap();lastPlatformSig='';updatePlatformUI();
+ Audio2.horn(1.0);setTimeout(()=>Audio2.chime(),300);
+ setTimeout(()=>speak(route.id==='mcc'?'Ласточка прибыла на Окружную. Залезай на крышу или жди следующую.':'Поезд прибыл на первый путь. Залезай на крышу или жди следующий.'),2000);
+}
+function exitGame(){game.state='menu';Audio2.stopAmbient();Music.pause();updatePhoneBtn();showScreen('menu');updateMenuInfo();}
+document.getElementById('exitGame').onclick=exitGame;
+
+const phoneBtn=document.getElementById('phoneBtn');
+phoneBtn.onclick=()=>{ensureAudio();document.getElementById('phoneOverlay').classList.remove('hidden');renderPhoneTab('schedule');};
+function updatePhoneBtn(){phoneBtn.textContent=Music.playing?'📱 Телефон ♪':'📱 Телефон';}
+document.querySelectorAll('.phone-tab').forEach(tab=>{tab.onclick=()=>{ensureAudio();document.querySelectorAll('.phone-tab').forEach(t=>t.classList.remove('active'));tab.classList.add('active');renderPhoneTab(tab.dataset.tab);};});
+function renderPhoneTab(tab){
+ const c=document.getElementById('phoneContent');
+ if(tab==='schedule'){let html='<div style="color:#789;font-size:12px;margin-bottom:10px">🚄 '+R().trainName+' · '+game.train.number+'</div>';stations().forEach((st,i)=>{const cls=i<game.currentStation?'passed':(i===game.currentStation?'current':'');const hh=14+Math.floor(st.t/60);const mm=Math.round(st.t%60);html+=`<div class="sched-row ${cls}"><span class="st-name">${st.n}${st.stop?'':' (без ост.)'}</span><span class="st-time">${hh}:${String(mm).padStart(2,'0')}</span></div>`;});c.innerHTML=html;}
+ else if(tab==='speed'){c.innerHTML=`<div class="speedo"><div class="big-speed">${Math.round(game.train.speed)}</div><div class="unit">км/ч</div><div class="bar"><div class="bar-fill" style="width:${game.train.speed/R().maxSpeed*100}%"></div></div><div class="info">Пройдено: ${Math.floor(game.train.progress)} км<br>Осталось: ${Math.floor(totalKm()-game.train.progress)} км<br>Макс: ${R().maxSpeed} км/ч</div></div>`;}
+ else if(tab==='friends'){let html='<div style="color:#789;font-size:12px;margin-bottom:10px">👥 Друзья онлайн</div>';FRIENDS.forEach(f=>{html+=`<div class="friend"><div class="friend-avatar">${f.a}</div><div class="friend-info"><div class="friend-name">${f.n}</div><div class="friend-status ${f.st==='riding'?'riding':'online'}">${f.st==='riding'?'🚄 ':'🟢 '}${f.s}</div></div></div>`;});c.innerHTML=html;}
+ else if(tab==='music'){renderMusicApp(c);}
+ else if(tab==='map'){renderMapApp(c);}
+}
+
+function renderMusicApp(c){
+ const tr=Music.tracks[Music.trackIndex];let list='';
+ Music.tracks.forEach((t,i)=>{list+=`<div class="m-track ${i===Music.trackIndex?'active':''}" onclick="musicSelect(${i})"><div class="m-icon">${i===Music.trackIndex?(Music.playing?'♪':'⏸'):'🎵'}</div><div class="m-info"><div class="m-name">${t.name}</div><div class="m-artist">${t.artist}</div></div><div class="m-dur">${t.dur}</div></div>`;});
+ const custom=Music.customName?`<div class="m-now-name">${Music.customName}</div><div class="m-now-artist">Загруженный файл</div>`:`<div class="m-now-name">${tr.name}</div><div class="m-now-artist">${tr.artist}</div>`;
+ c.innerHTML=`<div class="m-header"><div class="m-logo">ХЕР МУЗЫКА</div><div class="m-sub">музыка для зацепа</div></div><div class="m-now"><div class="m-cover">🎧</div><div>${custom}</div></div><div class="m-controls"><button onclick="musicPrev()">⏮</button><button class="m-play" onclick="musicToggle()">${Music.playing?'⏸':'▶'}</button><button onclick="musicNext()">⏭</button></div><div class="m-volume"><span>🔈</span><input type="range" min="0" max="100" value="${Math.round(Music.volume*100)}" oninput="Music.setVolume(this.value/100)"></div><div class="m-list">${list}</div><div class="m-upload" onclick="document.getElementById('musicFileInput').click()">📁 Загрузить свой MP3</div><input type="file" id="musicFileInput" accept="audio/*" style="display:none" onchange="musicUpload(this)">`;
+}
+window.musicToggle=function(){ensureAudio();Music.toggle();renderPhoneTab('music');updatePhoneBtn();};
+window.musicNext=function(){ensureAudio();Music.next();renderPhoneTab('music');updatePhoneBtn();};
+window.musicPrev=function(){ensureAudio();Music.prev();renderPhoneTab('music');updatePhoneBtn();};
+window.musicSelect=function(i){ensureAudio();Music.trackIndex=i;Music.step=0;Music.customAudio=null;if(Music.ctx)Music.nextNoteTime=Music.ctx.currentTime+0.06;renderPhoneTab('music');updatePhoneBtn();};
+window.musicUpload=function(input){if(input.files&&input.files[0]){ensureAudio();Music.loadCustomFile(input.files[0]);renderPhoneTab('music');updatePhoneBtn();}};
+
+function renderMapApp(c){
+ c.innerHTML=`<div class="map-container"><canvas id="routeMapCanvas"></canvas></div>`;
+ const cv=document.getElementById('routeMapCanvas');const rect=cv.getBoundingClientRect();
+ cv.width=rect.width*2;cv.height=rect.height*2;cv.style.width=rect.width+'px';cv.style.height=rect.height+'px';
+ const ctx2=cv.getContext('2d');ctx2.scale(2,2);const W=rect.width,H=rect.height;
+ ctx2.fillStyle='#0a1520';ctx2.fillRect(0,0,W,H);
+ const pad=30,startX=pad,endX=W-pad,lineY=H*0.35,span=endX-startX;const sts=stations(),tk=totalKm();
+ ctx2.strokeStyle='#2a4a6a';ctx2.lineWidth=4;ctx2.beginPath();ctx2.moveTo(startX,lineY);ctx2.lineTo(endX,lineY);ctx2.stroke();
+ const px=startX+(game.train.progress/tk)*span;ctx2.strokeStyle='#4ac';ctx2.lineWidth=4;ctx2.beginPath();ctx2.moveTo(startX,lineY);ctx2.lineTo(px,lineY);ctx2.stroke();
+ sts.forEach((st,i)=>{const x=startX+(st.k/tk)*span;const passed=i<game.currentStation;ctx2.beginPath();ctx2.arc(x,lineY,passed?5:4,0,Math.PI*2);ctx2.fillStyle=passed?'#4ac':(st.stop?'#1a2a3a':'#2a2a2a');ctx2.fill();ctx2.strokeStyle=st.stop?'#4a8':'#555';ctx2.lineWidth=1.5;ctx2.stroke();if(game.route==='mcc'){if(i%5===0||i===0||i===sts.length-1){ctx2.fillStyle=passed?'#4ac':'#789';ctx2.font='9px Arial';ctx2.textAlign='center';ctx2.fillText(st.n.length>10?st.n.slice(0,10)+'…':st.n,x,lineY+18);}}else{if(st.stop||i===0||i===sts.length-1){ctx2.fillStyle=passed?'#4ac':'#789';ctx2.font='10px Arial';ctx2.textAlign='center';ctx2.fillText(st.n.length>14?st.n.split('-')[0]:st.n,x,lineY+20);}}});
+ ctx2.fillStyle='#ff4444';ctx2.beginPath();ctx2.moveTo(px,lineY-14);ctx2.lineTo(px-7,lineY-4);ctx2.lineTo(px+7,lineY-4);ctx2.closePath();ctx2.fill();
+ ctx2.fillStyle='#4ac';ctx2.font='bold 14px Arial';ctx2.textAlign='center';ctx2.fillText(R().name,W/2,H*0.75);
+ ctx2.fillStyle='#789';ctx2.font='11px Arial';ctx2.fillText('Пройдено: '+Math.floor(game.train.progress)+' км',W/2,H*0.82);
+}
+
+document.getElementById('phoneOverlay').addEventListener('click',e=>{if(e.target.id==='phoneOverlay')document.getElementById('phoneOverlay').classList.add('hidden');});
+
+function showChoice(title,text,buttons){const dlg=document.getElementById('choiceDialog');dlg.innerHTML=`<div id="choiceBox"><h3>${title}</h3><p>${text}</p><div class="btns"></div></div>`;const btns=dlg.querySelector('.btns');buttons.forEach(b=>{const btn=document.createElement('button');btn.className=b.cls||'';btn.textContent=b.text;btn.onclick=b.onClick;btns.appendChild(btn);});dlg.classList.remove('hidden');}
+function closeChoice(){document.getElementById('choiceDialog').classList.add('hidden');}
+
+try{const n=localStorage.getItem('nick');if(n)game.nickname=n;}catch(e){}
+updateMenuInfo();
+document.getElementById('menuScreen').classList.add('hidden');
+updatePhoneBtn();
+
+window.closePrologue=closePrologue;
+window.confirmPrologue=confirmPrologue;
+window.boardRoof=boardRoof;window.skipTrain=skipTrain;window.searchFragment=searchFragment;
+</script>
+</body>
+</html>
+</textarea>
+
+<script>
+(function(){
+  const src = document.getElementById('gameSource').value;
+  const blob = new Blob([src], {type: 'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  document.getElementById('dl').href = url;
+})();
+</script>
+</body>
+</html>
