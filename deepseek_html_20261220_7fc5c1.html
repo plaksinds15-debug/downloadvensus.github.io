@@ -1,0 +1,864 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Зацепер ОЖД — i'm vensus</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;background:radial-gradient(ellipse at top,#1a3a6a 0%,#0a1520 60%,#000 100%);
+ font-family:'Segoe UI',Arial,sans-serif;color:#fff;display:flex;align-items:center;justify-content:center;
+ padding:20px;overflow-x:hidden}
+.starfield{position:fixed;inset:0;pointer-events:none;background-image:
+  radial-gradient(2px 2px at 20% 30%,#fff,transparent),
+  radial-gradient(1px 1px at 60% 70%,#fff,transparent),
+  radial-gradient(1px 1px at 80% 20%,#fff,transparent),
+  radial-gradient(2px 2px at 40% 80%,#fff,transparent),
+  radial-gradient(1px 1px at 90% 50%,#fff,transparent),
+  radial-gradient(1px 1px at 15% 60%,#fff,transparent),
+  radial-gradient(2px 2px at 70% 40%,#fff,transparent);
+ animation:twinkle 4s infinite alternate}
+@keyframes twinkle{from{opacity:0.3}to{opacity:1}}
+.card{position:relative;background:rgba(5,12,28,.92);border:2px solid #4ac;border-radius:20px;
+ padding:50px 60px;max-width:660px;width:100%;text-align:center;
+ box-shadow:0 0 80px rgba(74,138,255,.4);backdrop-filter:blur(10px);z-index:1}
+.card::before{content:'';position:absolute;inset:-2px;border-radius:20px;
+ background:linear-gradient(135deg,#4ac,#86c,#ff4a8a);z-index:-1;opacity:.3;filter:blur(20px)}
+h1{font-size:52px;letter-spacing:4px;color:#4ac;text-shadow:0 0 30px #4ac,0 0 60px #4ac;
+ margin-bottom:6px;font-weight:900}
+.sub{font-size:20px;color:#ff4a8a;letter-spacing:6px;margin-bottom:32px;
+ text-transform:uppercase;font-weight:700;text-shadow:0 0 14px rgba(255,74,138,.7)}
+.dl-btn{display:inline-flex;align-items:center;gap:12px;padding:22px 48px;font-size:22px;
+ font-weight:700;color:#fff;text-decoration:none;border-radius:14px;
+ background:linear-gradient(135deg,#1e6a3a,#0f4028);border:2px solid #4c8;
+ cursor:pointer;transition:.25s;letter-spacing:1px;
+ box-shadow:0 6px 24px rgba(76,200,136,.35)}
+.dl-btn:hover{transform:translateY(-3px) scale(1.03);background:linear-gradient(135deg,#2a8a4a,#1a5a3a);
+ box-shadow:0 10px 40px rgba(76,200,136,.6)}
+.dl-btn:active{transform:translateY(0)}
+.dl-btn .icon{font-size:28px}
+.hint{margin-top:24px;font-size:14px;color:#aac;line-height:1.7}
+.hint b{color:#4ac}
+.file-name{margin-top:18px;font-size:15px;color:#8cf;font-family:'Consolas',monospace;
+ background:rgba(0,0,0,.5);padding:10px 18px;border-radius:8px;display:inline-block;
+ border:1px solid #234}
+.info{margin-top:28px;padding-top:22px;border-top:1px solid #234;font-size:13px;color:#789;line-height:1.7}
+.version{color:#ff4a8a;font-weight:bold}
+</style>
+</head>
+<body>
+<div class="starfield"></div>
+<div class="card">
+  <h1>ЗАЦЕПЕР</h1>
+  <div class="sub">i'm vensus</div>
+  <a id="downloadLink" class="dl-btn" download="i'm vensus.html">
+    <span class="icon">📥</span>Скачать игру
+  </a>
+  <div class="file-name">i'm vensus.html</div>
+  <p class="hint">Нажми на кнопку — файл <b>i'm vensus.html</b> скачается на устройство.<br>
+  Открой его в браузере (Chrome, Edge, Firefox) и играй.</p>
+  <div class="info">
+    <span class="version">V.1.0.0</span> · Октябрьская Ж/Д · Сапсан<br>
+    🚄 Зацепер · 20 станций · 650 км · 20 минут ожидания поезда
+  </div>
+</div>
+
+<textarea id="gameSource" style="display:none">
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Зацепер ОЖД v4.0 — Сапсан</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{overflow:hidden;font-family:'Segoe UI',Arial,sans-serif;background:#000;color:#fff;user-select:none}
+#cv{position:fixed;inset:0;display:block}
+.screen{position:fixed;inset:0;pointer-events:none}
+.screen>*{pointer-events:auto}
+.hidden{display:none!important}
+
+#menuPanel{position:absolute;right:0;top:0;width:420px;height:100vh;
+ background:linear-gradient(180deg,rgba(5,10,25,.92),rgba(10,20,40,.96));
+ padding:40px;display:flex;flex-direction:column;gap:14px;border-left:2px solid #4ac;
+ backdrop-filter:blur(8px);box-shadow:-10px 0 40px rgba(0,0,0,.6)}
+#menuPanel h1{color:#4ac;font-size:34px;text-shadow:0 0 20px #4ac;letter-spacing:2px}
+#menuPanel .sub{color:#789;margin-bottom:24px;font-size:14px;letter-spacing:1px}
+.menu-btn{background:linear-gradient(135deg,#14294a,#0a1a30);color:#fff;border:1px solid #4a8;
+ padding:16px 20px;font-size:17px;cursor:pointer;border-radius:8px;text-align:left;
+ transition:.2s;letter-spacing:.5px;font-family:inherit}
+.menu-btn:hover{background:linear-gradient(135deg,#1e4272,#0f2848);transform:translateX(-6px);
+ box-shadow:0 0 20px rgba(74,138,255,.4)}
+.player-info{margin-top:auto;display:flex;gap:14px;align-items:center;background:rgba(0,0,0,.4);
+ padding:14px;border-radius:8px;border:1px solid #234}
+.player-info img{width:56px;height:56px;border-radius:50%;border:2px solid #4ac;object-fit:cover;background:#234}
+#nickDisplay{font-size:17px;font-weight:bold}
+#moneyDisplay{color:#4ac;font-size:14px;margin-top:2px}
+
+.panel{position:absolute;right:40px;top:40px;width:520px;max-height:calc(100vh - 80px);
+ background:rgba(5,12,28,.95);padding:30px;border-radius:14px;border:1px solid #4a8;
+ overflow-y:auto;backdrop-filter:blur(10px);box-shadow:0 0 60px rgba(74,138,255,.2)}
+.panel h2{color:#4ac;margin-bottom:20px;letter-spacing:1px}
+.panel label{display:block;margin:12px 0;font-size:14px;color:#9ab}
+.panel input[type=text],.panel input[type=file]{width:100%;padding:11px;margin-top:6px;background:#0a1a30;
+ border:1px solid #4a8;color:#fff;border-radius:6px;font-size:14px;font-family:inherit}
+.panel button{padding:10px 22px;background:#14294a;color:#fff;border:1px solid #4a8;
+ border-radius:6px;cursor:pointer;margin:6px 6px 6px 0;font-family:inherit;font-size:14px;transition:.2s}
+.panel button:hover{background:#1e4272}
+.section{margin:22px 0;padding-top:12px;border-top:1px solid #234}
+.section h3{color:#4ac;font-size:15px;margin-bottom:12px;letter-spacing:1px;text-transform:uppercase}
+.shop-item{display:flex;justify-content:space-between;align-items:center;padding:14px;
+ margin:8px 0;background:rgba(0,0,0,.4);border-radius:8px;border:1px solid #123;gap:12px}
+.shop-item .info{flex:1}
+.shop-item .name{font-weight:bold;font-size:15px}
+.shop-item .desc{color:#789;font-size:12px;margin-top:3px}
+.shop-item .price{color:#4ac;font-weight:bold;min-width:90px;text-align:right}
+.shop-item button{padding:8px 14px;margin:0;font-size:13px}
+.shop-item button.owned{background:#264;border-color:#4a4;cursor:default}
+.promo{display:flex;gap:8px;margin:15px 0}
+.promo input{flex:1;padding:11px;background:#0a1a30;border:1px solid #4a8;color:#fff;border-radius:6px}
+.promo button{margin:0}
+
+#lineMap{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:78%;max-width:1000px;
+ height:78px;background:rgba(0,0,0,.55);border-radius:10px;border:1px solid #234;backdrop-filter:blur(6px)}
+#lineMapSvg{width:100%;height:100%}
+#hudStats{position:absolute;top:100px;right:20px;background:rgba(0,0,0,.55);padding:12px 18px;
+ border-radius:8px;border:1px solid #234;font-size:13px;text-align:right;line-height:1.7}
+#hudStats .money{color:#4ac;font-weight:bold;font-size:16px}
+#hudStats .speed{color:#4af;font-weight:bold;font-size:20px}
+#hudStats .risk{color:#f84}
+#hudStats .needs{color:#8cf;font-size:12px;margin-top:6px;border-top:1px solid #234;padding-top:6px}
+#exitGame{position:absolute;top:20px;left:20px;padding:10px 20px;background:rgba(90,20,20,.8);
+ border:1px solid #f44;color:#fff;border-radius:6px;cursor:pointer;font-family:inherit;font-size:13px;z-index:50}
+#exitGame:hover{background:rgba(140,30,30,.9)}
+
+#platformUI{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);
+ display:flex;gap:14px;z-index:40;flex-wrap:wrap;justify-content:center}
+.platform-btn{padding:14px 22px;background:rgba(10,30,60,.9);border:2px solid #4a8;color:#fff;
+ border-radius:10px;cursor:pointer;font-family:inherit;font-size:14px;transition:.2s;
+ display:flex;flex-direction:column;align-items:center;gap:5px;min-width:170px}
+.platform-btn:hover{background:rgba(30,66,114,.95);box-shadow:0 0 20px #4a8;transform:translateY(-3px)}
+.platform-btn .big{font-size:22px}
+.platform-btn.jump{border-color:#4c8;background:rgba(20,60,40,.9)}
+.platform-btn.jump:hover{background:rgba(30,90,60,.95);box-shadow:0 0 20px #4c8}
+.platform-btn.city{border-color:#c8a;background:rgba(80,40,60,.9)}
+.platform-btn.city:hover{background:rgba(120,60,90,.95);box-shadow:0 0 20px #c8a}
+.platform-btn:disabled{opacity:.4;cursor:not-allowed}
+
+#phoneBtn{position:absolute;top:100px;left:20px;padding:12px 16px;background:rgba(40,20,60,.9);
+ border:2px solid #86c;color:#fff;border-radius:10px;cursor:pointer;font-family:inherit;font-size:14px;z-index:40}
+#phoneBtn:hover{background:rgba(70,30,100,.95);box-shadow:0 0 15px #86c}
+
+#phoneOverlay{position:fixed;inset:0;background:rgba(0,0,0,.75);display:flex;align-items:center;
+ justify-content:center;z-index:200;backdrop-filter:blur(4px)}
+#phoneScreen{width:390px;height:740px;max-height:96vh;background:#111;border-radius:32px;
+ border:3px solid #333;padding:14px;display:flex;flex-direction:column;
+ box-shadow:0 20px 60px rgba(0,0,0,.8)}
+#phoneNotch{width:80px;height:18px;background:#000;border-radius:0 0 12px 12px;margin:0 auto}
+#phoneHeader{display:flex;justify-content:space-between;padding:8px 14px 4px;font-size:12px;color:#888}
+#phoneContent{flex:1;background:#1a1a20;border-radius:16px;padding:14px;overflow-y:auto;margin-top:6px}
+#phoneTabs{display:flex;gap:5px;margin-top:10px}
+.phone-tab{flex:1;padding:8px 2px;background:#222;color:#888;border:none;border-radius:8px;
+ cursor:pointer;font-family:inherit;font-size:10px;transition:.2s;line-height:1.4}
+.phone-tab.active{background:#4ac;color:#fff}
+.phone-tab:hover{background:#333;color:#fff}
+
+.sched-row{display:flex;justify-content:space-between;padding:8px 4px;border-bottom:1px solid #2a2a30;
+ font-size:12px}
+.sched-row.passed{color:#555}
+.sched-row.current{color:#4ac;font-weight:bold;background:rgba(74,138,255,.1);padding-left:8px;border-radius:4px}
+.sched-row .st-name{flex:1}
+.sched-row .st-time{color:#789;font-size:11px}
+
+.speedo{display:flex;flex-direction:column;align-items:center;padding:20px 0}
+.speedo .big-speed{font-size:64px;font-weight:bold;color:#4af;text-shadow:0 0 20px #4af}
+.speedo .unit{font-size:16px;color:#789;margin-top:-10px}
+.speedo .bar{width:100%;height:14px;background:#222;border-radius:7px;margin-top:20px;overflow:hidden}
+.speedo .bar-fill{height:100%;background:linear-gradient(90deg,#4a8,#4af,#f4a);transition:width .2s}
+.speedo .info{color:#888;font-size:12px;margin-top:12px;text-align:center;line-height:1.6}
+
+.friend{display:flex;align-items:center;gap:10px;padding:10px 4px;border-bottom:1px solid #2a2a30}
+.friend-avatar{width:40px;height:40px;border-radius:50%;background:#234;border:2px solid #4ac;
+ display:flex;align-items:center;justify-content:center;font-size:16px;font-weight:bold}
+.friend-info{flex:1}
+.friend-name{font-size:13px;font-weight:bold}
+.friend-status{font-size:11px;color:#789;margin-top:2px}
+.friend-status.online{color:#4c8}
+.friend-status.riding{color:#fa4}
+
+/* Хер Музыка */
+.m-header{text-align:center;margin-bottom:12px}
+.m-logo{font-size:24px;font-weight:900;letter-spacing:2px;color:#ff4a8a;
+ text-shadow:0 0 14px rgba(255,74,138,.7);font-style:italic}
+.m-sub{font-size:11px;color:#789;letter-spacing:1px}
+.m-now{display:flex;align-items:center;gap:12px;background:rgba(255,74,138,.08);
+ border:1px solid rgba(255,74,138,.3);border-radius:10px;padding:12px;margin-bottom:12px}
+.m-cover{width:54px;height:54px;border-radius:10px;background:linear-gradient(135deg,#ff4a8a,#7a2a8a);
+ display:flex;align-items:center;justify-content:center;font-size:26px;flex-shrink:0}
+.m-now-name{font-size:15px;font-weight:bold}
+.m-now-artist{font-size:11px;color:#789}
+.m-progress{height:6px;background:#222;border-radius:3px;overflow:hidden;margin-bottom:12px}
+.m-progress-fill{height:100%;background:linear-gradient(90deg,#ff4a8a,#ffa04a);transition:width .2s}
+.m-controls{display:flex;justify-content:center;align-items:center;gap:18px;margin-bottom:12px}
+.m-controls button{width:46px;height:46px;border-radius:50%;background:#222;border:1px solid #444;
+ color:#fff;font-size:18px;cursor:pointer;font-family:inherit;transition:.2s}
+.m-controls button:hover{background:#333}
+.m-controls .m-play{width:58px;height:58px;font-size:24px;background:linear-gradient(135deg,#ff4a8a,#b02a6a);
+ border-color:#ff4a8a}
+.m-volume{display:flex;align-items:center;gap:8px;margin-bottom:14px;font-size:14px}
+.m-volume input{flex:1;accent-color:#ff4a8a}
+.m-list{display:flex;flex-direction:column;gap:4px}
+.m-track{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;cursor:pointer;transition:.15s}
+.m-track:hover{background:#252530}
+.m-track.active{background:rgba(255,74,138,.15);border:1px solid rgba(255,74,138,.35)}
+.m-icon{width:28px;text-align:center;font-size:15px}
+.m-name{font-size:13px;font-weight:bold}
+.m-artist{font-size:10px;color:#789}
+.m-dur{font-size:10px;color:#678}
+.m-info{flex:1}
+.m-upload{margin-top:10px;padding:10px;background:#222;border:1px dashed #555;border-radius:8px;
+ text-align:center;font-size:11px;color:#aaa;cursor:pointer}
+.m-upload:hover{background:#2a2a30}
+
+/* Карта */
+.map-container{width:100%;height:100%;background:#0a1520;border-radius:12px;position:relative;overflow:hidden}
+#routeMapCanvas{width:100%;height:100%;display:block}
+
+/* Changelog */
+#changelogModal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;
+ justify-content:center;z-index:300;backdrop-filter:blur(6px)}
+#changelogBox{background:linear-gradient(135deg,rgba(10,25,45,.98),rgba(5,15,30,.98));
+ padding:40px;border-radius:16px;border:2px solid #4ac;max-width:640px;max-height:80vh;
+ overflow-y:auto;box-shadow:0 0 80px rgba(74,138,255,.4)}
+#changelogBox h2{color:#4ac;margin-bottom:18px;letter-spacing:1px}
+#changelogBox .ver{color:#ff4a8a;font-weight:bold;font-size:18px;margin-bottom:12px}
+#changelogBox p{color:#cdd;line-height:1.8;font-size:14px;margin-bottom:14px;white-space:pre-wrap}
+#changelogBox .warn{color:#f84;font-weight:bold}
+#changelogBox button{margin-top:20px;padding:12px 28px;background:#14294a;color:#fff;
+ border:1px solid #4ac;border-radius:8px;cursor:pointer;font-family:inherit;font-size:15px}
+#changelogBox button:hover{background:#1e4272}
+
+/* Город */
+#cityModal{position:fixed;inset:0;background:rgba(0,0,0,.9);display:flex;align-items:center;
+ justify-content:center;z-index:250;backdrop-filter:blur(8px)}
+#cityBox{background:linear-gradient(180deg,#1a2a3a,#0a1520);padding:30px;border-radius:16px;
+ border:2px solid #4a8;max-width:700px;width:90%;max-height:85vh;overflow-y:auto;
+ box-shadow:0 0 80px rgba(74,138,255,.3)}
+#cityBox h2{color:#4ac;margin-bottom:8px;font-size:24px}
+#cityBox .sub{color:#789;font-size:13px;margin-bottom:20px}
+.city-loc{display:flex;align-items:center;gap:16px;padding:16px;margin:10px 0;
+ background:rgba(0,0,0,.4);border-radius:12px;border:1px solid #234;cursor:pointer;transition:.2s}
+.city-loc:hover{background:rgba(30,66,114,.5);border-color:#4a8;transform:translateX(6px)}
+.city-loc .icon{font-size:36px}
+.city-loc .name{font-size:18px;font-weight:bold}
+.city-loc .desc{font-size:12px;color:#789;margin-top:3px}
+.city-loc .price{color:#4ac;font-weight:bold;margin-left:auto;font-size:15px}
+#cityBox .back-btn{margin-top:18px;padding:12px 28px;background:#14294a;color:#fff;
+ border:1px solid #4a8;border-radius:8px;cursor:pointer;font-family:inherit;font-size:15px}
+#cityBox .back-btn:hover{background:#1e4272}
+
+#choiceDialog{position:fixed;inset:0;background:rgba(0,0,0,.7);display:flex;align-items:center;
+ justify-content:center;z-index:150}
+#choiceBox{background:rgba(5,12,28,.97);padding:30px;border-radius:14px;border:2px solid #4a8;
+ max-width:520px;text-align:center;box-shadow:0 0 60px rgba(74,138,255,.3)}
+#choiceBox h3{color:#4ac;margin-bottom:10px;font-size:22px}
+#choiceBox p{color:#aac;margin-bottom:22px;line-height:1.5;font-size:14px}
+#choiceBox .btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+#choiceBox button{padding:14px 26px;background:linear-gradient(135deg,#14294a,#0a1a30);
+ border:1px solid #4a8;color:#fff;border-radius:8px;cursor:pointer;font-family:inherit;font-size:15px;transition:.2s}
+#choiceBox button:hover{background:linear-gradient(135deg,#1e4272,#0f2848);transform:translateY(-2px)}
+#choiceBox button.yes{border-color:#4c8;background:linear-gradient(135deg,#14503a,#0a3020)}
+#choiceBox button.yes:hover{background:linear-gradient(135deg,#1e7048,#0f4028)}
+
+#fragmentModal{position:fixed;inset:0;background:rgba(0,0,0,.8);display:flex;align-items:center;
+ justify-content:center;z-index:170;backdrop-filter:blur(6px)}
+#fragmentBox{background:linear-gradient(135deg,rgba(20,40,60,.97),rgba(10,25,40,.97));
+ padding:36px 44px;border-radius:14px;border:2px solid #86c;max-width:560px;
+ box-shadow:0 0 60px rgba(134,108,204,.5);position:relative}
+#fragmentBox::before{content:'📜';position:absolute;top:-16px;left:30px;font-size:32px}
+#fragmentBox h3{color:#86c;margin-bottom:8px;font-size:18px}
+#fragmentBox .stn{color:#4ac;font-size:14px;margin-bottom:18px;letter-spacing:1px}
+#fragmentBox .text{color:#dde;font-size:16px;line-height:1.7;font-style:italic;margin-bottom:22px}
+#fragmentBox button{padding:10px 26px;background:#14294a;color:#fff;border:1px solid #86c;
+ border-radius:6px;cursor:pointer;font-family:inherit;font-size:14px}
+#fragmentBox button:hover{background:#1e4272}
+
+.achievement{position:fixed;top:100px;right:20px;background:linear-gradient(135deg,rgba(20,60,35,.95),rgba(10,40,20,.95));
+ padding:18px 22px;border-radius:10px;border:2px solid #4ac;max-width:360px;
+ box-shadow:0 0 30px rgba(74,138,255,.5);animation:slideIn .35s;z-index:1000}
+@keyframes slideIn{from{transform:translateX(420px);opacity:0}to{transform:translateX(0);opacity:1}}
+.achievement .t{color:#4ac;font-weight:bold;margin-bottom:5px;font-size:15px}
+.achievement .d{color:#ccc;font-size:13px;line-height:1.4}
+.toast{position:fixed;bottom:40px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.85);
+ padding:12px 24px;border-radius:8px;border:1px solid #4ac;font-size:14px;z-index:1000;animation:fadeUp .3s}
+@keyframes fadeUp{from{opacity:0;transform:translate(-50%,20px)}to{opacity:1;transform:translate(-50%,0)}}
+</style>
+</head>
+<body>
+<canvas id="cv"></canvas>
+
+<!-- МЕНЮ -->
+<div id="menuScreen" class="screen">
+  <div id="menuPanel">
+    <h1>ЗАЦЕПЕР</h1>
+    <div class="sub">ОКТЯБРЬСКАЯ Ж/Д · САПСАН</div>
+    <button class="menu-btn" data-action="play">▶ Одиночная игра</button>
+    <button class="menu-btn" data-action="multiplayer">◉ Сетевая игра</button>
+    <button class="menu-btn" data-action="shop">🛒 Магазин</button>
+    <button class="menu-btn" data-action="settings">⚙ Настройки</button>
+    <button class="menu-btn" data-action="changelog">📜 Таблица изменений</button>
+    <div class="player-info">
+      <img id="avatarPreview" alt="ava">
+      <div>
+        <div id="nickDisplay">Зацепер</div>
+        <div id="moneyDisplay">0 ₽</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="settingsScreen" class="screen hidden">
+  <div class="panel">
+    <h2>⚙ Настройки</h2>
+    <label>Ник<input type="text" id="nickInput" placeholder="Зацепер"></label>
+    <label><input type="checkbox" id="chatInput" checked> Чат и голос персонажа</label>
+    <label>Аватарка с компьютера<input type="file" id="avatarInput" accept="image/*"></label>
+    <div style="margin-top:20px"><button data-action="back">← Назад</button></div>
+  </div>
+</div>
+
+<div id="shopScreen" class="screen hidden">
+  <div class="panel">
+    <h2>🛒 Магазин</h2>
+    <div class="section">
+      <h3>Снаряжение для зацепа</h3>
+      <div id="shopItems"></div>
+    </div>
+    <div class="section">
+      <h3>Скины Сапсана</h3>
+      <div id="shopSkins"></div>
+    </div>
+    <div class="section">
+      <h3>Промокод</h3>
+      <div class="promo">
+        <input type="text" id="promoInput" placeholder="Введите промокод...">
+        <button id="promoApply">Применить</button>
+      </div>
+    </div>
+    <div><button data-action="back">← Назад</button></div>
+  </div>
+</div>
+
+<div id="gameScreen" class="screen hidden">
+  <div id="lineMap"><svg id="lineMapSvg" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <div id="hudStats">
+    <div class="speed" id="hudSpeed">0 км/ч</div>
+    <div class="money" id="hudMoney">0 ₽</div>
+    <div id="hudKm">0 км</div>
+    <div class="risk" id="hudRisk">Риск: 0%</div>
+    <div id="hudStation">Москва-Ленинградская</div>
+    <div class="needs" id="hudNeeds">🍔 100% · 💧 100% · 🔋 100%</div>
+  </div>
+  <button id="exitGame">← В меню</button>
+  <button id="phoneBtn">📱 Телефон</button>
+  <div id="platformUI"></div>
+</div>
+
+<!-- ТЕЛЕФОН -->
+<div id="phoneOverlay" class="hidden">
+  <div id="phoneScreen">
+    <div id="phoneNotch"></div>
+    <div id="phoneHeader">
+      <span id="phoneTime">14:00</span>
+      <span>📶 100% 🔋</span>
+    </div>
+    <div id="phoneContent"></div>
+    <div id="phoneTabs">
+      <button class="phone-tab active" data-tab="schedule">📅<br>Расписание</button>
+      <button class="phone-tab" data-tab="speed">🚄<br>Спидометр</button>
+      <button class="phone-tab" data-tab="friends">👥<br>Друзья</button>
+      <button class="phone-tab" data-tab="music">🎵<br>Музыка</button>
+      <button class="phone-tab" data-tab="map">🗺️<br>Карта</button>
+    </div>
+  </div>
+</div>
+
+<div id="choiceDialog" class="hidden"></div>
+<div id="fragmentModal" class="hidden"></div>
+<div id="changelogModal" class="hidden"></div>
+<div id="cityModal" class="hidden"></div>
+
+<script>
+'use strict';
+
+function hash(n){const x=Math.sin(n*12.9898)*43758.5453;return x-Math.floor(x);}
+function clamp(v,a,b){return Math.max(a,Math.min(b,v));}
+function lerp(a,b,t){return a+(b-a)*t;}
+function rr(x,y,w,h,r){r=Math.min(r,w/2,h/2);ctx.beginPath();ctx.moveTo(x+r,y);ctx.arcTo(x+w,y,x+w,y+h,r);ctx.arcTo(x+w,y+h,x,y+h,r);ctx.arcTo(x,y+h,x,y,r);ctx.arcTo(x,y,x+w,y,r);ctx.closePath();}
+
+const TIME_SCALE = 20;
+const TRAIN_WAIT_MINUTES = 20;
+const TRAIN_WAIT_REAL_SECONDS = (TRAIN_WAIT_MINUTES * 60) / TIME_SCALE;
+
+const Audio2={ctx:null,wind:null,lastClack:0,
+ init(){if(this.ctx)return;try{this.ctx=new(window.AudioContext||window.webkitAudioContext)();}catch(e){}},
+ resume(){if(this.ctx&&this.ctx.state==='suspended')this.ctx.resume();},
+ startAmbient(){if(!this.ctx||this.wind)return;const bs=this.ctx.sampleRate*2;const buf=this.ctx.createBuffer(1,bs,this.ctx.sampleRate);const d=buf.getChannelData(0);for(let i=0;i<bs;i++)d[i]=Math.random()*2-1;const src=this.ctx.createBufferSource();src.buffer=buf;src.loop=true;const flt=this.ctx.createBiquadFilter();flt.type='lowpass';flt.frequency.value=200;const g=this.ctx.createGain();g.gain.value=0;src.connect(flt);flt.connect(g);g.connect(this.ctx.destination);src.start();this.wind={src,filter:flt,gain:g};},
+ stopAmbient(){if(this.wind){try{this.wind.src.stop();}catch(e){}this.wind=null;}},
+ updateAmbient(speed,riding){if(!this.ctx||!this.wind)return;const t=this.ctx.currentTime;const windVol=riding?Math.min(0.28,speed*speed*0.000005):0;this.wind.gain.gain.linearRampToValueAtTime(windVol,t+0.1);this.wind.filter.frequency.linearRampToValueAtTime(150+speed*3,t+0.1);if(riding&&speed>40){const now=performance.now();const interval=Math.max(70,1400-speed*3.5);if(now-this.lastClack>interval){this.lastClack=now;this.playClack(speed);}}},
+ playClack(speed){if(!this.ctx)return;const t=this.ctx.currentTime;const vol=Math.min(0.35,0.06+speed*0.0012);for(let i=0;i<2;i++){const o=this.ctx.createOscillator();const g=this.ctx.createGain();o.type='sine';o.frequency.setValueAtTime(45+Math.random()*30,t+i*0.055);o.frequency.exponentialRampToValueAtTime(28,t+i*0.055+0.09);g.gain.setValueAtTime(0,t+i*0.055);g.gain.linearRampToValueAtTime(vol,t+i*0.055+0.006);g.gain.exponentialRampToValueAtTime(0.001,t+i*0.055+0.12);o.connect(g);g.connect(this.ctx.destination);o.start(t+i*0.055);o.stop(t+i*0.055+0.14);}},
+ horn(dur){if(!this.ctx)return;dur=dur||1.0;const t=this.ctx.currentTime;[311,415,370].forEach(f=>{const o=this.ctx.createOscillator();const g=this.ctx.createGain();o.type='sawtooth';o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(0.10,t+0.08);g.gain.setValueAtTime(0.10,t+dur-0.25);g.gain.linearRampToValueAtTime(0,t+dur);o.connect(g);g.connect(this.ctx.destination);o.start(t);o.stop(t+dur);});},
+ chime(){if(!this.ctx)return;const t=this.ctx.currentTime;[660,880,1320].forEach((f,i)=>{const o=this.ctx.createOscillator();const g=this.ctx.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(0,t+i*0.15);g.gain.linearRampToValueAtTime(0.14,t+i*0.15+0.02);g.gain.exponentialRampToValueAtTime(0.001,t+i*0.15+0.4);o.connect(g);g.connect(this.ctx.destination);o.start(t+i*0.15);o.stop(t+i*0.15+0.5);});},
+ beep(f,d,type,vol){if(!this.ctx)return;const t=this.ctx.currentTime;const o=this.ctx.createOscillator();const g=this.ctx.createGain();o.type=type||'sine';o.frequency.value=f;g.gain.setValueAtTime(vol||0.1,t);g.gain.exponentialRampToValueAtTime(0.001,t+d);o.connect(g);g.connect(this.ctx.destination);o.start(t);o.stop(t+d);},
+};
+function ensureAudio(){if(!Audio2.ctx)Audio2.init();if(Audio2.ctx&&Audio2.ctx.state==='suspended')Audio2.ctx.resume();}
+let lastSpeak=0;
+function speak(text){if(!game.chatEnabled)return;if(!('speechSynthesis'in window))return;const now=Date.now();if(now-lastSpeak<2800)return;lastSpeak=now;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ru-RU';u.rate=0.95;u.pitch=1.0;u.volume=0.9;speechSynthesis.speak(u);}catch(e){}}
+
+const STATIONS=[
+  {n:'Москва-Ленинградская',k:0,t:0,d:'Октябрьский вокзал — начало легендарного маршрута.',stop:true},
+  {n:'Химки',k:18,t:5,d:'Городской округ Химки, Московская область.',stop:true},
+  {n:'Сходня',k:27,t:8,d:'Микрорайон Химок, станция Октябрьской ЖД.',stop:false},
+  {n:'Крюково',k:37,t:11,d:'Станция Зеленограда — спутника Москвы.',stop:true},
+  {n:'Поварово',k:47,t:14,d:'Посёлок в Солнечногорском районе.',stop:false},
+  {n:'Подсолнечная',k:65,t:20,d:'Станция города Солнечногорск.',stop:true},
+  {n:'Клин',k:89,t:28,d:'Древний город Клин — родина Чайковского.',stop:true},
+  {n:'Решетниково',k:105,t:33,d:'Посёлок в Клинском районе.',stop:false},
+  {n:'Завидово',k:128,t:41,d:'Известный курорт и заповедник.',stop:false},
+  {n:'Редкино',k:145,t:47,d:'Посёлок городского типа в Тверской области.',stop:false},
+  {n:'Тверь',k:167,t:54,d:'Областной центр, столица Верхневолжья.',stop:true},
+  {n:'Бологое',k:301,t:112,d:'Крупный ЖД-узел ровно на полпути.',stop:true},
+  {n:'Окуловка',k:375,t:140,d:'Город в Новгородской области.',stop:true},
+  {n:'Венсуская',k:380,t:142,d:'Заброшенная платформа. Говорят, тут бывал сам Венсус.',stop:true,special:'vensus'},
+  {n:'Малая Вишера',k:419,t:158,d:'Город в Новгородской области.',stop:false},
+  {n:'Чудово',k:459,t:176,d:'Узел, где сходятся две железные дороги.',stop:true},
+  {n:'Тосно',k:512,t:198,d:'Город в Ленинградской области.',stop:false},
+  {n:'Колпино',k:578,t:225,d:'Город-спутник Санкт-Петербурга.',stop:true},
+  {n:'Санкт-Петербург-Главный',k:650,t:260,d:'Московский вокзал — конечная остановка.',stop:true},
+];
+const TOTAL_KM=650;
+
+const FRAGMENTS=[
+  'Начало. Гул вокзала, объявления, запах креозота и кофе. Отсюда уходят все дороги.',
+  'Утро. Платформа в тумане. Я стою на самом краю, глядя на восток. Сапсан уже близко.',
+  'Река под мостом. В окнах электрички мелькают лица. Кто-то улыбается мне.',
+  'Зеленоград. Город, который построили на пустом месте. Как и моё путешествие.',
+  'Сосны. Тишина. Поезд не останавливается — только свистит. Я запоминаю этот звук.',
+  'Солнечногорск. Озеро Сенеж где-то рядом. Ветер пахнет водой и рыбой.',
+  'Город Чайковского. Я не слышу музыки — только стук колёс. Ритм: тук-тук, тук-тук.',
+  'Леса. Бесконечные леса. Здесь легко забыть, что где-то есть города.',
+  'Заповедник. Говорят, тут видят лосей. Я вижу только рельсы, уходящие вдаль.',
+  'Тверская область. Полпути. Я всё ещё держусь. Ветер становится сильнее.',
+  'Волга. Широкая, спокойная. Как и моё путешествие. Я отпускаю мысли.',
+  'Город между двух столиц. Ровно 300 км от Москвы. Здесь решают: туда или обратно.',
+  'Новгородчина. Леса, болота. Красота суровая, как характер машиниста.',
+  'Маленький город с большим именем. Я запоминаю его. Осталось немного.',
+  'Узел, где сходятся дороги. Поезда расходятся в разные стороны. А мой путь один.',
+  'Ленобласть. Воздух другой — влажный, северный. Чувствую близость моря.',
+  'Пригород. Заводы, дым, суета. Почти приехали. Я уже вижу шпиль Адмиралтейства.',
+  'Московский вокзал. Конец пути. Или начало нового? Я ещё не решил.',
+];
+
+const FRIENDS=[
+  {n:'Кирилл_СПб',s:'В пути на Сапсане',st:'riding',a:'К'},
+  {n:'Маша_Клин',s:'Онлайн',st:'online',a:'М'},
+  {n:'Ден4ик',s:'Ждёт поезд на Твери',st:'online',a:'Д'},
+  {n:'Зацепер228',s:'На крыше вагона №7',st:'riding',a:'З'},
+  {n:'Ванёк_ОЖД',s:'Спит в электричке',st:'online',a:'В'},
+  {n:'SapsanFan',s:'Смотрит расписание',st:'online',a:'S'},
+];
+
+const SKINS={
+  normal:{name:'Обычный Сапсан',price:0,body:'#e6e8ee',stripe:'#d3222a',skirt:'#1e4fa0',nose:'#d3222a',roof:'#3b3f46',dark:'#9aa0aa'},
+  silver:{name:'Серебряный Сапсан',price:100,body:'#f4f5fa',stripe:'#8a9099',skirt:'#6a7078',nose:'#9aa0aa',roof:'#5a5f66',dark:'#c0c4cc'},
+  gold:{name:'Золотой Сапсан',price:1000,body:'#d4af37',stripe:'#8b6914',skirt:'#6e5210',nose:'#b8901c',roof:'#4a3a10',dark:'#a08020'},
+  ice:{name:'ICE',price:10000,body:'#f2f2f2',stripe:'#c00000',skirt:'#8a8a8a',nose:'#c00000',roof:'#4a4a4a',dark:'#bbbbbb'},
+  newyear:{name:'Новогодний Сапсан',price:-1,body:'#e6e8ee',stripe:'#d3222a',skirt:'#1e4fa0',nose:'#d3222a',roof:'#3b3f46',dark:'#9aa0aa',garland:true},
+};
+
+const SPEED_LIMITS=[
+  {from:0,to:45,max:200},{from:150,to:180,max:220},{from:290,to:310,max:220},
+  {from:450,to:470,max:200},{from:600,to:650,max:180},
+];
+const PANTO_POSITIONS=[0.15,0.4,0.65,0.9];
+
+const Music={ctx:null,master:null,playing:false,trackIndex:0,step:0,nextNoteTime:0,timer:null,volume:0.55,hatBuf:null,customAudio:null,customName:'',
+ tracks:[
+  {name:'Сапсан 250',artist:'Хер Музыка',bpm:150,root:57,dur:'0:24',drums:true,lead:[0,null,7,12,null,7,12,15,0,null,7,12,14,12,7,5],bass:[0,null,0,null,0,null,7,null,0,null,0,null,5,null,7,null]},
+  {name:'Октябрьская линия',artist:'Хер Музыка',bpm:112,root:55,dur:'0:32',drums:true,lead:[12,null,10,7,5,null,7,10,12,null,15,12,10,7,5,null],bass:[0,null,0,null,5,null,5,null,7,null,7,null,3,null,3,null]},
+  {name:'Ночь на крыше',artist:'Хер Музыка',bpm:82,root:52,dur:'0:40',drums:false,lead:[0,null,null,7,null,null,12,null,0,null,null,7,null,10,null,null],bass:[0,null,null,null,0,null,null,null,5,null,null,null,5,null,null,null]},
+  {name:'Зацеп',artist:'Хер Музыка',bpm:166,root:60,dur:'0:20',drums:true,lead:[0,12,7,12,0,12,7,14,0,12,7,12,5,12,7,5],bass:[0,0,0,0,0,0,0,0,5,5,5,5,7,7,7,7]},
+  {name:'Я твой цветочек (HARDTEKK Remix)',artist:'ВЕНСУС / dj plague',bpm:132,root:60,dur:'2:34',drums:true,lead:[0,12,7,12,0,12,7,14,0,12,7,12,5,12,7,5],bass:[0,null,0,null,0,null,7,null,0,null,0,null,5,null,7,null]},
+ ],
+ init(){if(!this.ctx){ensureAudio();this.ctx=Audio2.ctx;if(!this.ctx)return false;this.master=this.ctx.createGain();this.master.gain.value=this.volume*0.35;this.master.connect(this.ctx.destination);}return true;},
+ play(){if(!this.init())return;this.ctx.resume();if(this.customAudio){this.customAudio.play();this.playing=true;return;}if(this.playing)return;this.playing=true;this.nextNoteTime=this.ctx.currentTime+0.06;this.timer=setInterval(()=>this.scheduler(),25);},
+ pause(){this.playing=false;if(this.customAudio){this.customAudio.pause();}if(this.timer){clearInterval(this.timer);this.timer=null;}},
+ toggle(){this.playing?this.pause():this.play();},
+ next(){this.pause();this.trackIndex=(this.trackIndex+1)%this.tracks.length;this.step=0;this.customAudio=null;if(this.ctx)this.nextNoteTime=this.ctx.currentTime+0.06;},
+ prev(){this.pause();this.trackIndex=(this.trackIndex-1+this.tracks.length)%this.tracks.length;this.step=0;this.customAudio=null;if(this.ctx)this.nextNoteTime=this.ctx.currentTime+0.06;},
+ setVolume(v){this.volume=clamp(v,0,1);if(this.master)this.master.gain.value=this.volume*0.35;if(this.customAudio)this.customAudio.volume=this.volume;},
+ loadCustomFile(file){const url=URL.createObjectURL(file);if(this.customAudio){this.customAudio.pause();}this.customAudio=new Audio(url);this.customAudio.volume=this.volume;this.customName=file.name.replace(/\.[^.]+$/,'');this.playing=true;this.customAudio.play();},
+ scheduler(){if(!this.playing||!this.ctx||this.customAudio)return;const tr=this.tracks[this.trackIndex];const stepDur=60/tr.bpm/4;let guard=0;while(this.nextNoteTime<this.ctx.currentTime+0.15&&guard++<40){this.playStep(tr,this.step,this.nextNoteTime,stepDur);this.nextNoteTime+=stepDur;this.step=(this.step+1)%tr.lead.length;}},
+ playStep(tr,step,time,stepDur){const lead=tr.lead[step];if(lead!==null&&lead!==undefined){this.note(this.freq(tr.root+lead),time,stepDur*1.6,'triangle',0.14);}const bass=tr.bass[step%tr.bass.length];if(bass!==null&&bass!==undefined){this.note(this.freq(tr.root-24+bass),time,stepDur*2.4,'sine',0.20);}if(tr.drums){if(step%4===0)this.kick(time);if(step%2===0)this.hat(time);}},
+ note(freq,time,dur,wave,vol){const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type=wave;o.frequency.value=freq;g.gain.setValueAtTime(0.0001,time);g.gain.linearRampToValueAtTime(vol,time+0.012);g.gain.exponentialRampToValueAtTime(0.0001,time+dur);o.connect(g);g.connect(this.master);o.start(time);o.stop(time+dur+0.05);},
+ kick(time){const o=this.ctx.createOscillator(),g=this.ctx.createGain();o.type='sine';o.frequency.setValueAtTime(150,time);o.frequency.exponentialRampToValueAtTime(45,time+0.12);g.gain.setValueAtTime(0.30,time);g.gain.exponentialRampToValueAtTime(0.001,time+0.18);o.connect(g);g.connect(this.master);o.start(time);o.stop(time+0.2);},
+ hat(time){if(!this.hatBuf){const bs=Math.floor(this.ctx.sampleRate*0.06);const buf=this.ctx.createBuffer(1,bs,this.ctx.sampleRate);const d=buf.getChannelData(0);for(let i=0;i<bs;i++)d[i]=(Math.random()*2-1)*(1-i/bs);this.hatBuf=buf;}const src=this.ctx.createBufferSource();src.buffer=this.hatBuf;const flt=this.ctx.createBiquadFilter();flt.type='highpass';flt.frequency.value=7000;const g=this.ctx.createGain();g.gain.value=0.10;src.connect(flt);flt.connect(g);g.connect(this.master);src.start(time);},
+ freq(m){return 440*Math.pow(2,(m-69)/12);},
+};
+window.Music=Music;
+
+const game={
+ state:'menu',money:0,nickname:'Зацепер',avatar:null,chatEnabled:true,
+ inventory:{rope:false,gloves:false,mask:false},
+ skins:{normal:true,silver:false,gold:false,ice:false,newyear:false},
+ selectedSkin:'normal',achievements:[],foundFragments:{},promoUsed:{},
+ currentStation:0,scrollPos:0,risk:0,grip:true,ropeMode:false,waving:false,
+ playerLocation:'platform',playerPos:0.5,
+ station:{playerX:260,walking:false},
+ train:{speed:0,progress:0,state:'stopped',dwellTimer:20,number:'ЭВС2-01',hasPlayer:false,skipTimer:0,emptyOffset:0},
+ nextTrainTimer:0,
+ hunger:100, thirst:100, battery:100,
+};
+
+const canvas=document.getElementById('cv');
+const ctx=canvas.getContext('2d');
+function resize(){canvas.width=window.innerWidth;canvas.height=window.innerHeight;}
+window.addEventListener('resize',resize);resize();
+
+function drawPantograph(px,roofY,s){s=s||1;ctx.strokeStyle='#23262c';ctx.lineWidth=Math.max(1.5,3*s);ctx.beginPath();ctx.moveTo(px-10*s,roofY);ctx.lineTo(px-2*s,roofY-22*s);ctx.lineTo(px+9*s,roofY-46*s);ctx.moveTo(px+10*s,roofY);ctx.lineTo(px+2*s,roofY-20*s);ctx.lineTo(px-8*s,roofY-44*s);ctx.moveTo(px-16*s,roofY-48*s);ctx.lineTo(px+12*s,roofY-46*s);ctx.stroke();ctx.fillStyle='#23262c';ctx.fillRect(px-14*s,roofY-4*s,28*s,4*s);}
+
+function drawConsist(x,y,totalW,h,skin){
+ const carCount=10;const noseLen=h*1.5;const bodyW=totalW-noseLen;const carW=bodyW/carCount;
+ const roofH=h*0.12;const top=y;const bottom=y+h;
+ const bodyPath=()=>{ctx.beginPath();ctx.moveTo(x+h*0.05,top+h*0.10);ctx.quadraticCurveTo(x,top,x+h*0.28,top);ctx.lineTo(x+bodyW,top);ctx.bezierCurveTo(x+bodyW+noseLen*0.45,top,x+totalW-noseLen*0.12,top+h*0.22,x+totalW,top+h*0.50);ctx.quadraticCurveTo(x+totalW+h*0.10,top+h*0.72,x+totalW-h*0.5,bottom);ctx.lineTo(x+h*0.25,bottom);ctx.quadraticCurveTo(x,bottom,x+h*0.02,bottom-h*0.10);ctx.closePath();};
+ ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(x+30,bottom,totalW-60,h*0.08);
+ ctx.fillStyle='#1c1f26';ctx.fillRect(x+h*0.08,bottom-2,bodyW-h*0.08,h*0.09);
+ for(let i=0;i<carCount;i++){const cx=x+(i+0.5)*carW;const wy=bottom+h*0.05;ctx.fillStyle='#15171c';ctx.beginPath();ctx.arc(cx-carW*0.24,wy,h*0.055,0,Math.PI*2);ctx.arc(cx+carW*0.24,wy,h*0.055,0,Math.PI*2);ctx.fill();ctx.fillStyle='#3a3d44';ctx.beginPath();ctx.arc(cx-carW*0.24,wy,h*0.022,0,Math.PI*2);ctx.arc(cx+carW*0.24,wy,h*0.022,0,Math.PI*2);ctx.fill();}
+ ctx.fillStyle=skin.roof;ctx.beginPath();ctx.moveTo(x+h*0.12,top+2);ctx.lineTo(x+h*0.12,top-roofH);ctx.lineTo(x+bodyW,top-roofH);ctx.lineTo(x+bodyW,top+2);ctx.closePath();ctx.fill();
+ ctx.beginPath();ctx.moveTo(x+h*0.12,top-roofH);ctx.quadraticCurveTo(x+h*0.04,top-roofH,x+h*0.04,top+2);ctx.lineTo(x+h*0.12,top+2);ctx.closePath();ctx.fill();
+ bodyPath();ctx.fillStyle=skin.body;ctx.fill();
+ ctx.save();bodyPath();ctx.clip();
+ ctx.fillStyle=skin.skirt;ctx.fillRect(x-30,bottom-h*0.20,totalW+80,h*0.25);
+ ctx.fillStyle=skin.stripe;ctx.fillRect(x-30,top+h*0.50,bodyW+noseLen*0.30+30,h*0.055);
+ ctx.fillStyle=skin.nose;ctx.beginPath();ctx.moveTo(x+bodyW+noseLen*0.26,top+h*0.26);ctx.quadraticCurveTo(x+bodyW+noseLen*0.72,top+h*0.36,x+totalW-noseLen*0.05,top+h*0.48);ctx.lineTo(x+totalW+h*0.25,top+h*0.48);ctx.lineTo(x+totalW+h*0.25,bottom+40);ctx.lineTo(x+bodyW-h*0.25,bottom+40);ctx.closePath();ctx.fill();
+ for(let i=0;i<carCount;i++){const cx=x+i*carW;if(i>0){ctx.fillStyle='rgba(0,0,0,0.45)';ctx.fillRect(cx-1.5,top,3,h);}const dw=Math.min(carW*0.14,h*0.30);const dx=cx+carW*0.09;ctx.fillStyle='rgba(0,0,0,0.06)';ctx.fillRect(dx,top+h*0.12,dw,h*0.74);ctx.strokeStyle='rgba(0,0,0,0.28)';ctx.lineWidth=Math.max(1,h*0.012);ctx.strokeRect(dx,top+h*0.12,dw,h*0.74);ctx.fillStyle='#17252f';ctx.fillRect(dx+dw*0.18,top+h*0.20,dw*0.64,h*0.24);const nWin=4;const winStart=cx+carW*0.30;const winArea=carW*0.62;const ww=winArea/nWin*0.70;for(let k=0;k<nWin;k++){const wx=winStart+k*(winArea/nWin);ctx.fillStyle='#16232e';rr(wx,top+h*0.19,ww,h*0.28,h*0.035);ctx.fill();ctx.fillStyle='rgba(150,190,220,0.18)';rr(wx+ww*0.12,top+h*0.21,ww*0.5,h*0.05,h*0.02);ctx.fill();}}
+ const g=ctx.createLinearGradient(0,top,0,bottom);g.addColorStop(0,'rgba(255,255,255,0.22)');g.addColorStop(0.5,'rgba(255,255,255,0)');g.addColorStop(1,'rgba(0,0,0,0.16)');ctx.fillStyle=g;ctx.fillRect(x-40,top,totalW+100,h);
+ ctx.fillStyle=skin.nose;ctx.font=`italic bold ${Math.round(h*0.16)}px Arial`;ctx.textAlign='right';ctx.fillText('САПСАН',x+bodyW-h*0.15,top+h*0.82);
+ ctx.beginPath();ctx.moveTo(x+bodyW-h*0.12,top+h*0.68);ctx.lineTo(x+bodyW-h*0.02,top+h*0.66);ctx.lineTo(x+bodyW-h*0.07,top+h*0.80);ctx.closePath();ctx.fill();ctx.textAlign='left';
+ ctx.restore();
+ ctx.fillStyle='#0d1a24';ctx.beginPath();ctx.moveTo(x+bodyW+noseLen*0.22,top+h*0.14);ctx.quadraticCurveTo(x+bodyW+noseLen*0.5,top+h*0.13,x+bodyW+noseLen*0.64,top+h*0.18);ctx.lineTo(x+totalW-noseLen*0.10,top+h*0.44);ctx.lineTo(x+bodyW+noseLen*0.40,top+h*0.36);ctx.closePath();ctx.fill();
+ ctx.fillStyle='rgba(150,200,240,0.25)';ctx.beginPath();ctx.moveTo(x+bodyW+noseLen*0.35,top+h*0.16);ctx.lineTo(x+bodyW+noseLen*0.6,top+h*0.16);ctx.lineTo(x+totalW-noseLen*0.16,top+h*0.38);ctx.closePath();ctx.fill();
+ const hlX=x+totalW-h*0.42;ctx.fillStyle='rgba(255,250,200,0.25)';ctx.beginPath();ctx.arc(hlX,top+h*0.60,h*0.18,0,Math.PI*2);ctx.fill();ctx.fillStyle='rgba(255,250,200,0.95)';ctx.beginPath();ctx.ellipse(hlX,top+h*0.60,h*0.07,h*0.045,-0.4,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#e02020';ctx.beginPath();ctx.arc(x+h*0.12,top+h*0.55,h*0.035,0,Math.PI*2);ctx.fill();
+ const pScale=h/120;[1,4,7].forEach(i=>drawPantograph(x+(i+0.5)*carW,top-roofH,pScale));
+ ctx.fillStyle='#2e323a';[0,2,3,5,6,8,9].forEach(i=>{ctx.fillRect(x+(i+0.45)*carW,top-roofH-h*0.05,carW*0.14,h*0.05);});
+ if(skin.garland){const cols=['#ff0000','#00ff00','#0088ff','#ffff00','#ff00ff','#00ffff'];const n=Math.floor(bodyW/36);for(let i=0;i<n;i++){const gx=x+h*0.2+i*((bodyW-h*0.2)/n);const gy=top+h*0.04;ctx.fillStyle=cols[i%cols.length];ctx.beginPath();ctx.arc(gx,gy,h*0.035,0,Math.PI*2);ctx.fill();ctx.fillStyle='rgba(255,255,255,0.5)';ctx.beginPath();ctx.arc(gx-h*0.01,gy-h*0.01,h*0.012,0,Math.PI*2);ctx.fill();}}
+}
+
+function drawPlayerStanding(x,y,scale){ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.fillStyle='#1a1a22';ctx.fillRect(-8,-38,7,38);ctx.fillRect(1,-38,7,38);ctx.fillStyle='#000';ctx.fillRect(-10,-2,11,4);ctx.fillRect(-1,-2,11,4);ctx.fillStyle='#c8202a';ctx.fillRect(-11,-72,22,34);ctx.fillStyle='#222';ctx.fillRect(-11,-40,22,4);ctx.fillStyle='#c8202a';ctx.fillRect(-16,-70,6,26);ctx.fillRect(10,-70,6,26);ctx.fillStyle='#f0c090';ctx.beginPath();ctx.arc(0,-85,13,0,Math.PI*2);ctx.fill();ctx.fillStyle='#1a1a22';ctx.beginPath();ctx.arc(0,-90,13,Math.PI,0);ctx.fill();if(game.inventory.mask){ctx.fillStyle='#111';ctx.beginPath();ctx.moveTo(-11,-85);ctx.lineTo(11,-85);ctx.lineTo(11,-72);ctx.lineTo(-11,-72);ctx.closePath();ctx.fill();ctx.fillStyle='#222';ctx.beginPath();ctx.arc(-4,-79,2.5,0,Math.PI*2);ctx.arc(4,-79,2.5,0,Math.PI*2);ctx.fill();}else{ctx.fillStyle='#111';ctx.beginPath();ctx.arc(-4,-87,1.8,0,Math.PI*2);ctx.arc(4,-87,1.8,0,Math.PI*2);ctx.fill();}if(game.inventory.gloves){ctx.fillStyle='#111';ctx.fillRect(-18,-46,9,11);ctx.fillRect(9,-46,9,11);}ctx.restore();}
+function drawPlayerLying(x,y,scale,wave){ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);ctx.fillStyle='#1a1a22';ctx.fillRect(-40,-6,36,7);ctx.fillRect(-40,-14,36,7);ctx.fillStyle='#000';ctx.fillRect(-48,-6,10,7);ctx.fillRect(-48,-14,10,7);ctx.fillStyle='#c8202a';ctx.fillRect(-20,-18,32,14);ctx.fillStyle='#222';ctx.fillRect(2,-18,4,14);ctx.fillStyle='#c8202a';if(wave){ctx.save();ctx.translate(10,-20);ctx.rotate(-0.4+Math.sin(Date.now()*0.01)*0.3);ctx.fillRect(0,-10,7,20);ctx.restore();}else{ctx.fillRect(8,-18,7,16);}ctx.fillStyle='#f0c090';ctx.beginPath();ctx.arc(22,-11,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#1a1a22';ctx.beginPath();ctx.arc(22,-13,12,0,Math.PI);ctx.fill();if(game.inventory.mask){ctx.fillStyle='#111';ctx.beginPath();ctx.moveTo(14,-18);ctx.lineTo(28,-18);ctx.lineTo(28,-8);ctx.lineTo(14,-8);ctx.closePath();ctx.fill();ctx.fillStyle='#222';ctx.beginPath();ctx.arc(20,-14,2.2,0,Math.PI*2);ctx.arc(25,-14,2.2,0,Math.PI*2);ctx.fill();}else{ctx.fillStyle='#111';ctx.beginPath();ctx.arc(20,-13,1.6,0,Math.PI*2);ctx.arc(25,-13,1.6,0,Math.PI*2);ctx.fill();}if(game.inventory.rope&&game.ropeMode){ctx.strokeStyle='#a07040';ctx.lineWidth=2.5;ctx.beginPath();ctx.moveTo(5,-22);ctx.quadraticCurveTo(-5,-30+Math.sin(Date.now()*0.008)*5,-18,-24);ctx.stroke();}ctx.restore();}
+
+function getDensity(km){let d=0;d=Math.max(d,1-km/45);d=Math.max(d,1-(TOTAL_KM-km)/45);d=Math.max(d,0.55*(1-Math.abs(km-89)/18));d=Math.max(d,0.7*(1-Math.abs(km-167)/20));d=Math.max(d,0.5*(1-Math.abs(km-301)/25));d=Math.max(d,0.4*(1-Math.abs(km-375)/20));d=Math.max(d,0.6*(1-Math.abs(km-459)/15));d=Math.max(d,0.5*(1-Math.abs(km-512)/18));d=Math.max(d,0.7*(1-Math.abs(km-578)/22));return clamp(d,0,1);}
+
+let menuScroll=0;
+function drawMenuScene(dt){menuScroll+=dt*80;const W=canvas.width,H=canvas.height;const sky=ctx.createLinearGradient(0,0,0,H*0.75);sky.addColorStop(0,'#0a1830');sky.addColorStop(0.5,'#1a3050');sky.addColorStop(1,'#3a4a6a');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);const sunG=ctx.createRadialGradient(W*0.2,H*0.25,0,W*0.2,H*0.25,200);sunG.addColorStop(0,'rgba(255,220,150,.6)');sunG.addColorStop(1,'rgba(255,220,150,0)');ctx.fillStyle=sunG;ctx.fillRect(0,0,W,H);ctx.fillStyle='#0a1a30';ctx.beginPath();ctx.moveTo(0,H*0.7);for(let x=0;x<=W;x+=30){const n=Math.sin((x+menuScroll*0.2)*0.008)*40+Math.sin((x+menuScroll*0.2)*0.02)*20;ctx.lineTo(x,H*0.65+n);}ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();ctx.fillStyle='#12253a';ctx.beginPath();ctx.moveTo(0,H*0.78);for(let x=0;x<=W;x+=40){const n=Math.sin((x+menuScroll*0.5)*0.006)*30;ctx.lineTo(x,H*0.76+n);}ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();ctx.fillStyle='#0a1520';ctx.fillRect(0,H*0.88,W,H);ctx.strokeStyle='#445';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,H*0.9);ctx.lineTo(W,H*0.9);ctx.moveTo(0,H*0.92);ctx.lineTo(W,H*0.92);ctx.stroke();ctx.strokeStyle='#223';ctx.lineWidth=2;for(let x=-(menuScroll%30);x<W;x+=30){ctx.beginPath();ctx.moveTo(x,H*0.9);ctx.lineTo(x,H*0.92);ctx.stroke();}ctx.strokeStyle='#334';ctx.lineWidth=3;for(let x=-(menuScroll%250);x<W;x+=250){ctx.beginPath();ctx.moveTo(x,H*0.88);ctx.lineTo(x,H*0.5);ctx.moveTo(x-15,H*0.55);ctx.lineTo(x+15,H*0.55);ctx.stroke();}ctx.strokeStyle='rgba(80,100,140,.4)';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(0,H*0.52);ctx.lineTo(W,H*0.52);ctx.stroke();const trainH=Math.min(150,H*0.16);const trainW=trainH*13.5;const headX=Math.min(W-460,W*0.66);const x=headX-trainW;const y=H*0.9-trainH*1.07;drawConsist(x,y,trainW,trainH,SKINS[game.selectedSkin]);}
+
+function drawGame(dt){const W=canvas.width,H=canvas.height;if(game.playerLocation==='platform')drawStationScene(dt,W,H);else drawRoofScene(dt,W,H);const vg=ctx.createRadialGradient(W/2,H/2,H*0.4,W/2,H/2,H*0.95);vg.addColorStop(0,'rgba(0,0,0,0)');vg.addColorStop(1,'rgba(0,0,0,.5)');ctx.fillStyle=vg;ctx.fillRect(0,0,W,H);if(game.playerLocation==='roof'&&game.risk>0.5){ctx.fillStyle=`rgba(255,50,50,${(game.risk-0.5)*0.6})`;ctx.fillRect(0,0,W,H);}if(game.playerLocation==='platform')drawStationStatus(W,H);}
+
+function drawRoofScene(dt,W,H){
+ const density=getDensity(game.train.progress);const speedFactor=clamp(game.train.speed/250,0,1);
+ game.scrollPos+=1600*speedFactor*dt;
+ const day=0.5+0.5*Math.sin(game.train.progress*0.01);const sky=ctx.createLinearGradient(0,0,0,H*0.8);sky.addColorStop(0,`rgb(${lerp(30,60,day)|0},${lerp(60,110,day)|0},${lerp(110,170,day)|0})`);sky.addColorStop(1,`rgb(${lerp(80,120,day)|0},${lerp(100,150,day)|0},${lerp(140,180,day)|0})`);ctx.fillStyle=sky;ctx.fillRect(0,0,W,H*0.8);
+ for(let i=0;i<8;i++){const cx=((i*300-game.scrollPos*0.08)%(W+400)+W+400)%(W+400)-200;const cy=H*0.1+hash(i*3)*H*0.15;const cs=60+hash(i*7)*60;ctx.fillStyle='rgba(200,210,230,.35)';ctx.beginPath();ctx.arc(cx,cy,cs,0,Math.PI*2);ctx.arc(cx+cs*0.7,cy-10,cs*0.6,0,Math.PI*2);ctx.arc(cx-cs*0.6,cy+5,cs*0.55,0,Math.PI*2);ctx.fill();}
+ ctx.fillStyle='rgba(40,60,90,.7)';ctx.beginPath();ctx.moveTo(0,H*0.75);for(let x=0;x<=W;x+=30){const n=Math.sin((x+game.scrollPos*0.1)*0.005)*50+Math.sin((x+game.scrollPos*0.1)*0.013)*25;ctx.lineTo(x,H*0.68+n);}ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#2a4a2a';ctx.beginPath();ctx.moveTo(0,H*0.8);for(let x=0;x<=W;x+=40){const n=Math.sin((x+game.scrollPos*0.3)*0.006)*25;ctx.lineTo(x,H*0.78+n);}ctx.lineTo(W,H);ctx.lineTo(0,H);ctx.closePath();ctx.fill();
+ drawBuildings(W,H,density);drawInfrastructure(W,H);drawTraffic(W,H,density);
+ const railY=H*0.85;ctx.fillStyle='#1a1a1a';ctx.fillRect(0,railY,W,H-railY);ctx.strokeStyle='#555';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(0,railY);ctx.lineTo(W,railY);ctx.moveTo(0,railY+8);ctx.lineTo(W,railY+8);ctx.stroke();ctx.strokeStyle='#333';ctx.lineWidth=2;for(let x=-(game.scrollPos%40);x<W;x+=40){ctx.beginPath();ctx.moveTo(x,railY-3);ctx.lineTo(x,railY+12);ctx.stroke();}
+ const trainH=Math.max(90,Math.min(170,H*0.17));const trainW=trainH*13.5;const headX=W*0.76;const trainX=headX-trainW;const bodyBottom=railY-trainH*0.07;const trainY=bodyBottom-trainH;const roofH=trainH*0.12;
+ drawConsist(trainX,trainY,trainW,trainH,SKINS[game.selectedSkin]);
+ const px=W*0.24+game.playerPos*W*0.34;
+ const dangerZone=PANTO_POSITIONS.some(p=>Math.abs(game.playerPos-p)<0.05);
+ if(dangerZone&&game.playerLocation==='roof'){ctx.fillStyle='rgba(255,200,0,0.15)';ctx.fillRect(px-50,trainY-roofH-20,100,40);}
+ if(game.grip){drawPlayerLying(px,trainY-roofH+2,0.95,game.waving);}else{drawPlayerStanding(px,trainY-roofH,0.8);}
+ if(speedFactor>0.55&&game.train.hasPlayer){const intensity=(speedFactor-0.55)*2;ctx.strokeStyle=`rgba(255,255,255,${0.15*intensity})`;ctx.lineWidth=1;for(let i=0;i<30;i++){const y=H*0.15+hash(i*7.3)*H*0.7;const len=80+hash(i*13.7)*150;const x=((i*280+game.scrollPos*1.8)%(W+300))-150;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x+len,y);ctx.stroke();}}
+}
+
+function drawSkylineLayer(camX,parallax,baseY,minH,maxH,color,seedOff,windows){const off=camX*parallax;const slotW=120;const start=Math.floor(off/slotW)-1;const end=start+Math.ceil(canvas.width/slotW)+2;for(let i=start;i<end;i++){const seed=hash(i*7.77+seedOff);if(seed<0.2)continue;const x=i*slotW-off;const bw=slotW*(0.55+hash(i*13.1+seedOff)*0.35);const bh=minH+(maxH-minH)*hash(i*3.3+seedOff);ctx.fillStyle=color;ctx.fillRect(x,baseY-bh,bw,bh);if(hash(i*5.5+seedOff)>0.75){ctx.fillRect(x+bw*0.45,baseY-bh-14,3,14);}if(windows){ctx.fillStyle='rgba(255,220,140,0.35)';for(let wy=baseY-bh+10;wy<baseY-10;wy+=14){for(let wx=x+6;wx<x+bw-8;wx+=12){if(hash(i*31+wy*0.3+wx*0.7)>0.55)ctx.fillRect(wx,wy,5,7);}}}}}
+
+function drawStationBuilding(sx,floorY,name){const bw=320,bh=250;const x=sx,y=floorY-bh;ctx.fillStyle='rgba(0,0,0,.25)';ctx.fillRect(x+10,y+bh-6,bw,10);ctx.fillStyle='#6a6a7c';ctx.fillRect(x,y,bw,bh);ctx.fillStyle='#5a5a6c';ctx.fillRect(x,y,14,bh);ctx.fillRect(x+bw-14,y,14,bh);ctx.fillStyle='#3a3a4a';ctx.fillRect(x-14,y-20,bw+28,22);ctx.fillStyle='#8a8a9c';ctx.fillRect(x-6,y,bw+12,8);ctx.fillStyle='#9ab8d8';ctx.strokeStyle='#4a4a5a';ctx.lineWidth=2;for(let i=0;i<4;i++){ctx.fillRect(x+40+i*66,y+70,44,60);ctx.strokeRect(x+40+i*66,y+70,44,60);ctx.fillRect(x+40+i*66,y+160,44,60);ctx.strokeRect(x+40+i*66,y+160,44,60);}ctx.fillStyle='#2a2a34';ctx.fillRect(x+bw*0.5-34,y+bh-90,68,90);ctx.fillStyle='#6a7a9a';ctx.fillRect(x+bw*0.5-26,y+bh-82,52,82);ctx.fillStyle='#2a2a34';ctx.fillRect(x+bw*0.5-1,y+bh-82,2,82);const sy=y-78;ctx.fillStyle='#143a6a';ctx.fillRect(x-10,sy,bw+20,52);ctx.strokeStyle='#4a8';ctx.lineWidth=2;ctx.strokeRect(x-10,sy,bw+20,52);let fs=20;ctx.font=`bold ${fs}px Arial`;while(ctx.measureText(name).width>bw-10&&fs>10){fs--;ctx.font=`bold ${fs}px Arial`;}ctx.fillStyle='#fff';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(name,x+bw/2,sy+18);ctx.font='11px Arial';ctx.fillStyle='#9cd';ctx.fillText('ОКТЯБРЬСКАЯ ЖЕЛЕЗНАЯ ДОРОГА',x+bw/2,sy+40);ctx.textBaseline='alphabetic';ctx.textAlign='left';}
+
+function drawStationProps(camX,floorY){const slotW=130;const start=Math.floor(camX/slotW)-1;const end=start+Math.ceil(canvas.width/slotW)+2;for(let i=start;i<end;i++){const x=i*slotW-camX;const seed=hash(i*23.17);const cx=x+slotW*0.5;if(seed<0.12){ctx.strokeStyle='#2a2d34';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(cx,floorY);ctx.lineTo(cx,floorY-150);ctx.stroke();ctx.beginPath();ctx.moveTo(cx,floorY-150);ctx.lineTo(cx+22,floorY-158);ctx.stroke();const g=ctx.createRadialGradient(cx+24,floorY-156,0,cx+24,floorY-156,55);g.addColorStop(0,'rgba(255,240,180,.28)');g.addColorStop(1,'rgba(255,240,180,0)');ctx.fillStyle=g;ctx.fillRect(cx-40,floorY-215,140,140);ctx.fillStyle='#fff6c8';ctx.beginPath();ctx.arc(cx+24,floorY-156,6,0,Math.PI*2);ctx.fill();}else if(seed<0.22){ctx.fillStyle='#5a3a22';ctx.fillRect(cx-40,floorY-26,80,8);ctx.fillRect(cx-40,floorY-44,80,8);ctx.fillStyle='#2a2a30';ctx.fillRect(cx-34,floorY-18,6,18);ctx.fillRect(cx+28,floorY-18,6,18);ctx.fillRect(cx-34,floorY-44,6,20);ctx.fillRect(cx+28,floorY-44,6,20);}else if(seed<0.28){ctx.fillStyle='#2a4a3a';ctx.fillRect(cx-10,floorY-26,20,26);ctx.fillStyle='#3a6a52';ctx.fillRect(cx-12,floorY-30,24,6);}else if(seed<0.40){const px=cx+(hash(i*5.1)-0.5)*40;const col=['#c05a5a','#5a7ac0','#5ac07a','#c0a05a','#8a5ac0'][Math.floor(hash(i*9.3)*5)];ctx.fillStyle='#e8c8a8';ctx.beginPath();ctx.arc(px,floorY-64,9,0,Math.PI*2);ctx.fill();ctx.fillStyle=col;ctx.fillRect(px-10,floorY-55,20,34);ctx.fillStyle='#222';ctx.fillRect(px-8,floorY-21,7,21);ctx.fillRect(px+1,floorY-21,7,21);}else if(seed<0.48){ctx.fillStyle='#2a2d34';ctx.fillRect(cx-3,floorY-120,6,120);ctx.fillStyle='#143a6a';ctx.fillRect(cx-36,floorY-146,72,30);ctx.fillStyle='#fff';ctx.font='bold 11px Arial';ctx.textAlign='center';ctx.fillText('ОКТ. Ж.Д.',cx,floorY-127);ctx.textAlign='left';}else if(seed<0.54){ctx.fillStyle='#22303e';ctx.fillRect(cx-24,floorY-80,48,80);ctx.fillStyle='#4a8ac8';ctx.fillRect(cx-18,floorY-74,36,40);ctx.fillStyle='#ffd24a';ctx.fillRect(cx-14,floorY-28,28,10);}else if(seed<0.64){ctx.fillStyle='#4a3a2a';ctx.fillRect(cx-16,floorY-16,32,16);ctx.fillStyle='#2a5a3a';ctx.beginPath();ctx.arc(cx,floorY-40,24,0,Math.PI*2);ctx.fill();ctx.fillStyle='#356a48';ctx.beginPath();ctx.arc(cx-8,floorY-50,16,0,Math.PI*2);ctx.fill();}else if(seed<0.72){ctx.fillStyle='#5a5a66';ctx.fillRect(cx-6,floorY-170,12,170);ctx.fillStyle='#6a6a78';ctx.fillRect(cx-10,floorY-180,20,12);}}}
+
+function drawStationScene(dt,W,H){
+ const st=game.station;const floorY=H*0.78;const camX=st.playerX-W*0.45;
+ const sky=ctx.createLinearGradient(0,0,0,H*0.8);sky.addColorStop(0,'#1a3350');sky.addColorStop(0.5,'#2a4a70');sky.addColorStop(1,'#4a6a8a');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ const sunG=ctx.createRadialGradient(W*0.75,H*0.2,0,W*0.75,H*0.2,220);sunG.addColorStop(0,'rgba(255,230,170,.5)');sunG.addColorStop(1,'rgba(255,230,170,0)');ctx.fillStyle=sunG;ctx.fillRect(0,0,W,H);
+ for(let i=0;i<7;i++){const cx=((i*340-camX*0.05)%(W+500)+W+500)%(W+500)-250;const cy=H*0.08+hash(i*3.1)*H*0.18;const cs=50+hash(i*7.7)*50;ctx.fillStyle='rgba(210,220,235,.35)';ctx.beginPath();ctx.arc(cx,cy,cs,0,Math.PI*2);ctx.arc(cx+cs*0.7,cy-8,cs*0.6,0,Math.PI*2);ctx.arc(cx-cs*0.6,cy+6,cs*0.55,0,Math.PI*2);ctx.fill();}
+ drawSkylineLayer(camX,0.22,floorY-40,120,180,'#1c2c44',11.3,false);
+ drawSkylineLayer(camX,0.5,floorY-20,90,130,'#24364e',23.7,true);
+ const stName=STATIONS[game.currentStation]?STATIONS[game.currentStation].n:'';
+ drawStationBuilding(-150-camX,floorY,stName);
+ if(game.train.state!=='away'){const trainH=Math.max(80,Math.min(150,H*0.15));const trainW=trainH*13.5;const noseX=700+game.train.emptyOffset;const tx=(noseX-trainW)-camX;const ty=(floorY+10)-trainH;if(tx<W+300&&tx+trainW>-300){drawConsist(tx,ty,trainW,trainH,SKINS[game.selectedSkin]);}}
+ ctx.fillStyle='#4a4a54';ctx.fillRect(0,floorY,W,H-floorY);ctx.strokeStyle='rgba(255,255,255,0.04)';ctx.lineWidth=1;for(let x=-(camX%64);x<W;x+=64){ctx.beginPath();ctx.moveTo(x,floorY+4);ctx.lineTo(x,H);ctx.stroke();}for(let y=floorY+44;y<H;y+=44){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}ctx.fillStyle='#e8c400';ctx.fillRect(0,floorY+5,W,5);ctx.fillStyle='#26262e';ctx.fillRect(0,floorY,W,4);
+ drawStationProps(camX,floorY);
+ const bob=st.walking?Math.abs(Math.sin(Date.now()*0.012))*3:0;
+ drawPlayerStanding(W*0.45,floorY-bob,0.85);
+ const cur=STATIONS[game.currentStation];
+ if(cur&&cur.special==='vensus'){
+   const gx=W*0.45-camX+180;
+   ctx.fillStyle='#3a3a3a';ctx.fillRect(gx,floorY-40,60,40);
+   ctx.fillStyle='#555';ctx.fillRect(gx+10,floorY-55,40,20);
+   ctx.fillStyle='#aaa';ctx.font='bold 10px Arial';ctx.textAlign='center';
+   ctx.fillText('R.I.P',gx+30,floorY-42);
+   ctx.textAlign='left';
+ }
+}
+
+function drawStationStatus(W,H){let text='',col='#4ac';if(game.train.state==='stopped'&&game.nextTrainTimer<=0){text=`🚄 ${game.train.number} · до отправления ${Math.max(0,Math.ceil(game.train.dwellTimer))}с`;}else if(game.train.state==='departing_empty'||game.train.state==='away'||game.nextTrainTimer>0){const rem=Math.max(0,Math.ceil(game.nextTrainTimer));text=`⏳ Следующий поезд через ${Math.floor(rem/60)}:${String(rem%60).padStart(2,'0')}`;col='#fa4';}if(!text)return;ctx.font='bold 16px Arial';ctx.textAlign='center';ctx.textBaseline='middle';const w=ctx.measureText(text).width+40;ctx.fillStyle='rgba(0,0,0,.65)';rr(W/2-w/2,112,w,36,10);ctx.fill();ctx.fillStyle=col;ctx.fillText(text,W/2,130);ctx.textBaseline='alphabetic';ctx.textAlign='left';}
+
+function drawBuildings(W,H,density){const slotW=70;const baseY=H*0.8;const startSlot=Math.floor(game.scrollPos/slotW)-1;const endSlot=startSlot+Math.ceil(W/slotW)+2;for(let i=startSlot;i<endSlot;i++){const seed=hash(i*7.3);if(seed>density*0.9)continue;const x=i*slotW-game.scrollPos;const bSeed=hash(i*13.7);const bw=slotW*(0.6+bSeed*0.35);const bh=40+bSeed*140*(0.5+density);const bSeed2=hash(i*31.1);if(bSeed2<0.15){ctx.fillStyle=`hsl(${200+bSeed*40},20%,${25+bSeed*15}%)`;ctx.fillRect(x,baseY-bh,bw,bh);ctx.fillStyle='#3a4a5a';for(let wy=baseY-bh+8;wy<baseY-8;wy+=14){for(let wx=x+4;wx<x+bw-6;wx+=10){if(hash(i*97+wy+wx)>0.4)ctx.fillRect(wx,wy,6,8);}}if(bSeed>0.7){ctx.strokeStyle='#666';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(x+bw/2,baseY-bh);ctx.lineTo(x+bw/2,baseY-bh-20);ctx.stroke();}}else if(bSeed2<0.5){ctx.fillStyle=`hsl(${30+bSeed*20},35%,${35+bSeed*10}%)`;ctx.fillRect(x,baseY-bh*0.6,bw,bh*0.6);ctx.fillStyle='#5a2a2a';ctx.beginPath();ctx.moveTo(x-4,baseY-bh*0.6);ctx.lineTo(x+bw/2,baseY-bh*0.6-25);ctx.lineTo(x+bw+4,baseY-bh*0.6);ctx.closePath();ctx.fill();ctx.fillStyle='#ffd';ctx.fillRect(x+bw/2-5,baseY-bh*0.5,10,10);}else if(bSeed2<0.75){ctx.fillStyle='#334';ctx.fillRect(x,baseY-bh*0.7,bw*1.5,bh*0.7);ctx.fillStyle='#4a4a5a';ctx.fillRect(x+bw*0.3,baseY-bh*1.2,bw*0.15,bh*0.5);ctx.fillStyle='#555';ctx.beginPath();ctx.arc(x+bw*0.37,baseY-bh*1.25,6,0,Math.PI*2);ctx.fill();}else{ctx.fillStyle=`hsl(${hash(i*5)*360},30%,25%)`;ctx.fillRect(x,baseY-30,bw*0.8,30);ctx.fillStyle='#ff8';ctx.fillRect(x+4,baseY-26,bw*0.8-8,6);}}}
+
+function drawInfrastructure(W,H){const poleSpacing=180;const baseY=H*0.82;const startPole=Math.floor(game.scrollPos/poleSpacing)-1;const endPole=startPole+Math.ceil(W/poleSpacing)+2;for(let i=startPole;i<endPole;i++){const x=i*poleSpacing-game.scrollPos;ctx.strokeStyle='#444';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(x,baseY);ctx.lineTo(x,baseY-90);ctx.moveTo(x-25,baseY-80);ctx.lineTo(x+25,baseY-80);ctx.stroke();ctx.strokeStyle='rgba(60,60,80,.5)';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x-25,baseY-80);ctx.quadraticCurveTo(x+poleSpacing/2,baseY-70,x+poleSpacing-25,baseY-80);ctx.moveTo(x+25,baseY-80);ctx.quadraticCurveTo(x+poleSpacing/2,baseY-65,x+poleSpacing+25,baseY-80);ctx.stroke();}
+ const lightSpacing=420;const startL=Math.floor(game.scrollPos/lightSpacing)-1;const endL=startL+Math.ceil(W/lightSpacing)+2;for(let i=startL;i<endL;i++){const x=i*lightSpacing-game.scrollPos;const seed=hash(i*3.7);ctx.fillStyle='#222';ctx.fillRect(x-6,baseY-70,12,60);ctx.fillStyle=seed>0.5?'#0f0':'#f00';ctx.beginPath();ctx.arc(x,baseY-60,5,0,Math.PI*2);ctx.fill();ctx.fillStyle='rgba(255,255,255,.4)';ctx.beginPath();ctx.arc(x-1.5,baseY-61.5,1.5,0,Math.PI*2);ctx.fill();}
+ const crossSpacing=900;const startC=Math.floor(game.scrollPos/crossSpacing)-1;const endC=startC+Math.ceil(W/crossSpacing)+2;
+ for(let i=startC;i<endC;i++){const x=i*crossSpacing-game.scrollPos;if(hash(i*11.3)<0.4)continue;ctx.fillStyle='#3a3a42';ctx.fillRect(x-4,baseY-30,8,30);ctx.fillRect(x+40,baseY-30,8,30);ctx.strokeStyle='#ddd';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-30,baseY-22);ctx.lineTo(x+70,baseY-22);ctx.stroke();ctx.fillStyle='#f00';ctx.beginPath();ctx.arc(x-2,baseY-32,5,0,Math.PI*2);ctx.fill();ctx.beginPath();ctx.arc(x+44,baseY-32,5,0,Math.PI*2);ctx.fill();ctx.fillStyle='#222';ctx.fillRect(x+50,baseY-50,26,14);ctx.fillStyle='#fff';ctx.fillRect(x+54,baseY-47,18,8);}
+ ctx.strokeStyle='rgba(80,80,80,.4)';ctx.lineWidth=1.5;for(let x=-(game.scrollPos%60);x<W;x+=60){ctx.beginPath();ctx.moveTo(x,baseY-20);ctx.lineTo(x,baseY);ctx.moveTo(x,baseY-15);ctx.lineTo(x+60,baseY-15);ctx.moveTo(x,baseY-8);ctx.lineTo(x+60,baseY-8);ctx.stroke();}}
+
+function drawTraffic(W,H,density){const baseY=H*0.83;const spacing=600;const startS=Math.floor(game.scrollPos/spacing)-1;const endS=startS+Math.ceil(W/spacing)+2;for(let i=startS;i<endS;i++){const seed=hash(i*17.3);const x=i*spacing-game.scrollPos;if(seed>0.65&&density<0.6){ctx.save();ctx.translate(x,baseY-30);ctx.fillStyle='#3a6a3a';ctx.fillRect(0,0,200,40);ctx.fillStyle='#2a4a2a';ctx.fillRect(0,20,200,20);ctx.fillStyle='#aad';for(let wx=10;wx<190;wx+=24)ctx.fillRect(wx,8,14,12);ctx.strokeStyle='rgba(255,255,255,.2)';ctx.lineWidth=2;for(let l=0;l<6;l++){ctx.beginPath();ctx.moveTo(-30-l*15,15);ctx.lineTo(-10-l*15,25);ctx.stroke();}ctx.restore();}if(density>0.3&&seed<0.5){const carX=x+200;const carY=baseY-55;const colors=['#c00','#00c','#0c0','#cc0','#888','#fff','#c0c'];ctx.fillStyle=colors[Math.floor(hash(i*7)*colors.length)];ctx.fillRect(carX,carY,50,18);ctx.fillStyle='#222';ctx.fillRect(carX+8,carY-6,34,8);ctx.fillStyle='#aad';ctx.fillRect(carX+10,carY-4,30,5);ctx.fillStyle='#111';ctx.beginPath();ctx.arc(carX+12,carY+18,6,0,Math.PI*2);ctx.arc(carX+38,carY+18,6,0,Math.PI*2);ctx.fill();}if(density>0.4&&seed>0.85){const truckX=x+100;const truckY=baseY-70;ctx.fillStyle='#eee';ctx.fillRect(truckX,truckY,80,30);ctx.fillStyle='#c00';ctx.fillRect(truckX+55,truckY-15,25,20);ctx.fillStyle='#111';ctx.beginPath();ctx.arc(truckX+15,truckY+30,8,0,Math.PI*2);ctx.arc(truckX+65,truckY+30,8,0,Math.PI*2);ctx.fill();}}}
+
+const lineSvg=document.getElementById('lineMapSvg');
+function drawLineMap(){const w=lineSvg.clientWidth||800;const h=lineSvg.clientHeight||70;lineSvg.setAttribute('viewBox',`0 0 ${w} ${h}`);let html='';const lineY=h*0.45;const startX=30,endX=w-30;const span=endX-startX;html+=`<line x1="${startX}" y1="${lineY}" x2="${endX}" y2="${lineY}" stroke="#2a4a6a" stroke-width="3"/>`;const px=startX+(game.train.progress/TOTAL_KM)*span;html+=`<line x1="${startX}" y1="${lineY}" x2="${px}" y2="${lineY}" stroke="#4ac" stroke-width="3"/>`;STATIONS.forEach((st,i)=>{const x=startX+(st.k/TOTAL_KM)*span;const passed=i<game.currentStation;const isStop=st.stop;html+=`<circle cx="${x}" cy="${lineY}" r="${passed?5:4}" fill="${passed?'#4ac':(isStop?'#1a2a3a':'#2a2a2a')}" stroke="${isStop?'#4a8':'#555'}" stroke-width="1.5" ${!isStop?'stroke-dasharray="2,2"':''}/>`;if(i===0||i===STATIONS.length-1||i%3===0||passed){const label=st.n.length>14?st.n.split('-')[0]:st.n;html+=`<text x="${x}" y="${lineY+20}" text-anchor="middle" fill="${passed?'#4ac':'#789'}" font-size="10" font-family="Arial">${label}</text>`;}});html+=`<polygon points="${px},${lineY-14} ${px-7},${lineY-4} ${px+7},${lineY-4}" fill="#ff4444"/>`;lineSvg.innerHTML=html;}
+
+function showAchievement(st){const el=document.createElement('div');el.className='achievement';el.innerHTML=`<div class="t">🏆 Станция пройдена</div><div class="t" style="color:#fff;font-size:17px">${st.n}</div><div class="d">${st.d}</div>`;document.body.appendChild(el);Audio2.beep(880,0.15,'sine',0.15);setTimeout(()=>Audio2.beep(1320,0.2,'sine',0.15),100);setTimeout(()=>{el.style.transition='opacity .5s';el.style.opacity='0';},3500);setTimeout(()=>{el.remove();},4100);}
+function showToast(msg){const el=document.createElement('div');el.className='toast';el.textContent=msg;document.body.appendChild(el);setTimeout(()=>{el.style.transition='opacity .5s';el.style.opacity='0';},2200);setTimeout(()=>{el.remove();},2800);}
+
+function spawnNewTrain(){const nums=['ЭВС2-01','ЭВС2-05','ЭВС2-12','ЭВС1-08','ЭВС2-24','ЭВС1-17','ЭВС2-33','ЭВС2-44'];const t=game.train;t.number=nums[Math.floor(Math.random()*nums.length)];t.speed=0;t.state='stopped';t.dwellTimer=22;t.hasPlayer=false;t.skipTimer=0;t.emptyOffset=0;Audio2.horn(1.1);setTimeout(()=>Audio2.chime(),350);speak('Поезд прибыл на станцию');}
+
+function updateTrain(dt){
+ const tr=game.train;
+ if(game.nextTrainTimer>0){game.nextTrainTimer-=dt;if(game.nextTrainTimer<=0){game.nextTrainTimer=0;spawnNewTrain();updatePlatformUI();showToast('🚄 Поезд прибыл!');}return;}
+ if(tr.state==='away')return;
+ if(tr.state==='stopped'){tr.dwellTimer-=dt;if(tr.dwellTimer<=0){const hasNext=!!STATIONS[game.currentStation+1];if(!hasNext){tr.dwellTimer=1e9;return;}if(game.playerLocation==='platform'){tr.state='departing_empty';tr.speed=25;tr.emptyOffset=0;game.nextTrainTimer=TRAIN_WAIT_REAL_SECONDS;tr.skipTimer=999;Audio2.horn(0.9);speak('Поезд уходит. Следующий будет через 20 минут');updatePlatformUI();}else{tr.state='departing';Audio2.horn(0.8);speak('Отправляемся!');}}return;}
+ if(tr.state==='departing_empty'){tr.speed=Math.min(180,tr.speed+55*dt);tr.emptyOffset+=tr.speed*dt*2.6;if(tr.emptyOffset>2400){tr.state='away';tr.speed=0;}return;}
+ const next=STATIONS[game.currentStation+1];if(!next)return;
+ let maxSpeed=250;for(const lim of SPEED_LIMITS){if(tr.progress>=lim.from&&tr.progress<=lim.to){maxSpeed=Math.min(maxSpeed,lim.max);}}
+ if(tr.state==='departing'){tr.speed=Math.min(maxSpeed,tr.speed+60*dt);if(tr.speed>=maxSpeed)tr.state='cruising';}
+ else if(tr.state==='cruising'){tr.speed=maxSpeed;}
+ else if(tr.state==='arriving'){const dist=next.k-tr.progress;const target=clamp(dist*30,0,maxSpeed);if(tr.speed<target)tr.speed=Math.min(target,tr.speed+60*dt);else tr.speed=Math.max(target,tr.speed-70*dt);}
+ const distToNext=next.k-tr.progress;if(tr.state!=='arriving'&&distToNext<Math.max(1.5,tr.speed*0.035)){tr.state='arriving';}
+ const kmPerSec=(tr.speed/3600)*TIME_SCALE;tr.progress=Math.min(next.k,tr.progress+kmPerSec*dt);
+ if(tr.state==='arriving'&&tr.progress>=next.k-0.05&&tr.speed<2){tr.progress=next.k;tr.speed=0;tr.state='stopped';tr.dwellTimer=7;onArrival(next,game.currentStation+1);}
+}
+
+function onArrival(st,idx){
+ game.currentStation=idx;
+ if(st.stop&&!game.achievements.includes(st.n)){game.achievements.push(st.n);showAchievement(st);Audio2.chime();setTimeout(()=>speak('Станция '+st.n),600);}
+ if(!st.stop){showToast(`🚄 Проезжаем ${st.n} (без остановки)`);}
+ const isFinal=idx===STATIONS.length-1;
+ if(game.playerLocation==='roof'){if(isFinal){setTimeout(()=>{showToast('🏁 Вы доехали до Санкт-Петербурга!');speak('Поздравляю! Вы доехали до Санкт-Петербурга!');},1000);setTimeout(showExitChoice,1800);}else{setTimeout(showExitChoice,700);}}
+ updatePlatformUI();
+}
+
+function showExitChoice(){if(game.playerLocation!=='roof')return;if(game.train.state!=='stopped')return;const st=STATIONS[game.currentStation];if(!st)return;if(!st.stop){closeChoice();return;}showChoice('🚉 Станция '+st.n,'Слезть на станции и исследовать её? Или остаться на крыше?',[{text:'🚶 Слезть',cls:'yes',onClick:()=>exitToPlatform()},{text:'🚄 Остаться на крыше',onClick:()=>closeChoice()}]);}
+function exitToPlatform(){closeChoice();if(game.playerLocation!=='roof')return;if(game.train.state!=='stopped'){showToast('Поезд уже отправился');return;}game.playerLocation='platform';game.train.hasPlayer=false;game.risk=0;game.station.playerX=260;game.station.walking=false;Audio2.beep(660,0.15,'sine',0.1);speak('Слезаю');if(game.currentStation<STATIONS.length-1){game.train.dwellTimer=Math.min(game.train.dwellTimer,6);}updatePlatformUI();}
+
+let lastPlatformSig='';
+function updatePlatformUI(){
+ const ui=document.getElementById('platformUI');
+ if(game.state!=='game'||game.playerLocation!=='platform'){if(ui.innerHTML!=='')ui.innerHTML='';lastPlatformSig='';return;}
+ const sig=`${game.train.state}|${game.nextTrainTimer>0?1:0}|${game.foundFragments[game.currentStation]?1:0}|${game.train.number}|${game.hunger<50?1:0}|${game.thirst<50?1:0}|${game.battery<20?1:0}`;
+ if(sig===lastPlatformSig)return;lastPlatformSig=sig;
+ let html='';
+ if(game.train.state==='stopped'&&game.nextTrainTimer<=0){
+   html+=`<button class="platform-btn jump" onclick="boardRoof()"><span class="big">🚄</span><div>Залезть на крышу</div><div style="font-size:11px;color:#9cb">${game.train.number}</div></button>`;
+   html+=`<button class="platform-btn" onclick="skipTrain()"><span class="big">⏳</span><div>Ждать следующий</div><div style="font-size:11px;color:#789">20 мин</div></button>`;
+ } else {
+   html+=`<button class="platform-btn city" onclick="openCity()"><span class="big">🏙️</span><div>Выйти в город</div><div style="font-size:11px;color:#c9a">пока ждём поезд</div></button>`;
+ }
+ if(!game.foundFragments[game.currentStation]){
+   const st=STATIONS[game.currentStation];
+   const label=st.special==='vensus'?'Найти могилку':'Искать фрагмент';
+   html+=`<button class="platform-btn" onclick="searchFragment()"><span class="big">🔍</span><div>${label}</div><div style="font-size:11px;color:#8ab">${st?st.n:''}</div></button>`;
+ } else {
+   html+=`<div class="platform-btn" style="opacity:.5;cursor:default"><span class="big">✓</span><div>Фрагмент найден</div></div>`;
+ }
+ ui.innerHTML=html;
+}
+
+function boardRoof(){ensureAudio();if(game.playerLocation!=='platform')return;if(game.train.state!=='stopped'||game.nextTrainTimer>0)return;game.playerLocation='roof';game.train.hasPlayer=true;game.grip=true;game.playerPos=0.5;game.risk=0.15;game.train.dwellTimer=Math.min(game.train.dwellTimer,2);Audio2.beep(440,0.15,'sine',0.15);setTimeout(()=>Audio2.beep(660,0.2,'sine',0.15),150);speak('Залезаю на крышу! Держись!');updatePlatformUI();}
+function skipTrain(){ensureAudio();if(game.playerLocation!=='platform')return;if(game.train.state!=='stopped'||game.nextTrainTimer>0)return;Audio2.beep(330,0.3,'sine',0.1);game.train.state='departing_empty';game.train.speed=25;game.train.emptyOffset=0;game.nextTrainTimer=TRAIN_WAIT_REAL_SECONDS;game.train.skipTimer=999;game.train.hasPlayer=false;speak('Жду следующий поезд');updatePlatformUI();}
+function searchFragment(){ensureAudio();if(game.playerLocation!=='platform')return;const idx=game.currentStation;if(game.foundFragments[idx])return;game.foundFragments[idx]=true;const st=STATIONS[idx];Audio2.beep(660,0.1,'sine',0.15);setTimeout(()=>Audio2.beep(990,0.2,'sine',0.15),100);if(st.special==='vensus'){showVensusGrave();}else{showFragment(st,FRAGMENTS[idx]);}updatePlatformUI();}
+
+function showVensusGrave(){
+ const modal=document.getElementById('fragmentModal');
+ modal.innerHTML=`<div id="fragmentBox">
+   <h3>🪦 Могилка под платформой</h3>
+   <div class="stn">Станция Венсуская</div>
+   <div class="text">«Тут был Венсус. R.I.P.»</div>
+   <div class="text" style="font-size:13px;color:#9ab">Заброшенная платформа. Под ней — маленький памятник. Кто-то оставил цветы.</div>
+   <button onclick="document.getElementById('fragmentModal').classList.add('hidden')">Закрыть</button>
+ </div>`;
+ modal.classList.remove('hidden');
+ speak('Тут был Венсус. R I P.');
+}
+
+function showFragment(st,text){const modal=document.getElementById('fragmentModal');modal.innerHTML=`<div id="fragmentBox"><h3>📜 Фрагмент путешествия</h3><div class="stn">${st.n}</div><div class="text">«${text}»</div><button onclick="document.getElementById('fragmentModal').classList.add('hidden')">Закрыть</button></div>`;modal.classList.remove('hidden');speak('Фрагмент найден');}
+
+function openCity(){
+ ensureAudio();
+ const modal=document.getElementById('cityModal');
+ modal.innerHTML=`<div id="cityBox">
+   <h2>🏙️ Город</h2>
+   <div class="sub">Пока ждём поезд, можно прогуляться и купить необходимое.</div>
+   <div class="city-loc" onclick="buyShawarma()">
+     <div class="icon">🌯</div>
+     <div class="info">
+       <div class="name">Шаурмечная «У Ашота»</div>
+       <div class="desc">Сочная шаурма — восстанавливает голод</div>
+     </div>
+     <div class="price">150 ₽</div>
+   </div>
+   <div class="city-loc" onclick="buyCharger()">
+     <div class="icon">🔌</div>
+     <div class="info">
+       <div class="name">Магазин зарядок</div>
+       <div class="desc">Powerbank — восстанавливает заряд телефона</div>
+     </div>
+     <div class="price">200 ₽</div>
+   </div>
+   <div class="city-loc" onclick="buyWater()">
+     <div class="icon">💧</div>
+     <div class="info">
+       <div class="name">Ларёк с водой</div>
+       <div class="desc">Холодная вода — восстанавливает жажду</div>
+     </div>
+     <div class="price">50 ₽</div>
+   </div>
+   <button class="back-btn" onclick="closeCity()">← Вернуться на платформу</button>
+ </div>`;
+ modal.classList.remove('hidden');
+}
+function closeCity(){document.getElementById('cityModal').classList.add('hidden');}
+
+function buyShawarma(){ensureAudio();if(game.money<150){showToast('Недостаточно денег!');return;}game.money-=150;game.hunger=100;Audio2.beep(660,0.15,'sine',0.15);showToast('🌯 Шаурма съедена! Голод восстановлен.');updatePlatformUI();}
+function buyCharger(){ensureAudio();if(game.money<200){showToast('Недостаточно денег!');return;}game.money-=200;game.battery=100;Audio2.beep(660,0.15,'sine',0.15);showToast('🔌 Телефон заряжен!');updatePlatformUI();}
+function buyWater(){ensureAudio();if(game.money<50){showToast('Недостаточно денег!');return;}game.money-=50;game.thirst=100;Audio2.beep(660,0.15,'sine',0.15);showToast('💧 Вода выпита! Жажда утолена.');updatePlatformUI();}
+
+window.openCity=openCity;window.closeCity=closeCity;window.buyShawarma=buyShawarma;window.buyCharger=buyCharger;window.buyWater=buyWater;
+
+const keys={};document.addEventListener('keydown',e=>{keys[e.key]=true;if(e.key===' '&&game.state==='game'&&game.playerLocation==='roof')e.preventDefault();});document.addEventListener('keyup',e=>{keys[e.key]=false;});
+
+function updateNeeds(dt){
+ game.hunger=Math.max(0,game.hunger-dt*0.8);
+ game.thirst=Math.max(0,game.thirst-dt*1.0);
+ game.battery=Math.max(0,game.battery-dt*0.5);
+ if(game.hunger<=0||game.thirst<=0){game.risk=Math.min(1,game.risk+dt*0.1);}
+}
+
+function updateRoof(dt){
+ if(game.train.state!=='stopped'&&!document.getElementById('choiceDialog').classList.contains('hidden')){closeChoice();}
+ updateTrain(dt);
+ const moveSpeed=0.5;if(keys.ArrowLeft||keys.a||keys.A)game.playerPos=clamp(game.playerPos-moveSpeed*dt,0,1);if(keys.ArrowRight||keys.d||keys.D)game.playerPos=clamp(game.playerPos+moveSpeed*dt,0,1);
+ const inDanger=PANTO_POSITIONS.some(p=>Math.abs(game.playerPos-p)<0.04);
+ if(inDanger&&!game.grip){game.risk=Math.min(1,game.risk+dt*0.8);if(game.risk>0.8){showToast('⚡ Ток! Не касайся токоприёмника!');}}
+ const gripActive=keys.Space||keys[' ']||game.grip;
+ if(gripActive){game.risk=Math.max(0,game.risk-dt*(game.inventory.gloves?0.2:0.1));}else{game.risk=Math.min(1,game.risk+dt*(game.inventory.gloves?0.04:0.1));}
+ if(game.risk>=1&&Math.random()<dt*0.3){fallOff();return;}
+ let maxAllowed=250;for(const lim of SPEED_LIMITS){if(game.train.progress>=lim.from&&game.train.progress<=lim.to){maxAllowed=Math.min(maxAllowed,lim.max);}}
+ if(game.train.speed>maxAllowed+10){game.risk=Math.min(1,game.risk+dt*0.15);}
+ const kmPerSec=(game.train.speed/3600)*TIME_SCALE;game.money+=kmPerSec*dt;
+ if(game.train.speed>150&&Math.random()<dt*0.1){const phrases=['Давай, Сапсан, гони!','Ветер в лицо — это кайф!','Ох, как быстро!','Держусь!','Вот это скорость!','Москва-Питер — огонь!','Осторожно, поворот!','Всё выше, выше и выше!'];speak(phrases[Math.floor(Math.random()*phrases.length)]);}
+}
+
+function fallOff(){const prev=Math.max(0,game.currentStation);game.playerLocation='platform';game.train.hasPlayer=false;game.risk=0;game.train.progress=STATIONS[prev].k;game.train.speed=0;game.train.state='stopped';game.train.dwellTimer=15;game.nextTrainTimer=0;game.train.emptyOffset=0;game.currentStation=prev;game.station.playerX=260;game.station.walking=false;speak('А-а-а!');Audio2.beep(150,0.6,'sawtooth',0.3);showToast('Ты сорвался! Возврат: '+STATIONS[prev].n);updatePlatformUI();}
+
+function updatePlatform(dt){updateTrain(dt);const st=game.station;let dx=0;if(keys.ArrowLeft||keys.a||keys.A)dx-=1;if(keys.ArrowRight||keys.d||keys.D)dx+=1;st.walking=dx!==0;if(dx!==0)st.playerX=clamp(st.playerX+dx*260*dt,-1400,2100);game.risk=0;updatePlatformUI();}
+
+function updateGame(dt){
+ updateNeeds(dt);
+ if(game.playerLocation==='platform')updatePlatform(dt);else updateRoof(dt);
+ document.getElementById('hudSpeed').textContent=Math.round(game.train.speed)+' км/ч';
+ document.getElementById('hudMoney').textContent=Math.floor(game.money).toLocaleString('ru-RU')+' ₽';
+ document.getElementById('hudKm').textContent=Math.floor(game.train.progress)+' / '+TOTAL_KM+' км';
+ document.getElementById('hudRisk').textContent='Риск: '+Math.floor(game.risk*100)+'%';
+ document.getElementById('hudRisk').style.color=game.risk>0.7?'#f44':game.risk>0.4?'#fa4':'#4ac';
+ const curSt=STATIONS[game.currentStation];document.getElementById('hudStation').textContent=curSt?curSt.n:'';
+ document.getElementById('hudNeeds').textContent=`🍔 ${Math.floor(game.hunger)}% · 💧 ${Math.floor(game.thirst)}% · 🔋 ${Math.floor(game.battery)}%`;
+ drawLineMap();Audio2.updateAmbient(game.train.speed,game.playerLocation==='roof'&&game.train.hasPlayer);
+}
+
+let lastT=0;
+function loop(t){const dt=Math.min(0.05,(t-lastT)/1000);lastT=t;if(game.state==='game'){updateGame(dt);drawGame(dt);}else{drawMenuScene(dt);}requestAnimationFrame(loop);}
+requestAnimationFrame(loop);
+
+const screens={menu:document.getElementById('menuScreen'),settings:document.getElementById('settingsScreen'),shop:document.getElementById('shopScreen'),game:document.getElementById('gameScreen')};
+function showScreen(name){Object.keys(screens).forEach(k=>screens[k].classList.toggle('hidden',k!==name));}
+document.querySelectorAll('[data-action]').forEach(btn=>{btn.addEventListener('click',()=>{ensureAudio();const a=btn.dataset.action;if(a==='play')startGame();else if(a==='multiplayer'){showToast('Сетевая игра — в разработке 🚧');}else if(a==='shop'){openShop();}else if(a==='settings'){openSettings();}else if(a==='changelog'){openChangelog();}else if(a==='back'){showScreen('menu');updateMenuInfo();}});});
+function updateMenuInfo(){document.getElementById('nickDisplay').textContent=game.nickname;document.getElementById('moneyDisplay').textContent=Math.floor(game.money).toLocaleString('ru-RU')+' ₽';const av=document.getElementById('avatarPreview');if(game.avatar)av.src=game.avatar;else av.src='data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 60 60"><rect fill="%23234" width="60" height="60"/><circle cx="30" cy="24" r="10" fill="%234ac"/><path d="M15 50 Q30 35 45 50" fill="%234ac"/></svg>';}
+
+function openChangelog(){
+ const modal=document.getElementById('changelogModal');
+ modal.innerHTML=`<div id="changelogBox">
+   <h2>📜 Таблица изменений</h2>
+   <div class="ver">V.1.0.0 — РЕЛИЗ ИГРЫ!</div>
+   <p>Игра находится в приватном доступе и пока что всё сыро. Были добавлены скины на Сапсаны и доп. вещи для игрока. Сетевая игра будет в следующих версиях. В скором времени мы добавим 1 DLS "По Финской земле".</p>
+   <p class="warn">⚠ За распространение игры без спроса будет наказываться!!!</p>
+   <button onclick="document.getElementById('changelogModal').classList.add('hidden')">Закрыть</button>
+ </div>`;
+ modal.classList.remove('hidden');
+}
+document.getElementById('changelogModal').addEventListener('click',e=>{if(e.target.id==='changelogModal')e.target.classList.add('hidden');});
+
+function openSettings(){document.getElementById('nickInput').value=game.nickname;document.getElementById('chatInput').checked=game.chatEnabled;showScreen('settings');}
+document.getElementById('nickInput').addEventListener('input',e=>{game.nickname=e.target.value||'Зацепер';try{localStorage.setItem('nick',game.nickname);}catch(err){}});
+document.getElementById('chatInput').addEventListener('change',e=>{game.chatEnabled=e.target.checked;try{localStorage.setItem('chat',game.chatEnabled?'1':'0');}catch(err){}});
+document.getElementById('avatarInput').addEventListener('change',e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=ev=>{game.avatar=ev.target.result;try{localStorage.setItem('avatar',game.avatar);}catch(err){}showToast('Аватарка установлена!');};r.readAsDataURL(f);});
+
+const ITEMS=[{id:'rope',name:'Верёвка для токоприёмника',desc:'Позволяет шатать токоприёмник вверх-вниз',price:500},{id:'gloves',name:'Перчатки зацепера',desc:'Снижают риск падения на 40%',price:1200},{id:'mask',name:'Маска скрытности',desc:'Позволяет оставаться незамеченным',price:2500}];
+const SKIN_LIST=[{id:'normal',name:'Обычный Сапсан',desc:'Классический окрас ЭВС2',price:0},{id:'silver',name:'Серебряный Сапсан',desc:'Особый серебристый цвет',price:100},{id:'gold',name:'Золотой Сапсан',desc:'Для настоящих королей ЖД',price:1000},{id:'ice',name:'ICE',desc:'Белый с красной полосой — как в Германии',price:10000}];
+function openShop(){renderShop();showScreen('shop');}
+function renderShop(){const itemsEl=document.getElementById('shopItems');const skinsEl=document.getElementById('shopSkins');itemsEl.innerHTML=ITEMS.map(it=>{const owned=game.inventory[it.id];return `<div class="shop-item"><div class="info"><div class="name">${it.name}</div><div class="desc">${it.desc}</div></div><div class="price">${owned?'Куплено':it.price+' ₽'}</div><button class="${owned?'owned':''}" data-item="${it.id}" ${owned?'disabled':''}>${owned?'✓ Есть':'Купить'}</button></div>`;}).join('');skinsEl.innerHTML=SKIN_LIST.map(sk=>{const owned=game.skins[sk.id];const selected=game.selectedSkin===sk.id;return `<div class="shop-item"><div class="info"><div class="name">${sk.name}</div><div class="desc">${sk.desc}</div></div><div class="price">${sk.price===0?'Бесплатно':sk.price+' ₽'}</div><button class="${owned?'owned':''}" data-skin="${sk.id}">${owned?(selected?'✓ Выбран':'Выбрать'):'Купить'}</button></div>`;}).join('');itemsEl.querySelectorAll('button[data-item]').forEach(b=>{b.onclick=()=>{const it=ITEMS.find(x=>x.id===b.dataset.item);if(game.money<it.price){showToast('Недостаточно денег!');return;}game.money-=it.price;game.inventory[it.id]=true;Audio2.beep(880,0.15,'sine',0.15);showToast(`Куплено: ${it.name}`);renderShop();updateMenuInfo();};});skinsEl.querySelectorAll('button[data-skin]').forEach(b=>{b.onclick=()=>{const sk=SKIN_LIST.find(x=>x.id===b.dataset.skin);if(game.skins[sk.id]){game.selectedSkin=sk.id;Audio2.beep(660,0.1,'sine',0.1);renderShop();}else{if(game.money<sk.price){showToast('Недостаточно денег!');return;}game.money-=sk.price;game.skins[sk.id]=true;game.selectedSkin=sk.id;Audio2.beep(880,0.15,'sine',0.15);showToast(`Куплено: ${sk.name}`);renderShop();updateMenuInfo();}};});}
+document.getElementById('promoApply').onclick=()=>{const code=document.getElementById('promoInput').value.trim().toUpperCase();if(!code)return;if(game.promoUsed[code]){showToast('Промокод уже использован');return;}if(code==='VNOVIYGOD'){game.promoUsed[code]=true;game.money+=10000000;game.skins.newyear=true;game.selectedSkin='newyear';showToast('🎄 Новогодний Сапсан + 10 000 000 ₽!');Audio2.beep(880,0.15);setTimeout(()=>Audio2.beep(1320,0.15),100);setTimeout(()=>Audio2.beep(1760,0.25),200);speak('С Новым годом!');renderShop();updateMenuInfo();}else if(code==='ZARECHENSK'){game.promoUsed[code]=true;game.skins.gold=true;game.selectedSkin='gold';showToast('✨ Золотой скин открыт!');Audio2.beep(880,0.15);setTimeout(()=>Audio2.beep(1320,0.25),100);speak('Зареченск!');renderShop();updateMenuInfo();}else showToast('Неизвестный промокод');document.getElementById('promoInput').value='';};
+
+function startGame(){game.currentStation=0;game.train={speed:0,progress:0,state:'stopped',dwellTimer:20,number:'ЭВС2-01',hasPlayer:false,skipTimer:0,emptyOffset:0};game.nextTrainTimer=0;game.scrollPos=0;game.risk=0;game.achievements=[];game.foundFragments={};game.playerLocation='platform';game.playerPos=0.5;game.grip=true;game.station={playerX:260,walking:false};game.hunger=100;game.thirst=100;game.battery=100;game.state='game';showScreen('game');ensureAudio();Audio2.startAmbient();drawLineMap();lastPlatformSig='';updatePlatformUI();Audio2.horn(1.0);setTimeout(()=>Audio2.chime(),300);setTimeout(()=>speak('Поезд прибыл на первый путь. Залезай на крышу или жди следующий.'),2000);}
+function exitGame(){game.state='menu';Audio2.stopAmbient();Music.pause();updatePhoneBtn();showScreen('menu');updateMenuInfo();}
+document.getElementById('exitGame').onclick=exitGame;
+
+const phoneBtn=document.getElementById('phoneBtn');phoneBtn.onclick=openPhone;
+function updatePhoneBtn(){phoneBtn.textContent=Music.playing?'📱 Телефон ♪':'📱 Телефон';}
+document.querySelectorAll('.phone-tab').forEach(tab=>{tab.onclick=()=>{ensureAudio();document.querySelectorAll('.phone-tab').forEach(t=>t.classList.remove('active'));tab.classList.add('active');renderPhoneTab(tab.dataset.tab);};});
+function openPhone(){ensureAudio();document.getElementById('phoneOverlay').classList.remove('hidden');const active=document.querySelector('.phone-tab.active');renderPhoneTab(active?active.dataset.tab:'schedule');updatePhoneTime();}
+function updatePhoneTime(){const t=STATIONS[game.currentStation]?.t||0;const totalMin=t+Math.floor(game.train.progress/10);const hh=14+Math.floor(totalMin/60);const mm=totalMin%60;document.getElementById('phoneTime').textContent=`${hh%24}:${String(mm).padStart(2,'0')}`;}
+function renderPhoneTab(tab){const c=document.getElementById('phoneContent');if(tab==='schedule'){let html='<div style="color:#789;font-size:12px;margin-bottom:10px">🚄 Сапсан '+game.train.number+'</div>';STATIONS.forEach((st,i)=>{const cls=i<game.currentStation?'passed':(i===game.currentStation?'current':'');const hh=14+Math.floor(st.t/60);const mm=st.t%60;const time=`${hh}:${String(mm).padStart(2,'0')}`;const stopMark=st.stop?'':' <span style="color:#666">(без ост.)</span>';html+=`<div class="sched-row ${cls}"><span class="st-name">${st.n}${stopMark}</span><span class="st-time">${time}</span></div>`;});c.innerHTML=html;}else if(tab==='speed'){c.innerHTML=`<div class="speedo"><div class="big-speed">${Math.round(game.train.speed)}</div><div class="unit">км/ч</div><div class="bar"><div class="bar-fill" style="width:${(game.train.speed/250*100)}%"></div></div><div class="info">Статус: ${game.train.state==='stopped'?'🛑 Остановка':game.train.state==='departing'?'🚀 Разгон':game.train.state==='cruising'?'🚄 Крейсерский ход':game.train.state==='arriving'?'🛑 Торможение':game.train.state==='departing_empty'?'🚄 Уезжает пустой':'⏳ Ожидание'}<br>Пройдено: ${Math.floor(game.train.progress)} км<br>Осталось: ${Math.floor(TOTAL_KM-game.train.progress)} км<br>Макс: 250 км/ч</div></div>`;}else if(tab==='friends'){let html='<div style="color:#789;font-size:12px;margin-bottom:10px">👥 Друзья онлайн</div>';FRIENDS.forEach(f=>{const stCls=f.st==='riding'?'riding':'online';html+=`<div class="friend"><div class="friend-avatar">${f.a}</div><div class="friend-info"><div class="friend-name">${f.n}</div><div class="friend-status ${stCls}">${f.st==='riding'?'🚄 ':'🟢 '}${f.s}</div></div></div>`;});c.innerHTML=html;}else if(tab==='music'){renderMusicApp(c);}else if(tab==='map'){renderMapApp(c);}}
+
+function renderMusicApp(c){const tr=Music.tracks[Music.trackIndex];let list='';Music.tracks.forEach((t,i)=>{list+=`<div class="m-track ${i===Music.trackIndex?'active':''}" onclick="musicSelect(${i})"><div class="m-icon">${i===Music.trackIndex?(Music.playing?'♪':'⏸'):'🎵'}</div><div class="m-info"><div class="m-name">${t.name}</div><div class="m-artist">${t.artist}</div></div><div class="m-dur">${t.dur}</div></div>`;});const progress=Math.round((Music.step/tr.lead.length)*100);const customDisplay=Music.customName?`<div class="m-now-name">${Music.customName}</div><div class="m-now-artist">Загруженный файл</div>`:`<div class="m-now-name">${tr.name}</div><div class="m-now-artist">${tr.artist}</div>`;c.innerHTML=`<div class="m-header"><div class="m-logo">ХЕР МУЗЫКА</div><div class="m-sub">музыка для зацепа</div></div><div class="m-now"><div class="m-cover">🎧</div><div class="m-now-info">${customDisplay}</div></div><div class="m-progress"><div class="m-progress-fill" id="musicProgressFill" style="width:${progress}%"></div></div><div class="m-controls"><button onclick="musicPrev()">⏮</button><button class="m-play" id="musicPlayBtn" onclick="musicToggle()">${Music.playing?'⏸':'▶'}</button><button onclick="musicNext()">⏭</button></div><div class="m-volume"><span>🔈</span><input type="range" min="0" max="100" value="${Math.round(Music.volume*100)}" oninput="Music.setVolume(this.value/100)"></div><div class="m-list">${list}</div><div class="m-upload" onclick="document.getElementById('musicFileInput').click()">📁 Загрузить свой MP3 (например, «Я твой цветочек»)</div><input type="file" id="musicFileInput" accept="audio/*" style="display:none" onchange="musicUpload(this)">`;}
+window.musicToggle=function(){ensureAudio();Music.toggle();renderPhoneTab('music');updatePhoneBtn();};window.musicNext=function(){ensureAudio();Music.next();renderPhoneTab('music');updatePhoneBtn();};window.musicPrev=function(){ensureAudio();Music.prev();renderPhoneTab('music');updatePhoneBtn();};window.musicSelect=function(i){ensureAudio();Music.trackIndex=i;Music.step=0;Music.customAudio=null;if(Music.ctx)Music.nextNoteTime=Music.ctx.currentTime+0.06;renderPhoneTab('music');updatePhoneBtn();};window.musicUpload=function(input){if(input.files&&input.files[0]){ensureAudio();Music.loadCustomFile(input.files[0]);renderPhoneTab('music');updatePhoneBtn();}};
+
+function renderMapApp(c){c.innerHTML=`<div class="map-container"><canvas id="routeMapCanvas"></canvas></div>`;const cv=document.getElementById('routeMapCanvas');const rect=cv.getBoundingClientRect();cv.width=rect.width*2;cv.height=rect.height*2;cv.style.width=rect.width+'px';cv.style.height=rect.height+'px';const ctx2=cv.getContext('2d');ctx2.scale(2,2);const W=rect.width,H=rect.height;ctx2.fillStyle='#0a1520';ctx2.fillRect(0,0,W,H);const pad=30;const startX=pad,endX=W-pad;const lineY=H*0.35;const span=endX-startX;ctx2.strokeStyle='#2a4a6a';ctx2.lineWidth=4;ctx2.beginPath();ctx2.moveTo(startX,lineY);ctx2.lineTo(endX,lineY);ctx2.stroke();const px=startX+(game.train.progress/TOTAL_KM)*span;ctx2.strokeStyle='#4ac';ctx2.lineWidth=4;ctx2.beginPath();ctx2.moveTo(startX,lineY);ctx2.lineTo(px,lineY);ctx2.stroke();STATIONS.forEach((st,i)=>{const x=startX+(st.k/TOTAL_KM)*span;const passed=i<game.currentStation;ctx2.beginPath();ctx2.arc(x,lineY,passed?5:4,0,Math.PI*2);ctx2.fillStyle=passed?'#4ac':(st.stop?'#1a2a3a':'#2a2a2a');ctx2.fill();ctx2.strokeStyle=st.stop?'#4a8':'#555';ctx2.lineWidth=1.5;ctx2.stroke();if(st.stop||i===0||i===STATIONS.length-1){ctx2.fillStyle=passed?'#4ac':'#789';ctx2.font='10px Arial';ctx2.textAlign='center';const label=st.n.length>14?st.n.split('-')[0]:st.n;ctx2.fillText(label,x,lineY+20);}});ctx2.fillStyle='#ff4444';ctx2.beginPath();ctx2.moveTo(px,lineY-14);ctx2.lineTo(px-7,lineY-4);ctx2.lineTo(px+7,lineY-4);ctx2.closePath();ctx2.fill();ctx2.fillStyle='#4ac';ctx2.font='bold 14px Arial';ctx2.textAlign='center';ctx2.fillText('Маршрут Москва — Санкт-Петербург',W/2,H*0.75);ctx2.fillStyle='#789';ctx2.font='11px Arial';ctx2.fillText('Пройдено: '+Math.floor(game.train.progress)+' км',W/2,H*0.82);}
+
+document.getElementById('phoneOverlay').addEventListener('click',e=>{if(e.target.id==='phoneOverlay')document.getElementById('phoneOverlay').classList.add('hidden');});
+
+function showChoice(title,text,buttons){const dlg=document.getElementById('choiceDialog');dlg.innerHTML=`<div id="choiceBox"><h3>${title}</h3><p>${text}</p><div class="btns"></div></div>`;const btns=dlg.querySelector('.btns');buttons.forEach(b=>{const btn=document.createElement('button');btn.className=b.cls||'';btn.textContent=b.text;btn.onclick=b.onClick;btns.appendChild(btn);});dlg.classList.remove('hidden');}
+function closeChoice(){document.getElementById('choiceDialog').classList.add('hidden');}
+
+setInterval(()=>{const po=document.getElementById('phoneOverlay');if(!po.classList.contains('hidden')){updatePhoneTime();const active=document.querySelector('.phone-tab.active');if(!active)return;const tab=active.dataset.tab;if(tab==='music'){const tr=Music.tracks[Music.trackIndex];const fill=document.getElementById('musicProgressFill');if(fill&&!Music.customAudio)fill.style.width=((Music.step/tr.lead.length)*100)+'%';const pb=document.getElementById('musicPlayBtn');if(pb)pb.textContent=Music.playing?'⏸':'▶';}else{renderPhoneTab(tab);}}},1000);
+
+try{const n=localStorage.getItem('nick');if(n)game.nickname=n;const c=localStorage.getItem('chat');if(c!==null)game.chatEnabled=c==='1';const a=localStorage.getItem('avatar');if(a)game.avatar=a;}catch(err){}
+
+updateMenuInfo();showScreen('menu');updatePhoneBtn();
+setTimeout(()=>{if(game.state==='menu'){const tip=document.createElement('div');tip.className='toast';tip.textContent='На вокзале: A/D — ходить. 20 минут ожидания — и приедет новый Сапсан!';document.body.appendChild(tip);setTimeout(()=>tip.remove(),6000);}},500);
+
+window.boardRoof=boardRoof;window.skipTrain=skipTrain;window.searchFragment=searchFragment;window.openChangelog=openChangelog;
+</script>
+</body>
+</html>
+</textarea>
+
+<script>
+(function(){
+  const src = document.getElementById('gameSource').value;
+  const blob = new Blob([src], {type: 'text/html;charset=utf-8'});
+  const url = URL.createObjectURL(blob);
+  document.getElementById('downloadLink').href = url;
+})();
+</script>
+</body>
+</html>
